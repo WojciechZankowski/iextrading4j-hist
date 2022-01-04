@@ -55,6 +55,7 @@
         <maven.javadoc.plugin>2.10.4</maven.javadoc.plugin>
         <nexus.staging.maven.plugin>1.6.8</nexus.staging.maven.plugin>
         <maven.clean.plugin>3.0.0</maven.clean.plugin>
+        <maven.surefire.plugin>2.22.2</maven.surefire.plugin>
         <jacoco.maven.plugin>0.8.6</jacoco.maven.plugin>
         <jmh.version>1.34</jmh.version>
         <junit.version>5.8.2</junit.version>
@@ -189,6 +190,12 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-clean-plugin</artifactId>
                     <version>${maven.clean.plugin}</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven.surefire.plugin}</version>
                 </plugin>
 
                 <plugin>
