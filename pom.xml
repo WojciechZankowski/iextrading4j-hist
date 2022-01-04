@@ -7,7 +7,7 @@
     <groupId>pl.zankowski</groupId>
     <artifactId>iextrading4j-hist</artifactId>
     <packaging>pom</packaging>
-    <version>1.3.1</version>
+    <version>1.4.0</version>
 
     <name>IEXTrading4j HIST</name>
     <description>IEX Trading library to parse TOPS and DEEP multicast packets</description>
@@ -55,11 +55,11 @@
         <maven.javadoc.plugin>2.10.4</maven.javadoc.plugin>
         <nexus.staging.maven.plugin>1.6.8</nexus.staging.maven.plugin>
         <maven.clean.plugin>3.0.0</maven.clean.plugin>
-        <jacoco.maven.plugin>0.8.2</jacoco.maven.plugin>
-        <jmh.version>1.33</jmh.version>
-        <junit.version>5.8.1</junit.version>
-        <equalsverifier.version>3.7.2</equalsverifier.version>
-        <assertj.version>3.21.0</assertj.version>
+        <jacoco.maven.plugin>0.8.6</jacoco.maven.plugin>
+        <jmh.version>1.34</jmh.version>
+        <junit.version>5.8.2</junit.version>
+        <equalsverifier.version>3.8.2</equalsverifier.version>
+        <assertj.version>3.22.0</assertj.version>
     </properties>
 
     <dependencyManagement>
@@ -67,13 +67,13 @@
             <dependency>
                 <groupId>pl.zankowski</groupId>
                 <artifactId>iextrading4j-hist-api</artifactId>
-                <version>1.3.1</version>
+                <version>1.4.0</version>
             </dependency>
 
             <dependency>
                 <groupId>pl.zankowski</groupId>
                 <artifactId>iextrading4j-hist-api</artifactId>
-                <version>1.3.1</version>
+                <version>1.4.0</version>
                 <type>test-jar</type>
                 <scope>test</scope>
             </dependency>
@@ -81,19 +81,19 @@
             <dependency>
                 <groupId>pl.zankowski</groupId>
                 <artifactId>iextrading4j-hist-tops</artifactId>
-                <version>1.3.1</version>
+                <version>1.4.0</version>
             </dependency>
 
             <dependency>
                 <groupId>pl.zankowski</groupId>
                 <artifactId>iextrading4j-hist-deep</artifactId>
-                <version>1.3.1</version>
+                <version>1.4.0</version>
             </dependency>
 
             <dependency>
                 <groupId>pl.zankowski</groupId>
                 <artifactId>iextrading4j-hist-samples</artifactId>
-                <version>1.3.1</version>
+                <version>1.4.0</version>
             </dependency>
 
             <dependency>
