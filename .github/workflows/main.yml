@@ -37,7 +37,7 @@ jobs:
             echo "$benchmarks" | grep -F "$name"
           done
       - name: Check SonarCloud credentials
-        if: matrix.java == 21
+        if: matrix.java == 25
         id: sonar
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -48,7 +48,7 @@ jobs:
             echo "SonarCloud analysis skipped: SONAR_TOKEN is unavailable."
           fi
       - name: Analyze with SonarCloud
-        if: matrix.java == 21 && steps.sonar.outputs.enabled == 'true'
+        if: matrix.java == 25 && steps.sonar.outputs.enabled == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -59,7 +59,7 @@ jobs:
           -Dsonar.host.url=https://sonarcloud.io
           -Dsonar.coverage.jacoco.xmlReportPaths=${{ github.workspace }}/iextrading4j-hist-test/target/site/jacoco-aggregate/jacoco.xml
       - name: Code coverage
-        if: matrix.java == 21
+        if: matrix.java == 25
         uses: codecov/codecov-action@v7
         with:
           files: iextrading4j-hist-test/target/site/jacoco-aggregate/jacoco.xml
