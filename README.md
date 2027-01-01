@@ -3,7 +3,7 @@
 [![Build Status](https://github.com/WojciechZankowski/iextrading4j-hist/actions/workflows/main.yml/badge.svg?branch=master)](https://github.com/WojciechZankowski/iextrading4j-hist/actions/workflows/main.yml?query=branch%3Amaster)
 [![Maven Central](https://img.shields.io/maven-central/v/pl.zankowski/iextrading4j-hist-all?logo=apachemaven&color=blue)](https://central.sonatype.com/artifact/pl.zankowski/iextrading4j-hist-all)
 [![codecov](https://codecov.io/gh/WojciechZankowski/iextrading4j-hist/branch/master/graph/badge.svg)](https://codecov.io/gh/WojciechZankowski/iextrading4j-hist)
-[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=pl.zankowski%3Aiextrading4j-hist&metric=alert_status)](https://sonarcloud.io/dashboard/index/pl.zankowski:iextrading4j-hist)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=pl.zankowski%3Aiextrading4j-hist&metric=alert_status)](https://sonarcloud.io/project/overview?id=pl.zankowski%3Aiextrading4j-hist)
 
 ## Table of Contents
 
