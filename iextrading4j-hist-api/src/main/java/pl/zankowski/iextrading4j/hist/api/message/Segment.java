@@ -4,14 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public abstract class Segment {
+public abstract class Segment<M extends Message> {
 
     private final MessageHeader messageHeader;
-    private final List<Message> messages;
+    private final List<M> messages;
 
     protected Segment(
             final MessageHeader messageHeader,
-            final List<Message> messages) {
+            final List<M> messages) {
         this.messageHeader = messageHeader;
         this.messages = new ArrayList<>(messages);
     }
@@ -20,7 +20,7 @@ public abstract class Segment {
         return messageHeader;
     }
 
-    public List<Message> getMessages() {
+    public List<M> getMessages() {
         return new ArrayList<>(messages);
     }
 
@@ -28,7 +28,7 @@ public abstract class Segment {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        Segment that = (Segment) o;
+        Segment<?> that = (Segment<?>) o;
         return Objects.equals(messageHeader, that.messageHeader) &&
                 Objects.equals(messages, that.messages);
     }

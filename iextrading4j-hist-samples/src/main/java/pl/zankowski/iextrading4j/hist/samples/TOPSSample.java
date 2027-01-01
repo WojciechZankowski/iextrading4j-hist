@@ -4,36 +4,33 @@ import org.pcap4j.core.NotOpenException;
 import org.pcap4j.core.PacketListener;
 import org.pcap4j.core.PcapHandle;
 import org.pcap4j.core.PcapNativeException;
-import org.pcap4j.core.Pcaps;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import pl.zankowski.iextrading4j.hist.api.message.Segment;
-import pl.zankowski.iextrading4j.hist.equities.tops.TOPSMessageBlock;
+import pl.zankowski.iextrading4j.hist.equities.tops.TopsMessageBlock;
 
-public class TOPSSample {
+public class TopsSample {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(TOPSSample.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(TopsSample.class);
 
-    public static void main(String[] args) throws PcapNativeException, InterruptedException, NotOpenException {
+    public static void main(String[] args)
+            throws PcapNativeException, InterruptedException, NotOpenException, java.io.IOException {
         if (args.length != 1) {
-            throw new IllegalArgumentException("Usage: TOPSSample <pcap-file>");
+            throw new IllegalArgumentException("Usage: TopsSample <pcap-file>");
         }
-        final TOPSSample topsSample = new TOPSSample();
-        topsSample.readTOPSsample(args[0]);
+        final TopsSample topsSample = new TopsSample();
+        topsSample.readTopsSample(args[0]);
     }
 
-    private void readTOPSsample(final String pcapPath) throws PcapNativeException, InterruptedException, NotOpenException {
-        final PcapHandle handle = Pcaps.openOffline(pcapPath, PcapHandle.TimestampPrecision.NANO);
-        try {
+    public void readTopsSample(final String pcapPath)
+            throws PcapNativeException, InterruptedException, NotOpenException, java.io.IOException {
+        try (PcapCaptureSupport.PcapCapture capture = PcapCaptureSupport.open(pcapPath)) {
+            final PcapHandle handle = capture.getHandle();
             PacketListener packetListener = packet -> {
-                final byte[] data = packet.getPayload().getPayload().getPayload().getRawData();
-                final Segment block = TOPSMessageBlock.createIEXSegment(data);
+                final byte[] data = PcapCaptureSupport.getTransportPayload(packet);
+                final TopsMessageBlock block = TopsMessageBlock.createIEXSegment(data);
                 LOGGER.info("{}", block);
             };
             handle.loop(-1, packetListener);
-        } finally {
-            handle.close();
         }
     }
-
 }

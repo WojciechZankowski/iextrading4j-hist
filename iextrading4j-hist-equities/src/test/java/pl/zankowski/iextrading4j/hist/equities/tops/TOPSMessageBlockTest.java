@@ -2,7 +2,7 @@ package pl.zankowski.iextrading4j.hist.equities.tops;
 
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.hist.api.exception.MessageException;
-import pl.zankowski.iextrading4j.hist.api.message.Segment;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
 import pl.zankowski.iextrading4j.hist.api.message.builder.MessageHeaderDataBuilder;
 import pl.zankowski.iextrading4j.hist.api.message.trading.TradeMessage;
 import pl.zankowski.iextrading4j.hist.api.message.trading.builder.TradeMessageDataBuilder;
@@ -15,7 +15,7 @@ import java.nio.ByteBuffer;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-class TOPSMessageBlockTest {
+class TopsMessageBlockTest {
 
     @Test
     void shouldSuccessfullyCreateMessageBlockInstance() {
@@ -25,11 +25,12 @@ class TOPSMessageBlockTest {
         final QuoteUpdateMessageDataBuilder quoteUpdateMessageBuilder = QuoteUpdateMessageDataBuilder.quoteMessage();
 
         final byte[] bytes = prepareMessages(messageHeaderBuilder, tradeMessageBuilder, quoteUpdateMessageBuilder);
-        final Segment segment = TOPSMessageBlock.createIEXSegment(bytes);
+        final TopsMessageBlock segment = TopsMessageBlock.createIEXSegment(bytes);
+        final TopsMessage message = segment.getMessages().get(0);
 
         assertThat(segment.getMessages()).hasSize(2);
         assertThat(segment.getMessageHeader()).isEqualTo(messageHeaderBuilder.build());
-        assertThat(segment.getMessages().get(0)).isEqualTo(tradeMessageBuilder.build());
+        assertThat(message).isEqualTo(tradeMessageBuilder.build());
         assertThat(segment.getMessages().get(1)).isEqualTo(quoteUpdateMessageBuilder.build());
     }
 
@@ -46,14 +47,14 @@ class TOPSMessageBlockTest {
 
     @Test
     void shouldRejectNullPacket() {
-        assertThatThrownBy(() -> TOPSMessageBlock.createIEXSegment(null))
+        assertThatThrownBy(() -> TopsMessageBlock.createIEXSegment(null))
                 .isInstanceOf(MessageException.class)
                 .hasMessageContaining("Packet is null");
     }
 
     @Test
     void shouldRejectTruncatedHeader() {
-        assertThatThrownBy(() -> TOPSMessageBlock.createIEXSegment(new byte[39]))
+        assertThatThrownBy(() -> TopsMessageBlock.createIEXSegment(new byte[39]))
                 .isInstanceOf(MessageException.class)
                 .hasMessageContaining("Header requires 40 bytes");
     }
@@ -63,7 +64,7 @@ class TOPSMessageBlockTest {
         final MessageHeaderDataBuilder header = MessageHeaderDataBuilder.messageHeader()
                 .withMessageCount((short) 1);
 
-        assertThatThrownBy(() -> TOPSMessageBlock.createIEXSegment(header.getBytes()))
+        assertThatThrownBy(() -> TopsMessageBlock.createIEXSegment(header.getBytes()))
                 .isInstanceOf(MessageException.class)
                 .hasMessageContaining("Truncated message length");
     }
@@ -77,7 +78,7 @@ class TOPSMessageBlockTest {
         packet[40] = 0x04;
         packet[41] = 0x00;
 
-        assertThatThrownBy(() -> TOPSMessageBlock.createIEXSegment(packet))
+        assertThatThrownBy(() -> TopsMessageBlock.createIEXSegment(packet))
                 .isInstanceOf(MessageException.class)
                 .hasMessageContaining("Truncated message");
     }

@@ -1,7 +1,9 @@
 package pl.zankowski.iextrading4j.hist.api.message.trading;
 
 import pl.zankowski.iextrading4j.hist.api.field.Price;
-import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
 import pl.zankowski.iextrading4j.hist.api.message.trading.field.PriceType;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
@@ -10,7 +12,7 @@ import java.util.Objects;
 
 import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.OFFICIAL_PRICE_MESSAGE;
 
-public class OfficialPriceMessage extends Message {
+public class OfficialPriceMessage extends AbstractMessage implements TopsMessage, DeepMessage {
 
     public static final int LENGTH = 26;
 

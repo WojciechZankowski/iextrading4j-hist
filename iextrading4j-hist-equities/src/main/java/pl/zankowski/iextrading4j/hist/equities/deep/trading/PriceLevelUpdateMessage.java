@@ -2,14 +2,15 @@ package pl.zankowski.iextrading4j.hist.equities.deep.trading;
 
 import pl.zankowski.iextrading4j.hist.api.MessageTypeCode;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
-import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 import pl.zankowski.iextrading4j.hist.equities.deep.trading.field.EventFlag;
 
 import java.util.Arrays;
 import java.util.Objects;
 
-public class PriceLevelUpdateMessage extends Message {
+public class PriceLevelUpdateMessage extends AbstractMessage implements DeepMessage {
 
     public static final int LENGTH = 30;
 

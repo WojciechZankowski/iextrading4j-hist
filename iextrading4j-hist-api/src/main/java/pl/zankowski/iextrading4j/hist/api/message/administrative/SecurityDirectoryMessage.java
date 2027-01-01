@@ -1,7 +1,10 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative;
 
 import pl.zankowski.iextrading4j.hist.api.field.Price;
-import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.field.LULDTier;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
@@ -10,7 +13,7 @@ import java.util.Objects;
 
 import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.SECURITY_DIRECTORY;
 
-public class SecurityDirectoryMessage extends Message {
+public class SecurityDirectoryMessage extends AbstractMessage implements TopsMessage, DeepMessage, DeepPlusMessage {
 
     public static final int LENGTH = 31;
 

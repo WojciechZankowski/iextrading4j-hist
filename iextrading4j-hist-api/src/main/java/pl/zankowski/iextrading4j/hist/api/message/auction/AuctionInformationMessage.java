@@ -1,7 +1,9 @@
 package pl.zankowski.iextrading4j.hist.api.message.auction;
 
 import pl.zankowski.iextrading4j.hist.api.field.Price;
-import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
 import pl.zankowski.iextrading4j.hist.api.message.auction.field.AuctionType;
 import pl.zankowski.iextrading4j.hist.api.message.auction.field.Side;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
@@ -11,7 +13,7 @@ import java.util.Objects;
 
 import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.AUCTION_INFORMATION;
 
-public class AuctionInformationMessage extends Message {
+public class AuctionInformationMessage extends AbstractMessage implements TopsMessage, DeepMessage {
 
     public static final int LENGTH = 80;
 

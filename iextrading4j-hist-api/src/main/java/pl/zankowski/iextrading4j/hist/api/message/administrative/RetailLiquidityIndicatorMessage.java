@@ -1,7 +1,10 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative;
 
 import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
-import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.field.RetailLiquidityIndicator;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
@@ -9,7 +12,7 @@ import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
 
-public class RetailLiquidityIndicatorMessage extends Message {
+public class RetailLiquidityIndicatorMessage extends AbstractMessage implements TopsMessage, DeepMessage, DeepPlusMessage {
 
     public static final int LENGTH = 18;
 

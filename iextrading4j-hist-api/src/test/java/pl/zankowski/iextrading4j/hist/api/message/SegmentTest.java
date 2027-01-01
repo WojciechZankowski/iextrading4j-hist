@@ -16,7 +16,7 @@ class SegmentTest {
         final MessageHeader iexMessageHeader = defaultMessageHeader();
         final List<Message> iexMessageList = asList(defaultTradeMessage(), defaultTradeMessage());
 
-        final Segment iexSegment = new TestIEXSegment(iexMessageHeader, iexMessageList);
+        final Segment<Message> iexSegment = new TestIEXSegment(iexMessageHeader, iexMessageList);
 
         assertThat(iexSegment.getMessageHeader()).isEqualTo(iexMessageHeader);
         assertThat(iexSegment.getMessages()).isEqualTo(iexMessageList);
@@ -27,14 +27,14 @@ class SegmentTest {
         final MessageHeader iexMessageHeader = defaultMessageHeader();
         final List<Message> iexMessageList = asList(defaultTradeMessage(), defaultTradeMessage());
 
-        final Segment firstSegment = new TestIEXSegment(iexMessageHeader, iexMessageList);
-        final Segment secondSegment = new TestIEXSegment(iexMessageHeader, iexMessageList);
+        final Segment<Message> firstSegment = new TestIEXSegment(iexMessageHeader, iexMessageList);
+        final Segment<Message> secondSegment = new TestIEXSegment(iexMessageHeader, iexMessageList);
 
         assertThat(firstSegment).isEqualTo(secondSegment);
         assertThat(firstSegment).hasSameHashCodeAs(secondSegment);
     }
 
-    private class TestIEXSegment extends Segment {
+    private class TestIEXSegment extends Segment<Message> {
 
         public TestIEXSegment(MessageHeader messageHeader, List<Message> messages) {
             super(messageHeader, messages);

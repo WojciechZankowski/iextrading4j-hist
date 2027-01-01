@@ -112,7 +112,7 @@ class SegmentParserTest {
         return buffer.array();
     }
 
-    private static final class TestMessage extends Message {
+    private static final class TestMessage extends AbstractMessage {
         private TestMessage(final MessageTypeCode messageType) {
             super(messageType);
         }

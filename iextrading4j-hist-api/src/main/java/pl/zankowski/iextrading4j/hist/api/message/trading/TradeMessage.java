@@ -2,13 +2,16 @@ package pl.zankowski.iextrading4j.hist.api.message.trading;
 
 import pl.zankowski.iextrading4j.hist.api.MessageTypeCode;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
-import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
 import java.util.Arrays;
 import java.util.Objects;
 
-public class TradeMessage extends Message {
+public class TradeMessage extends AbstractMessage implements TopsMessage, DeepMessage, DeepPlusMessage {
 
     public static final int TOPS15_LENGTH = 42;
     public static final int TOPS16_LENGTH = 38;

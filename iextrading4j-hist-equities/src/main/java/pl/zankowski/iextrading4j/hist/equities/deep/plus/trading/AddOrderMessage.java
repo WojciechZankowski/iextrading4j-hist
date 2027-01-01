@@ -1,7 +1,8 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.plus.trading;
 
 import pl.zankowski.iextrading4j.hist.api.field.Price;
-import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 import pl.zankowski.iextrading4j.hist.equities.deep.plus.DeepPlusMessageType;
 import pl.zankowski.iextrading4j.hist.equities.deep.plus.trading.field.DeepPlusSide;
@@ -9,7 +10,7 @@ import pl.zankowski.iextrading4j.hist.equities.deep.plus.trading.field.DeepPlusS
 import java.util.Arrays;
 import java.util.Objects;
 
-public class AddOrderMessage extends Message {
+public class AddOrderMessage extends AbstractMessage implements DeepPlusMessage {
 
     public static final int LENGTH = 38;
 

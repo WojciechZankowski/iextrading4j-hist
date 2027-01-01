@@ -1,6 +1,9 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative;
 
-import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.field.OperationalHaltStatus;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
@@ -9,7 +12,7 @@ import java.util.Objects;
 
 import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.OPERATIONAL_HALT_STATUS;
 
-public class OperationalHaltStatusMessage extends Message {
+public class OperationalHaltStatusMessage extends AbstractMessage implements TopsMessage, DeepMessage, DeepPlusMessage {
 
     public static final int LENGTH = 18;
 

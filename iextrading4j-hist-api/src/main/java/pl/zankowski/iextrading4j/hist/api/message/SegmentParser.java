@@ -12,8 +12,8 @@ public final class SegmentParser {
     private SegmentParser() {
     }
 
-    public interface MessageResolver {
-        Message resolve(byte[] bytes);
+    public interface MessageResolver<M extends Message> {
+        M resolve(byte[] bytes);
     }
 
     public static MessageHeader parseHeader(final byte[] packet) {
@@ -27,9 +27,9 @@ public final class SegmentParser {
                 Arrays.copyOfRange(packet, 0, MessageHeader.LENGTH));
     }
 
-    public static List<Message> parseMessages(
+    public static <M extends Message> List<M> parseMessages(
             final byte[] packet,
-            final MessageResolver resolver) {
+            final MessageResolver<M> resolver) {
         if (packet == null) {
             throw new MessageException("Failed to parse segment. Packet is null.");
         }
@@ -39,7 +39,7 @@ public final class SegmentParser {
 
         final MessageHeader header = parseHeader(packet);
         final int messageCount = header.getMessageCount() & 0xffff;
-        final List<Message> messages = new ArrayList<>(messageCount);
+        final List<M> messages = new ArrayList<>(messageCount);
         int offset = MessageHeader.LENGTH;
 
         for (int i = 0; i < messageCount; i++) {

@@ -1,7 +1,7 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.plus;
 
 import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
-import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
 import pl.zankowski.iextrading4j.hist.api.message.MessageHeader;
 import pl.zankowski.iextrading4j.hist.api.message.Segment;
 import pl.zankowski.iextrading4j.hist.api.message.SegmentParser;
@@ -21,21 +21,21 @@ import pl.zankowski.iextrading4j.hist.equities.deep.plus.trading.OrderModifyMess
 
 import java.util.List;
 
-public class DEEPPlusMessageBlock extends Segment {
+public class DeepPlusMessageBlock extends Segment<DeepPlusMessage> {
 
-    private DEEPPlusMessageBlock(final MessageHeader messageHeader,
-                                    final List<Message> messages) {
+    private DeepPlusMessageBlock(final MessageHeader messageHeader,
+                                    final List<DeepPlusMessage> messages) {
         super(messageHeader, messages);
     }
 
-    public static DEEPPlusMessageBlock createIEXSegment(final byte[] packet) {
+    public static DeepPlusMessageBlock createIEXSegment(final byte[] packet) {
         final MessageHeader header = SegmentParser.parseHeader(packet);
-        final List<Message> messages =
-                SegmentParser.parseMessages(packet, DEEPPlusMessageBlock::resolveMessage);
-        return new DEEPPlusMessageBlock(header, messages);
+        final List<DeepPlusMessage> messages =
+                SegmentParser.parseMessages(packet, DeepPlusMessageBlock::resolveMessage);
+        return new DeepPlusMessageBlock(header, messages);
     }
 
-    private static Message resolveMessage(final byte[] bytes) {
+    private static DeepPlusMessage resolveMessage(final byte[] bytes) {
         switch (bytes[0]) {
             case (byte) 0x53:
                 return SystemEventMessage.createIEXMessage(bytes);

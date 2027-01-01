@@ -2,7 +2,8 @@ package pl.zankowski.iextrading4j.hist.equities.tops.trading;
 
 import pl.zankowski.iextrading4j.hist.api.exception.MessageException;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
-import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
 import java.util.Arrays;
@@ -10,7 +11,7 @@ import java.util.Objects;
 
 import static pl.zankowski.iextrading4j.hist.equities.tops.TopsMessageType.QUOTE_UPDATE;
 
-public class QuoteUpdateMessage extends Message {
+public class QuoteUpdateMessage extends AbstractMessage implements TopsMessage {
 
     public static final int LENGTH = 42;
 

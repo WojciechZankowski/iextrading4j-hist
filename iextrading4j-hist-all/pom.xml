@@ -21,6 +21,11 @@
             <groupId>pl.zankowski</groupId>
             <artifactId>iextrading4j-hist-equities</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>pl.zankowski</groupId>
+            <artifactId>iextrading4j-hist-options</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

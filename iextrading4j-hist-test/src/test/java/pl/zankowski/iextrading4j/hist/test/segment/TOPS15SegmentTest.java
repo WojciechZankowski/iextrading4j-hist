@@ -2,10 +2,10 @@ package pl.zankowski.iextrading4j.hist.test.segment;
 
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
-import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
 import pl.zankowski.iextrading4j.hist.api.message.MessageHeader;
 import pl.zankowski.iextrading4j.hist.api.message.MessageProtocol;
-import pl.zankowski.iextrading4j.hist.equities.tops.TOPSMessageBlock;
+import pl.zankowski.iextrading4j.hist.equities.tops.TopsMessageBlock;
 import pl.zankowski.iextrading4j.hist.equities.tops.TopsMessageType;
 import pl.zankowski.iextrading4j.hist.equities.tops.trading.QuoteUpdateMessage;
 import pl.zankowski.iextrading4j.hist.test.ExtendedUnitTestBase;
@@ -15,13 +15,13 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class TOPS15SegmentTest extends ExtendedUnitTestBase {
+class Tops15SegmentTest extends ExtendedUnitTestBase {
 
     @Test
-    void testTOPS15Segment() throws IOException {
+    void testTops15Segment() throws IOException {
         final byte[] packet = loadPacket("TOPS15Segment.dump");
 
-        final TOPSMessageBlock segment = (TOPSMessageBlock) TOPSMessageBlock.createIEXSegment(packet);
+        final TopsMessageBlock segment = (TopsMessageBlock) TopsMessageBlock.createIEXSegment(packet);
 
         final MessageHeader messageHeader = segment.getMessageHeader();
         assertThat(messageHeader.getVersion()).isEqualTo((byte) 1);
@@ -34,7 +34,7 @@ class TOPS15SegmentTest extends ExtendedUnitTestBase {
         assertThat(messageHeader.getFirstMessageSequenceNumber()).isEqualTo(8446);
         assertThat(messageHeader.getSendTime()).isEqualTo(1509192000487009269L);
 
-        final List<Message> messages = segment.getMessages();
+        final List<TopsMessage> messages = segment.getMessages();
         final QuoteUpdateMessage message = (QuoteUpdateMessage) messages.get(0);
         assertThat(message.getMessageType()).isEqualTo(TopsMessageType.QUOTE_UPDATE);
         assertThat(message.getTimestamp()).isEqualTo(1509192000475229769L);

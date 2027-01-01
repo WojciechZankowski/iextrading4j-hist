@@ -1,13 +1,14 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.plus.trading;
 
 import pl.zankowski.iextrading4j.hist.api.field.Price;
-import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 import pl.zankowski.iextrading4j.hist.equities.deep.plus.DeepPlusMessageType;
 
 import java.util.Arrays;
 
-public class OrderModifyMessage extends Message {
+public class OrderModifyMessage extends AbstractMessage implements DeepPlusMessage {
 
     public static final int LENGTH = 38;
 
@@ -50,4 +51,16 @@ public class OrderModifyMessage extends Message {
     public long getOrderId() { return orderId; }
     public int getSize() { return size; }
     public Price getPrice() { return price; }
+
+    @Override
+    public String toString() {
+        return "OrderModifyMessage{" +
+                "modifyFlags=" + modifyFlags +
+                ", timestamp=" + timestamp +
+                ", symbol='" + symbol + '\'' +
+                ", orderId=" + orderId +
+                ", size=" + Integer.toUnsignedString(size) +
+                ", price=" + price +
+                "} " + super.toString();
+    }
 }

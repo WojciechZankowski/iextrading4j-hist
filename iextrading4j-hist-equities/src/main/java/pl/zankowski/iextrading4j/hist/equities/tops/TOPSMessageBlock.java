@@ -1,7 +1,7 @@
 package pl.zankowski.iextrading4j.hist.equities.tops;
 
 import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
-import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
 import pl.zankowski.iextrading4j.hist.api.message.MessageHeader;
 import pl.zankowski.iextrading4j.hist.api.message.Segment;
 import pl.zankowski.iextrading4j.hist.api.message.SegmentParser;
@@ -18,20 +18,20 @@ import pl.zankowski.iextrading4j.hist.equities.tops.trading.QuoteUpdateMessage;
 
 import java.util.List;
 
-public class TOPSMessageBlock extends Segment {
+public class TopsMessageBlock extends Segment<TopsMessage> {
 
-    private TOPSMessageBlock(final MessageHeader messageHeader, final List<Message> messages) {
+    private TopsMessageBlock(final MessageHeader messageHeader, final List<TopsMessage> messages) {
         super(messageHeader, messages);
     }
 
-    public static Segment createIEXSegment(final byte[] packet) {
+    public static TopsMessageBlock createIEXSegment(final byte[] packet) {
         final MessageHeader iexMessageHeader = SegmentParser.parseHeader(packet);
-        final List<Message> iexMessages = SegmentParser.parseMessages(packet, TOPSMessageBlock::resolveMessage);
-        return new TOPSMessageBlock(iexMessageHeader, iexMessages);
+        final List<TopsMessage> iexMessages = SegmentParser.parseMessages(packet, TopsMessageBlock::resolveMessage);
+        return new TopsMessageBlock(iexMessageHeader, iexMessages);
     }
 
 
-    private static Message resolveMessage(final byte[] bytes) {
+    private static TopsMessage resolveMessage(final byte[] bytes) {
         switch (bytes[0]) {
             case (byte) 0x51:
                 return QuoteUpdateMessage.createIEXMessage(bytes);
