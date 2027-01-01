@@ -4,6 +4,7 @@ import pl.zankowski.iextrading4j.hist.api.IEXMessageType;
 import pl.zankowski.iextrading4j.hist.api.message.IEXMessage;
 import pl.zankowski.iextrading4j.hist.api.message.IEXMessageHeader;
 import pl.zankowski.iextrading4j.hist.api.message.IEXSegment;
+import pl.zankowski.iextrading4j.hist.api.message.IEXSegmentParser;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.IEXOperationalHaltStatusMessage;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.IEXRetailLiquidityIndicatorMessage;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.IEXSecurityDirectoryMessage;
@@ -12,12 +13,9 @@ import pl.zankowski.iextrading4j.hist.api.message.administrative.IEXSystemEventM
 import pl.zankowski.iextrading4j.hist.api.message.administrative.IEXTradingStatusMessage;
 import pl.zankowski.iextrading4j.hist.api.message.auction.IEXAuctionInformationMessage;
 import pl.zankowski.iextrading4j.hist.api.message.trading.IEXTradeMessage;
-import pl.zankowski.iextrading4j.hist.api.util.IEXByteConverter;
 import pl.zankowski.iextrading4j.hist.api.message.trading.IEXOfficialPriceMessage;
 import pl.zankowski.iextrading4j.hist.tops.trading.IEXQuoteUpdateMessage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class IEXTOPSMessageBlock extends IEXSegment {
@@ -27,16 +25,8 @@ public class IEXTOPSMessageBlock extends IEXSegment {
     }
 
     public static IEXSegment createIEXSegment(final byte[] packet) {
-        final List<IEXMessage> iexMessages = new ArrayList<>();
-        int offset = 40;
-
-        final IEXMessageHeader iexMessageHeader = IEXMessageHeader.createIEXMessageHeader(Arrays.copyOfRange(packet, 0, offset));
-
-        for (int i = 0; i < iexMessageHeader.getMessageCount(); i++) {
-            short length = IEXByteConverter.convertBytesToShort(Arrays.copyOfRange(packet, offset, offset = offset + 2));
-            iexMessages.add(resolveMessage(Arrays.copyOfRange(packet, offset, offset = offset + length)));
-        }
-
+        final IEXMessageHeader iexMessageHeader = IEXSegmentParser.parseHeader(packet);
+        final List<IEXMessage> iexMessages = IEXSegmentParser.parseMessages(packet, IEXTOPSMessageBlock::resolveMessage);
         return new IEXTOPSMessageBlock(iexMessageHeader, iexMessages);
     }
 

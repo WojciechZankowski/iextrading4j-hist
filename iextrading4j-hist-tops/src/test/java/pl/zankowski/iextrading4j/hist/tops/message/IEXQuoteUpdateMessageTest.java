@@ -1,8 +1,8 @@
 package pl.zankowski.iextrading4j.hist.tops.message;
 
 import nl.jqno.equalsverifier.EqualsVerifier;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
+import pl.zankowski.iextrading4j.hist.api.exception.IEXMessageException;
 import pl.zankowski.iextrading4j.api.util.ToStringVerifier;
 import pl.zankowski.iextrading4j.hist.api.IEXMessageType;
 import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
@@ -10,16 +10,16 @@ import pl.zankowski.iextrading4j.hist.api.util.IEXByteTestUtil;
 import pl.zankowski.iextrading4j.hist.tops.trading.IEXQuoteUpdateMessage;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static pl.zankowski.iextrading4j.hist.tops.message.builder.IEXQuoteUpdateMessageDataBuilder.defaultQuoteMessage;
 import static pl.zankowski.iextrading4j.hist.tops.message.builder.IEXQuoteUpdateMessageDataBuilder.quoteMessage;
 
 class IEXQuoteUpdateMessageTest {
 
-    @Disabled
     @Test
     void shouldSuccessfullyCreateQuoteUpdateInstance() {
         final IEXMessageType messageType = IEXMessageType.QUOTE_UPDATE;
-        final byte messageFlag = -64;
+        final byte messageFlag = (byte) 0x80;
         final long timestamp = 123456789L;
         final String symbol = "AAPL";
         final int bidSize = 100;
@@ -42,15 +42,21 @@ class IEXQuoteUpdateMessageTest {
         assertThat(iexQuoteUpdateMessage.getAskSize()).isEqualTo(askSize);
     }
 
-    @Disabled
     @Test
     void testIsPrePostMarketSession() {
         final IEXQuoteUpdateMessage iexQuoteUpdateMessage = quoteMessage()
-                .withFlag((byte) -96)
+                .withFlag((byte) 0x40)
                 .build();
 
         assertThat(iexQuoteUpdateMessage.isHalted()).isFalse();
         assertThat(iexQuoteUpdateMessage.isPrePostMarketSession()).isTrue();
+    }
+
+    @Test
+    void shouldRejectTruncatedQuoteUpdate() {
+        assertThatThrownBy(() -> IEXQuoteUpdateMessage.createIEXMessage(new byte[IEXQuoteUpdateMessage.LENGTH - 1]))
+                .isInstanceOf(IEXMessageException.class)
+                .hasMessageContaining("requires 42 bytes");
     }
 
     @Test

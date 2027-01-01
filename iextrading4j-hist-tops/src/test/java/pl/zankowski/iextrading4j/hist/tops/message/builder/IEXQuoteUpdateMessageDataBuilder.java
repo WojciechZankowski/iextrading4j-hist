@@ -8,7 +8,7 @@ import pl.zankowski.iextrading4j.hist.tops.trading.IEXQuoteUpdateMessage;
 public class IEXQuoteUpdateMessageDataBuilder {
 
     private IEXMessageType messageType = IEXMessageType.QUOTE_UPDATE;
-    private byte messageFlag = -64;
+    private byte messageFlag = 0;
     private long timestamp = 123456789L;
     private String symbol = "AAPL";
     private int bidSize = 100;
