@@ -9,7 +9,7 @@ import pl.zankowski.iextrading4j.hist.api.util.ByteTestUtil;
 
 public class OfficialPriceMessageDataBuilder implements TestDataBuilder {
 
-    private PriceType priceType = PriceType._OFFICIAL_CLOSING_PRICE;
+    private PriceType priceType = PriceType.OFFICIAL_CLOSING_PRICE;
     private long timestamp = 1494855059287436131L;
     private String symbol = "SNAP";
     private Price officialPrice = new Price(1234L);

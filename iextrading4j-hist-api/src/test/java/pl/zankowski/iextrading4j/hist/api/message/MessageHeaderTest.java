@@ -36,15 +36,27 @@ class MessageHeaderTest {
                 sendTime);
         final MessageHeader iexMessageHeader = MessageHeader.createIEXMessageHeader(data);
 
-        assertThat(iexMessageHeader.getVersion()).isEqualTo(version);
-        assertThat(iexMessageHeader.getMessageProtocolID()).isEqualTo(messageProtocolId);
-        assertThat(iexMessageHeader.getChannelID()).isEqualTo(channelID);
-        assertThat(iexMessageHeader.getSessionID()).isEqualTo(sessionID);
-        assertThat(iexMessageHeader.getPayloadLength()).isEqualTo(payloadLength);
-        assertThat(iexMessageHeader.getMessageCount()).isEqualTo(messageCount);
-        assertThat(iexMessageHeader.getStreamOffset()).isEqualTo(streamOffset);
-        assertThat(iexMessageHeader.getFirstMessageSequenceNumber()).isEqualTo(firstMessageSequenceNumber);
-        assertThat(iexMessageHeader.getSendTime()).isEqualTo(sendTime);
+        assertThat(iexMessageHeader)
+                .extracting(
+                        MessageHeader::getVersion,
+                        MessageHeader::getMessageProtocolID,
+                        MessageHeader::getChannelID,
+                        MessageHeader::getSessionID,
+                        MessageHeader::getPayloadLength,
+                        MessageHeader::getMessageCount,
+                        MessageHeader::getStreamOffset,
+                        MessageHeader::getFirstMessageSequenceNumber,
+                        MessageHeader::getSendTime)
+                .containsExactly(
+                        version,
+                        messageProtocolId,
+                        channelID,
+                        sessionID,
+                        payloadLength,
+                        messageCount,
+                        streamOffset,
+                        firstMessageSequenceNumber,
+                        sendTime);
     }
 
     @Test

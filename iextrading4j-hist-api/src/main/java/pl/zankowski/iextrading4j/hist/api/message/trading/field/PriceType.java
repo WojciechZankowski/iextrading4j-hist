@@ -8,8 +8,8 @@ import java.util.Map;
 import pl.zankowski.iextrading4j.hist.api.ByteEnum;
 
 public enum PriceType implements ByteEnum {
-    _OFFICIAL_OPENING_PRICE((byte) 0x51),
-    _OFFICIAL_CLOSING_PRICE((byte) 0x4d);
+    OFFICIAL_OPENING_PRICE((byte) 0x51),
+    OFFICIAL_CLOSING_PRICE((byte) 0x4d);
 
     private static final Map<Byte, PriceType> LOOKUP = new HashMap<>();
 

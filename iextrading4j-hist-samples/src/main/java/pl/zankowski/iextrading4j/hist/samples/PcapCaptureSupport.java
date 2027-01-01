@@ -29,7 +29,9 @@ public final class PcapCaptureSupport {
         if (!isGzip(path)) {
             return new PcapCapture(Pcaps.openOffline(path.toString(), PcapHandle.TimestampPrecision.NANO), null);
         }
-        final Path extracted = Files.createTempFile("iextrading4j-hist-", ".pcap");
+        final Path captureDirectory = java.nio.file.Paths.get(System.getProperty("user.home"), ".iextrading4j-hist");
+        Files.createDirectories(captureDirectory);
+        final Path extracted = Files.createTempFile(captureDirectory, "capture-", ".pcap");
         try (InputStream input = extractGzip(path)) {
             Files.copy(input, extracted, StandardCopyOption.REPLACE_EXISTING);
         }

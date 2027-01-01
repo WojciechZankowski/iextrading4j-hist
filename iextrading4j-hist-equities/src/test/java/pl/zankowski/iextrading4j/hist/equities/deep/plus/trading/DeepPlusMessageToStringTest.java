@@ -14,8 +14,8 @@ class DeepPlusMessageToStringTest {
         final byte[] bytes = ByteTestUtil.prepareBytes(
                 ClearBookMessage.LENGTH, DeepPlusMessageType.CLEAR_BOOK, (byte) 0, 123L, "SNAP");
 
-        assertThat(ClearBookMessage.createIEXMessage(bytes).toString())
-                .isEqualTo("ClearBookMessage{timestamp=123, symbol='SNAP'} Message{messageType=CLEAR_BOOK}");
+        assertThat(ClearBookMessage.createIEXMessage(bytes))
+                .hasToString("ClearBookMessage{timestamp=123, symbol='SNAP'} Message{messageType=CLEAR_BOOK}");
     }
 
     @Test
@@ -23,9 +23,9 @@ class DeepPlusMessageToStringTest {
         final byte[] bytes = ByteTestUtil.prepareBytes(
                 OrderDeleteMessage.LENGTH, DeepPlusMessageType.ORDER_DELETE, (byte) 0, 123L, "SNAP", 456L);
 
-        assertThat(OrderDeleteMessage.createIEXMessage(bytes).toString())
-                .isEqualTo(
-                        "OrderDeleteMessage{timestamp=123, symbol='SNAP', orderId=456} Message{messageType=ORDER_DELETE}");
+        assertThat(OrderDeleteMessage.createIEXMessage(bytes))
+                .hasToString("OrderDeleteMessage{timestamp=123, symbol='SNAP', orderId=456} "
+                        + "Message{messageType=ORDER_DELETE}");
     }
 
     @Test
@@ -40,8 +40,8 @@ class DeepPlusMessageToStringTest {
                 -1,
                 new Price(990500L));
 
-        assertThat(OrderModifyMessage.createIEXMessage(bytes).toString())
-                .isEqualTo("OrderModifyMessage{modifyFlags=1, timestamp=123, symbol='SNAP', orderId=456, "
+        assertThat(OrderModifyMessage.createIEXMessage(bytes))
+                .hasToString("OrderModifyMessage{modifyFlags=1, timestamp=123, symbol='SNAP', orderId=456, "
                         + "size=4294967295, price=99.0500} Message{messageType=ORDER_MODIFY}");
     }
 
@@ -58,8 +58,9 @@ class DeepPlusMessageToStringTest {
                 new Price(990500L),
                 789L);
 
-        assertThat(OrderExecutedMessage.createIEXMessage(bytes).toString())
-                .isEqualTo("OrderExecutedMessage{saleConditionFlag=-64, timestamp=123, symbol='SNAP', orderId=456, "
-                        + "size=4294967295, price=99.0500, tradeId=789} Message{messageType=ORDER_EXECUTED}");
+        assertThat(OrderExecutedMessage.createIEXMessage(bytes))
+                .hasToString("OrderExecutedMessage{saleConditionFlag=-64, timestamp=123, symbol='SNAP', "
+                        + "orderId=456, size=4294967295, price=99.0500, tradeId=789} "
+                        + "Message{messageType=ORDER_EXECUTED}");
     }
 }

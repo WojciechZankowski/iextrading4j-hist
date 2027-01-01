@@ -64,8 +64,9 @@ class TopsMessageBlockTest {
     void shouldRejectTruncatedMessageLength() {
         final MessageHeaderDataBuilder header =
                 MessageHeaderDataBuilder.messageHeader().withMessageCount((short) 1);
+        final byte[] packet = header.getBytes();
 
-        assertThatThrownBy(() -> TopsMessageBlock.createIEXSegment(header.getBytes()))
+        assertThatThrownBy(() -> TopsMessageBlock.createIEXSegment(packet))
                 .isInstanceOf(MessageException.class)
                 .hasMessageContaining("Truncated message length");
     }

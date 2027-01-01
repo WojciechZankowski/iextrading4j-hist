@@ -15,7 +15,7 @@ class OfficialPriceMessageTest {
 
     @Test
     void constructor() {
-        final PriceType priceType = PriceType._OFFICIAL_CLOSING_PRICE;
+        final PriceType priceType = PriceType.OFFICIAL_CLOSING_PRICE;
         final long timestamp = 1494855059287436131L;
         final String symbol = "SNAP";
         final Price officialPrice = new Price(1234L);

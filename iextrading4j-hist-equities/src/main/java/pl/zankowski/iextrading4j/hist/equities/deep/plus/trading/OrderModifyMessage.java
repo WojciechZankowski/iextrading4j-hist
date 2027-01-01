@@ -1,6 +1,7 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.plus.trading;
 
 import java.util.Arrays;
+import java.util.Objects;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
 import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
 import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
@@ -70,6 +71,25 @@ public class OrderModifyMessage extends AbstractMessage implements DeepPlusMessa
 
     public Price getPrice() {
         return price;
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        final OrderModifyMessage that = (OrderModifyMessage) o;
+        return modifyFlags == that.modifyFlags
+                && timestamp == that.timestamp
+                && orderId == that.orderId
+                && size == that.size
+                && Objects.equals(symbol, that.symbol)
+                && Objects.equals(price, that.price);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), modifyFlags, timestamp, symbol, orderId, size, price);
     }
 
     @Override

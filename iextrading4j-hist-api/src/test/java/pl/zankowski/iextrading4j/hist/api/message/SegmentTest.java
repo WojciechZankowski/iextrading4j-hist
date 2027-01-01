@@ -17,8 +17,8 @@ class SegmentTest {
 
         final Segment<Message> iexSegment = new TestIEXSegment(iexMessageHeader, iexMessageList);
 
-        assertThat(iexSegment.getMessageHeader()).isEqualTo(iexMessageHeader);
-        assertThat(iexSegment.getMessages()).isEqualTo(iexMessageList);
+        assertThat(iexSegment).extracting(Segment::getMessageHeader, Segment::getMessages)
+                .containsExactly(iexMessageHeader, iexMessageList);
     }
 
     @Test
@@ -29,8 +29,7 @@ class SegmentTest {
         final Segment<Message> firstSegment = new TestIEXSegment(iexMessageHeader, iexMessageList);
         final Segment<Message> secondSegment = new TestIEXSegment(iexMessageHeader, iexMessageList);
 
-        assertThat(firstSegment).isEqualTo(secondSegment);
-        assertThat(firstSegment).hasSameHashCodeAs(secondSegment);
+        assertThat(firstSegment).isEqualTo(secondSegment).hasSameHashCodeAs(secondSegment);
     }
 
     private class TestIEXSegment extends Segment<Message> {

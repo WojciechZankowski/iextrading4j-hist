@@ -9,7 +9,7 @@ class PriceTypeTest {
 
     @Test
     void shouldSuccessfullyFindEnumBasedOnCode() {
-        final PriceType value = PriceType._OFFICIAL_CLOSING_PRICE;
+        final PriceType value = PriceType.OFFICIAL_CLOSING_PRICE;
 
         final PriceType result = PriceType.getPriceType(value.getCode());
 

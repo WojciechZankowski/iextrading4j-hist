@@ -1,3 +1,5 @@
 package pl.zankowski.iextrading4j.hist.api;
 
-public interface MessageTypeCode extends ByteEnum {}
+import java.io.Serializable;
+
+public interface MessageTypeCode extends ByteEnum, Serializable {}

@@ -29,8 +29,7 @@ class PriceTest {
         final Price firstPrice = new Price(number);
         final Price secondPrice = new Price(number);
 
-        assertThat(firstPrice).isEqualTo(secondPrice);
-        assertThat(firstPrice).hasSameHashCodeAs(secondPrice);
+        assertThat(firstPrice).isEqualTo(secondPrice).hasSameHashCodeAs(secondPrice);
     }
 
     @Test
@@ -41,7 +40,7 @@ class PriceTest {
         final Price biggerPrice = new Price(biggerNumber);
         final Price smallerPrice = new Price(smallerNumber);
 
-        assertThat(biggerPrice.compareTo(smallerPrice)).isEqualTo(1);
+        assertThat(biggerPrice).isGreaterThan(smallerPrice);
     }
 
     @Test
@@ -52,7 +51,7 @@ class PriceTest {
         final Price smallerPrice = new Price(smallerNumber);
         final Price biggerPrice = new Price(biggerNumber);
 
-        assertThat(smallerPrice.compareTo(biggerPrice)).isEqualTo(-1);
+        assertThat(smallerPrice).isLessThan(biggerPrice);
     }
 
     @Test
@@ -62,7 +61,7 @@ class PriceTest {
         final Price firstPrice = new Price(number);
         final Price secondPrice = new Price(number);
 
-        assertThat(firstPrice.compareTo(secondPrice)).isZero();
+        assertThat(firstPrice).isEqualByComparingTo(secondPrice);
     }
 
     @Test

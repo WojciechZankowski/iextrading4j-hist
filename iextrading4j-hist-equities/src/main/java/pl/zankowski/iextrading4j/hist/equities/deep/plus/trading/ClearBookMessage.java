@@ -1,6 +1,7 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.plus.trading;
 
 import java.util.Arrays;
+import java.util.Objects;
 import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
 import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
@@ -31,6 +32,20 @@ public class ClearBookMessage extends AbstractMessage implements DeepPlusMessage
 
     public String getSymbol() {
         return symbol;
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        final ClearBookMessage that = (ClearBookMessage) o;
+        return timestamp == that.timestamp && Objects.equals(symbol, that.symbol);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), timestamp, symbol);
     }
 
     @Override
