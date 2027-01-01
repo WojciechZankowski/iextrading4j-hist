@@ -1,19 +1,18 @@
 package pl.zankowski.iextrading4j.hist.test.segment;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.io.IOException;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
-import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
 import pl.zankowski.iextrading4j.hist.api.message.MessageHeader;
 import pl.zankowski.iextrading4j.hist.api.message.MessageProtocol;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
 import pl.zankowski.iextrading4j.hist.equities.tops.TopsMessageBlock;
 import pl.zankowski.iextrading4j.hist.equities.tops.TopsMessageType;
 import pl.zankowski.iextrading4j.hist.equities.tops.trading.QuoteUpdateMessage;
 import pl.zankowski.iextrading4j.hist.test.ExtendedUnitTestBase;
-
-import java.io.IOException;
-import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 class Tops15SegmentTest extends ExtendedUnitTestBase {
 
@@ -44,5 +43,4 @@ class Tops15SegmentTest extends ExtendedUnitTestBase {
         assertThat(message.getAskPrice()).isEqualTo(new Price(10000L));
         assertThat(message.getAskSize()).isEqualTo(100);
     }
-
 }

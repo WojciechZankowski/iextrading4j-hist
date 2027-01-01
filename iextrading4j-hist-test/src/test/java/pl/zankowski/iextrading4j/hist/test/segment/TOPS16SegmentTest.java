@@ -1,19 +1,18 @@
 package pl.zankowski.iextrading4j.hist.test.segment;
 
-import org.junit.jupiter.api.Test;
-import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
-import pl.zankowski.iextrading4j.hist.api.field.Price;
-import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
-import pl.zankowski.iextrading4j.hist.api.message.MessageHeader;
-import pl.zankowski.iextrading4j.hist.api.message.MessageProtocol;
-import pl.zankowski.iextrading4j.hist.api.message.trading.TradeMessage;
-import pl.zankowski.iextrading4j.hist.equities.tops.TopsMessageBlock;
-import pl.zankowski.iextrading4j.hist.test.ExtendedUnitTestBase;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.IOException;
 import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
+import org.junit.jupiter.api.Test;
+import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
+import pl.zankowski.iextrading4j.hist.api.field.Price;
+import pl.zankowski.iextrading4j.hist.api.message.MessageHeader;
+import pl.zankowski.iextrading4j.hist.api.message.MessageProtocol;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.api.message.trading.TradeMessage;
+import pl.zankowski.iextrading4j.hist.equities.tops.TopsMessageBlock;
+import pl.zankowski.iextrading4j.hist.test.ExtendedUnitTestBase;
 
 class Tops16SegmentTest extends ExtendedUnitTestBase {
 
@@ -43,5 +42,4 @@ class Tops16SegmentTest extends ExtendedUnitTestBase {
         assertThat(message.getPrice()).isEqualTo(new Price(999500L));
         assertThat(message.getTradeID()).isEqualTo(3914566);
     }
-
 }

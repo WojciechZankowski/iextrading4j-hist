@@ -1,5 +1,9 @@
 package pl.zankowski.iextrading4j.hist.test.segment;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.io.IOException;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
@@ -9,11 +13,6 @@ import pl.zankowski.iextrading4j.hist.api.message.MessageProtocol;
 import pl.zankowski.iextrading4j.hist.api.message.trading.TradeMessage;
 import pl.zankowski.iextrading4j.hist.equities.deep.DeepMessageBlock;
 import pl.zankowski.iextrading4j.hist.test.ExtendedUnitTestBase;
-
-import java.io.IOException;
-import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 class DeepSegmentTest extends ExtendedUnitTestBase {
 
@@ -43,5 +42,4 @@ class DeepSegmentTest extends ExtendedUnitTestBase {
         assertThat(message.getPrice()).isEqualTo(new Price(999500L));
         assertThat(message.getTradeID()).isEqualTo(3914566);
     }
-
 }
