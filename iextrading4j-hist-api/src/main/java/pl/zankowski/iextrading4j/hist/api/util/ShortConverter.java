@@ -2,6 +2,9 @@ package pl.zankowski.iextrading4j.hist.api.util;
 
 public class ShortConverter {
 
+    private ShortConverter() {
+    }
+
     public static int convertBytesToUnsignedShort(final byte[] bytes) {
         return convertBytesToShort(bytes) & 0xffff;
     }

@@ -18,14 +18,14 @@ public class IEXByteConverter {
                 (long) (0xff & bytes[3]) << 24 |
                 (long) (0xff & bytes[2]) << 16 |
                 (long) (0xff & bytes[1]) << 8 |
-                (long) (0xff & bytes[0]) << 0;
+                (0xff & bytes[0]);
     }
 
     public static int convertBytesToInt(final byte[] bytes) {
         return ((0xff & bytes[3]) << 24 |
                 (0xff & bytes[2]) << 16 |
                 (0xff & bytes[1]) << 8 |
-                (0xff & bytes[0]) << 0
+                (0xff & bytes[0])
         );
     }
 
@@ -44,7 +44,7 @@ public class IEXByteConverter {
     public static short convertBytesToShort(final byte[] bytes) {
         return (short) (
                 (0xff & bytes[1]) << 8 |
-                        (0xff & bytes[0]) << 0);
+                        (0xff & bytes[0]));
     }
 
     public static String convertBytesToString(final byte[] bytes) {

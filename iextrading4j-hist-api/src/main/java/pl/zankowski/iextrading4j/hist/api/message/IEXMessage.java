@@ -9,7 +9,7 @@ public abstract class IEXMessage implements Serializable {
 
     private final IEXMessageType messageType;
 
-    public IEXMessage(final IEXMessageType messageType) {
+    protected IEXMessage(final IEXMessageType messageType) {
         this.messageType = messageType;
     }
 

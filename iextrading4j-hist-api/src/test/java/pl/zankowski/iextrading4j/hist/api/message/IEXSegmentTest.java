@@ -27,11 +27,11 @@ class IEXSegmentTest {
         final IEXMessageHeader iexMessageHeader = defaultMessageHeader();
         final List<IEXMessage> iexMessageList = asList(defaultTradeMessage(), defaultTradeMessage());
 
-        final IEXSegment iexSegment_1 = new TestIEXSegment(iexMessageHeader, iexMessageList);
-        final IEXSegment iexSegment_2 = new TestIEXSegment(iexMessageHeader, iexMessageList);
+        final IEXSegment firstSegment = new TestIEXSegment(iexMessageHeader, iexMessageList);
+        final IEXSegment secondSegment = new TestIEXSegment(iexMessageHeader, iexMessageList);
 
-        assertThat(iexSegment_1).isEqualTo(iexSegment_2);
-        assertThat(iexSegment_1.hashCode()).isEqualTo(iexSegment_2.hashCode());
+        assertThat(firstSegment).isEqualTo(secondSegment);
+        assertThat(firstSegment).hasSameHashCodeAs(secondSegment);
     }
 
     private class TestIEXSegment extends IEXSegment {

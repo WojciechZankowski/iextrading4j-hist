@@ -12,8 +12,8 @@ import pl.zankowski.iextrading4j.hist.api.message.administrative.IEXShortSalePri
 import pl.zankowski.iextrading4j.hist.api.message.administrative.IEXSystemEventMessage;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.IEXTradingStatusMessage;
 import pl.zankowski.iextrading4j.hist.api.message.auction.IEXAuctionInformationMessage;
-import pl.zankowski.iextrading4j.hist.api.message.trading.IEXTradeMessage;
 import pl.zankowski.iextrading4j.hist.api.message.trading.IEXOfficialPriceMessage;
+import pl.zankowski.iextrading4j.hist.api.message.trading.IEXTradeMessage;
 import pl.zankowski.iextrading4j.hist.tops.trading.IEXQuoteUpdateMessage;
 
 import java.util.List;

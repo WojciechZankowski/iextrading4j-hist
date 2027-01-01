@@ -39,11 +39,11 @@ class IEXMessageHeaderTest {
 
     @Test
     void shouldTwoInstancesWithSameValuesBeEqual() {
-        final IEXMessageHeader iexMessageHeader_1 = defaultMessageHeader();
-        final IEXMessageHeader iexMessageHeader_2 = defaultMessageHeader();
+        final IEXMessageHeader firstMessageHeader = defaultMessageHeader();
+        final IEXMessageHeader secondMessageHeader = defaultMessageHeader();
 
-        assertThat(iexMessageHeader_1).isEqualTo(iexMessageHeader_2);
-        assertThat(iexMessageHeader_1.hashCode()).isEqualTo(iexMessageHeader_2.hashCode());
+        assertThat(firstMessageHeader).isEqualTo(secondMessageHeader);
+        assertThat(firstMessageHeader).hasSameHashCodeAs(secondMessageHeader);
     }
 
 }

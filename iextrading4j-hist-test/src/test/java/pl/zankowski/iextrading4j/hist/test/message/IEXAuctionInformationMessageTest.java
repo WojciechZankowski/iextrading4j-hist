@@ -23,10 +23,10 @@ class IEXAuctionInformationMessageTest extends ExtendedUnitTestBase {
         assertThat(message.getMessageType()).isEqualTo(IEXMessageType.AUCTION_INFORMATION);
         assertThat(message.getTimestamp()).isEqualTo(1509799500155613925L);
         assertThat(message.getSymbol()).isEqualTo("ZXIET");
-        assertThat(message.getPairedShares()).isEqualTo(0);
+        assertThat(message.getPairedShares()).isZero();
         assertThat(message.getReferencePrice()).isEqualTo(new IEXPrice(1000000));
         assertThat(message.getIndicativeClearingPrice()).isEqualTo(new IEXPrice(1000000));
-        assertThat(message.getImbalanceShares()).isEqualTo(0);
+        assertThat(message.getImbalanceShares()).isZero();
         assertThat(message.getSide()).isEqualTo(IEXSide.NO_IMBALANCE);
         assertThat(message.getExtensionNumber()).isEqualTo((byte) 0);
         assertThat(message.getEventTime()).isEqualTo(1509799800);

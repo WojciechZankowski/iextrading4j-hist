@@ -22,10 +22,10 @@ class IEXQuoteUpdateMessageTest extends ExtendedUnitTestBase {
         assertThat(message.getMessageType()).isEqualTo(IEXMessageType.QUOTE_UPDATE);
         assertThat(message.getTimestamp()).isEqualTo(1509795046074879944L);
         assertThat(message.getSymbol()).isEqualTo("A");
-        assertThat(message.getBidSize()).isEqualTo(0);
+        assertThat(message.getBidSize()).isZero();
         assertThat(message.getBidPrice()).isEqualTo(new IEXPrice(0));
         assertThat(message.getAskPrice()).isEqualTo(new IEXPrice(0));
-        assertThat(message.getAskSize()).isEqualTo(0);
+        assertThat(message.getAskSize()).isZero();
     }
 
 }

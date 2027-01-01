@@ -10,7 +10,7 @@ import static pl.zankowski.iextrading4j.hist.api.util.IEXByteEnumLookupUtil.look
 
 public enum IEXOperationalHaltStatus implements IEXByteEnum {
 
-    OPERATIONAL_TRADING_HALt((byte) 0x4f),
+    OPERATIONAL_TRADING_HALT((byte) 0x4f),
     NOT_OPERATIONAL_HALTED((byte) 0x4e);
 
     private static final Map<Byte, IEXOperationalHaltStatus> LOOKUP = new HashMap<>();

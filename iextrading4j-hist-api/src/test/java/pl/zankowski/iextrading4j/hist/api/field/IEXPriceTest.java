@@ -20,17 +20,17 @@ class IEXPriceTest {
         final long number = 1234567;
         final IEXPrice iexPrice = new IEXPrice(number);
 
-        assertThat(iexPrice.toString()).isEqualTo("123.4567");
+        assertThat(iexPrice).hasToString("123.4567");
     }
 
     @Test
     void twoObjectsShouldBeEqualWithTheSameNumberInside() {
         final long number = 43215678L;
-        final IEXPrice iexPrice_1 = new IEXPrice(number);
-        final IEXPrice iexPrice_2 = new IEXPrice(number);
+        final IEXPrice firstPrice = new IEXPrice(number);
+        final IEXPrice secondPrice = new IEXPrice(number);
 
-        assertThat(iexPrice_1).isEqualTo(iexPrice_2);
-        assertThat(iexPrice_1.hashCode()).isEqualTo(iexPrice_2.hashCode());
+        assertThat(firstPrice).isEqualTo(secondPrice);
+        assertThat(firstPrice).hasSameHashCodeAs(secondPrice);
     }
 
     @Test
@@ -38,10 +38,10 @@ class IEXPriceTest {
         final long biggerNumber = 12345678L;
         final long smallerNumber = 1234567L;
 
-        final IEXPrice iexPrice_1 = new IEXPrice(biggerNumber);
-        final IEXPrice iexPrice_2 = new IEXPrice(smallerNumber);
+        final IEXPrice biggerPrice = new IEXPrice(biggerNumber);
+        final IEXPrice smallerPrice = new IEXPrice(smallerNumber);
 
-        assertThat(iexPrice_1.compareTo(iexPrice_2)).isEqualTo(1);
+        assertThat(biggerPrice.compareTo(smallerPrice)).isEqualTo(1);
     }
 
     @Test
@@ -49,20 +49,20 @@ class IEXPriceTest {
         final long biggerNumber = 12345678L;
         final long smallerNumber = 1234567L;
 
-        final IEXPrice iexPrice_1 = new IEXPrice(smallerNumber);
-        final IEXPrice iexPrice_2 = new IEXPrice(biggerNumber);
+        final IEXPrice smallerPrice = new IEXPrice(smallerNumber);
+        final IEXPrice biggerPrice = new IEXPrice(biggerNumber);
 
-        assertThat(iexPrice_1.compareTo(iexPrice_2)).isEqualTo(-1);
+        assertThat(smallerPrice.compareTo(biggerPrice)).isEqualTo(-1);
     }
 
     @Test
     void compareShouldReturnZeroForEqualsNumbers() {
         final long number = 12345L;
 
-        final IEXPrice iexPrice_1 = new IEXPrice(number);
-        final IEXPrice iexPrice_2 = new IEXPrice(number);
+        final IEXPrice firstPrice = new IEXPrice(number);
+        final IEXPrice secondPrice = new IEXPrice(number);
 
-        assertThat(iexPrice_1.compareTo(iexPrice_2)).isEqualTo(0);
+        assertThat(firstPrice.compareTo(secondPrice)).isZero();
     }
 
     @Test

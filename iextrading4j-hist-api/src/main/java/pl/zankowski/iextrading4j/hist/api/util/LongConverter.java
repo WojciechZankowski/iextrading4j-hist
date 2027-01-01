@@ -13,7 +13,7 @@ public class LongConverter {
                 (long) (0xff & bytes[3]) << 24 |
                 (long) (0xff & bytes[2]) << 16 |
                 (long) (0xff & bytes[1]) << 8 |
-                (long) (0xff & bytes[0]);
+                (0xff & bytes[0]);
     }
 
     public static byte[] toByteArray(final long value) {

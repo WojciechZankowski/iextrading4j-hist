@@ -39,7 +39,7 @@ class TOPS15SegmentTest extends ExtendedUnitTestBase {
         assertThat(message.getMessageType()).isEqualTo(IEXMessageType.QUOTE_UPDATE);
         assertThat(message.getTimestamp()).isEqualTo(1509192000475229769L);
         assertThat(message.getSymbol()).isEqualTo("ZIEXT");
-        assertThat(message.getBidSize()).isEqualTo(0);
+        assertThat(message.getBidSize()).isZero();
         assertThat(message.getBidPrice()).isEqualTo(new IEXPrice(0));
         assertThat(message.getAskPrice()).isEqualTo(new IEXPrice(10000L));
         assertThat(message.getAskSize()).isEqualTo(100);
