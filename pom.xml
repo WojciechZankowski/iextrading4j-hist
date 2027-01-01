@@ -56,7 +56,7 @@
         <maven.source.plugin>3.3.1</maven.source.plugin>
         <maven.jar.plugin>3.4.2</maven.jar.plugin>
         <maven.javadoc.plugin>3.11.2</maven.javadoc.plugin>
-        <maven.clean.plugin>3.4.1</maven.clean.plugin>
+        <maven.clean.plugin>3.5.0</maven.clean.plugin>
         <maven.surefire.plugin>3.5.2</maven.surefire.plugin>
         <jacoco.maven.plugin>0.8.14</jacoco.maven.plugin>
         <jmh.version>1.37</jmh.version>
