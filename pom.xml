@@ -45,22 +45,24 @@
     </modules>
 
     <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
+        <maven.compiler.release>8</maven.compiler.release>
 
-        <maven.compiler.plugin>3.6.1</maven.compiler.plugin>
-        <maven.gpg.plugin>1.6</maven.gpg.plugin>
-        <maven.source.plugin>3.0.1</maven.source.plugin>
-        <maven.jar.plugin>3.0.2</maven.jar.plugin>
-        <maven.javadoc.plugin>2.10.4</maven.javadoc.plugin>
-        <nexus.staging.maven.plugin>1.6.8</nexus.staging.maven.plugin>
-        <maven.clean.plugin>3.0.0</maven.clean.plugin>
-        <maven.surefire.plugin>2.22.2</maven.surefire.plugin>
-        <jacoco.maven.plugin>0.8.6</jacoco.maven.plugin>
-        <jmh.version>1.34</jmh.version>
-        <junit.version>5.8.2</junit.version>
-        <equalsverifier.version>3.8.2</equalsverifier.version>
-        <assertj.version>3.22.0</assertj.version>
+        <maven.compiler.plugin>3.14.0</maven.compiler.plugin>
+        <maven.gpg.plugin>3.2.8</maven.gpg.plugin>
+        <maven.source.plugin>3.3.1</maven.source.plugin>
+        <maven.jar.plugin>3.4.2</maven.jar.plugin>
+        <maven.javadoc.plugin>3.11.2</maven.javadoc.plugin>
+        <maven.clean.plugin>3.4.1</maven.clean.plugin>
+        <maven.surefire.plugin>3.5.2</maven.surefire.plugin>
+        <jacoco.maven.plugin>0.8.14</jacoco.maven.plugin>
+        <jmh.version>1.37</jmh.version>
+        <junit.version>5.11.4</junit.version>
+        <equalsverifier.version>3.15.5</equalsverifier.version>
+        <assertj.version>3.27.3</assertj.version>
     </properties>
 
     <dependencyManagement>
@@ -68,13 +70,13 @@
             <dependency>
                 <groupId>pl.zankowski</groupId>
                 <artifactId>iextrading4j-hist-api</artifactId>
-                <version>1.4.0</version>
+                <version>${project.version}</version>
             </dependency>
 
             <dependency>
                 <groupId>pl.zankowski</groupId>
                 <artifactId>iextrading4j-hist-api</artifactId>
-                <version>1.4.0</version>
+                <version>${project.version}</version>
                 <type>test-jar</type>
                 <scope>test</scope>
             </dependency>
@@ -82,19 +84,19 @@
             <dependency>
                 <groupId>pl.zankowski</groupId>
                 <artifactId>iextrading4j-hist-tops</artifactId>
-                <version>1.4.0</version>
+                <version>${project.version}</version>
             </dependency>
 
             <dependency>
                 <groupId>pl.zankowski</groupId>
                 <artifactId>iextrading4j-hist-deep</artifactId>
-                <version>1.4.0</version>
+                <version>${project.version}</version>
             </dependency>
 
             <dependency>
                 <groupId>pl.zankowski</groupId>
                 <artifactId>iextrading4j-hist-samples</artifactId>
-                <version>1.4.0</version>
+                <version>${project.version}</version>
             </dependency>
 
             <dependency>
@@ -108,7 +110,7 @@
             <dependency>
                 <groupId>com.google.guava</groupId>
                 <artifactId>guava</artifactId>
-                <version>31.0.1-jre</version>
+                <version>33.4.8-jre</version>
             </dependency>
 
             <dependency>
@@ -147,7 +149,21 @@
             <dependency>
                 <groupId>org.mockito</groupId>
                 <artifactId>mockito-core</artifactId>
-                <version>2.27.0</version>
+                <version>4.11.0</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>net.bytebuddy</groupId>
+                <artifactId>byte-buddy</artifactId>
+                <version>1.17.6</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>net.bytebuddy</groupId>
+                <artifactId>byte-buddy-agent</artifactId>
+                <version>1.17.6</version>
                 <scope>test</scope>
             </dependency>
 
@@ -177,6 +193,7 @@
                     <configuration>
                         <source>${maven.compiler.source}</source>
                         <target>${maven.compiler.target}</target>
+                        <release>${maven.compiler.release}</release>
                     </configuration>
                 </plugin>
 
@@ -230,6 +247,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-gpg-plugin</artifactId>
+                    <version>${maven.gpg.plugin}</version>
                     <executions>
                         <execution>
                             <id>sign-artifacts</id>
@@ -242,17 +260,6 @@
                 </plugin>
 
                 <plugin>
-                    <groupId>org.sonatype.plugins</groupId>
-                    <artifactId>nexus-staging-maven-plugin</artifactId>
-                    <extensions>true</extensions>
-                    <configuration>
-                        <serverId>ossrh</serverId>
-                        <nexusUrl>https://oss.sonatype.org/</nexusUrl>
-                        <autoReleaseAfterClose>true</autoReleaseAfterClose>
-                    </configuration>
-                </plugin>
-
-                <plugin>
                     <groupId>org.jacoco</groupId>
                     <artifactId>jacoco-maven-plugin</artifactId>
                     <version>${jacoco.maven.plugin}</version>
@@ -260,13 +267,6 @@
                         <execution>
                             <goals>
                                 <goal>prepare-agent</goal>
-                            </goals>
-                        </execution>
-                        <execution>
-                            <id>report</id>
-                            <phase>test</phase>
-                            <goals>
-                                <goal>report-aggregate</goal>
                             </goals>
                         </execution>
                     </executions>
@@ -299,19 +299,17 @@
                     </plugin>
 
                     <plugin>
-                        <groupId>org.sonatype.plugins</groupId>
-                        <artifactId>nexus-staging-maven-plugin</artifactId>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.12.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                        </configuration>
                     </plugin>
                 </plugins>
             </build>
         </profile>
     </profiles>
-
-    <distributionManagement>
-        <snapshotRepository>
-            <id>ossrh</id>
-            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-        </snapshotRepository>
-    </distributionManagement>
 
 </project>

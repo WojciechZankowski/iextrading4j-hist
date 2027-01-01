@@ -1,20 +1,19 @@
 # IEXTrading4j HIST: Open source IEX Trading TOPS and DEEP library
 
 [![Build Status](https://github.com/WojciechZankowski/iextrading4j-hist/actions/workflows/main.yml/badge.svg?branch=master)](https://github.com/WojciechZankowski/iextrading4j-hist/actions/workflows/main.yml?query=branch%3Amaster)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/pl.zankowski/iextrading4j-hist-all/badge.svg)](https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22pl.zankowski%22%20AND%20a%3A%22iextrading4j-hist-all%22)
+[![Maven Central](https://img.shields.io/maven-central/v/pl.zankowski/iextrading4j-hist-all?logo=apachemaven&color=blue)](https://central.sonatype.com/artifact/pl.zankowski/iextrading4j-hist-all)
 [![codecov](https://codecov.io/gh/WojciechZankowski/iextrading4j-hist/branch/master/graph/badge.svg)](https://codecov.io/gh/WojciechZankowski/iextrading4j-hist)
 [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=pl.zankowski%3Aiextrading4j-hist&metric=alert_status)](https://sonarcloud.io/dashboard/index/pl.zankowski:iextrading4j-hist)
 
 ## Table of Contents
 
 * [Quick Start](#quick-start)
-* [Description](#description)  
+* [Description](#description)
+* [Modules and building](#modules-and-building)
 * [IEX Trading](#iex-trading)
   * [DEEP](#deep)
   * [TOPS](#tops)
 * [Sample](#sample)
-  * [DEEP](#deep)
-  * [TOPS](#tops)
 * [Roadmap](#roadmap)
 * [License](#license)
 
@@ -30,7 +29,7 @@ Java SE 8 or greater is required to use IEXTrading4j HIST library.
 </dependency>
 ```
 
-Library is up to:
+The existing parsers target these specifications:
 
 * TOPS 1.6 version 1.66 - October 19, 2021
 * TOPS 1.5 version 1.56 - May 9, 2017
@@ -38,11 +37,34 @@ Library is up to:
 
 ## Description
 
-IEX Trading allows users to receive their market data completly for free. Their data can be accessed in real-time during market session or can be downloaded as recorded sessions in PCAP data format. Market Data is transported in binary format and can be read according to specification shared on their site. 
+This library decodes IEX market data messages from binary UDP payloads into
+Java objects. It does not retrieve market data or manage live connections.
+For current specifications, sample captures, and access requirements, see
+[IEX market data resources](https://www.iex.io/resources/trading/market-data).
 
-This library allows you to transform binary packets into human readable Market Data events in Java.
+DEEP+, snapshots, and options feeds are not yet supported; see the
+[modernization plan](MODERNIZATION_PLAN.md).
 
-More on this topic can found here: [IEX Trading Market Data](https://www.iextrading.com/trading/market-data/)
+## Modules and building
+
+| Module | Purpose |
+| --- | --- |
+| `iextrading4j-hist-api` | Shared message types and binary utilities |
+| `iextrading4j-hist-tops`, `iextrading4j-hist-deep` | TOPS and DEEP decoders |
+| `iextrading4j-hist-all` | Dependency aggregator for the library modules |
+| `iextrading4j-hist-samples` | PCAP reader examples |
+| `iextrading4j-hist-test` | Integration fixtures and aggregate coverage |
+| `iextrading4j-hist-performance` | JMH benchmarks |
+
+Build and run the tests with Maven 3.6.3+ and JDK 8, 11, 17, 21, or 25:
+
+```shell
+mvn clean verify
+```
+
+The aggregate JaCoCo report is written to
+`iextrading4j-hist-test/target/site/jacoco-aggregate/index.html`. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for release and CI details.
 
 ## IEX Trading
 
@@ -59,7 +81,7 @@ IEX was created in response to questionable trading practices that had become wi
 * Slightly delaying market pricing data to all customers (no colocation).
 * Refusing to pay for order flow.
 
-Check out their beautiful site: [IEX Trading](https://iextrading.com/)
+See also [IEX Exchange](https://www.iex.io/equities).
 
 ### DEEP
 
@@ -75,71 +97,33 @@ TOPS also provides last trade price and size information. Trades resulting from 
 
 ## Sample
 
-To run samples it is required to have pcap library (Npcap recommended) installed on computer. Make sure to select checkbox "Install with WinPcap API-compatible mode" if you're using Windows.
-You will also need to import org.pcap4j:
-```xml
-    <dependency>
-      <groupId>org.pcap4j</groupId>
-      <artifactId>pcap4j-core</artifactId>
-      <version>1.7.5</version>
-    </dependency>
-    <dependency>
-      <groupId>org.pcap4j</groupId>
-      <artifactId>pcap4j-packetfactory-static</artifactId>
-      <version>1.7.5</version>
-    </dependency>
-```
-
-### TOPS
-
-```java 
-private void readTOPSsample() throws PcapNativeException, InterruptedException, NotOpenException {
-    PcapHandle handle = Pcaps.openOffline("path_to_pcap", PcapHandle.TimestampPrecision.NANO);
-
-    handle.loop(-1, new PacketListener() {
-        @Override
-        public void gotPacket(Packet packet) {
-            byte[] data = packet.getPayload().getPayload().getPayload().getRawData();
-            IEXSegment block = IEXTOPSMessageBlock.createIEXSegment(data);
-            System.out.println(block);
-        }
-    });
-
-    handle.close();
-}
-```
-
-### DEEP
+Once you have extracted an IEX UDP payload as a `byte[]`, decode it with the
+appropriate parser:
 
 ```java
-private void readDEEPsample() throws PcapNativeException, InterruptedException, NotOpenException {
-    PcapHandle handle = Pcaps.openOffline("path_to_pcap", PcapHandle.TimestampPrecision.NANO);
+import pl.zankowski.iextrading4j.hist.api.message.IEXSegment;
+import pl.zankowski.iextrading4j.hist.tops.IEXTOPSMessageBlock;
+import pl.zankowski.iextrading4j.hist.deep.IEXDEEPMessageBlock;
 
-    handle.loop(-1, new PacketListener() {
-        @Override
-        public void gotPacket(Packet packet) {
-            byte[] data = packet.getPayload().getPayload().getPayload().getRawData();
-            IEXSegment block = IEXDEEPMessageBlock.createIEXSegment(data);
-            System.out.println(block);
-        }
-    });
-
-    handle.close();
-}
+IEXSegment tops = IEXTOPSMessageBlock.createIEXSegment(topsPayload);
+IEXSegment deep = IEXDEEPMessageBlock.createIEXSegment(deepPayload);
 ```
+
+`TOPSSample` and `DEEPSample` in the samples module accept a PCAP file path
+as their single argument when run from an IDE. They require libpcap or Npcap with WinPcap
+compatibility enabled on Windows. The examples assume Ethernet/IP/UDP
+packets containing the corresponding IEX feed; filter unrelated traffic
+before using them.
 
 ## Roadmap
 
-* Code coverage
-* Cleanup
+See [MODERNIZATION_PLAN.md](MODERNIZATION_PLAN.md).
 
 ## License
 
 Code and documentation released under the Apache License, Version 2.0
 
-Data provided for free by [IEX](https://iextrading.com/developer).
-
-IEX Trading API Exhibit A: [Exhibit A](https://iextrading.com/api-exhibit-a)
+Market data is subject to [IEX's access and usage terms](https://www.iex.io/resources/trading/market-data).
 
 ## Donations
 
