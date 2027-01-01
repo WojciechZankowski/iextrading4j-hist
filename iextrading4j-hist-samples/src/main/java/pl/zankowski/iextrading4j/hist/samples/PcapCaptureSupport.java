@@ -21,25 +21,38 @@ public final class PcapCaptureSupport {
     }
 
     public static InputStream extractGzip(final Path path) throws IOException {
-        return new GZIPInputStream(Files.newInputStream(path));
+        final InputStream input = Files.newInputStream(path);
+        try {
+            return new GZIPInputStream(input);
+        } catch (final IOException | RuntimeException exception) {
+            try {
+                input.close();
+            } catch (final IOException closeException) {
+                exception.addSuppressed(closeException);
+            }
+            throw exception;
+        }
     }
 
     public static PcapCapture open(final String pcapPath) throws IOException, PcapNativeException {
         final Path path = java.nio.file.Paths.get(pcapPath);
         if (!isGzip(path)) {
-            return new PcapCapture(Pcaps.openOffline(path.toString(), PcapHandle.TimestampPrecision.NANO), null);
+            return new PcapCapture(path, null);
         }
         final Path captureDirectory = java.nio.file.Paths.get(System.getProperty("user.home"), ".iextrading4j-hist");
         Files.createDirectories(captureDirectory);
         final Path extracted = Files.createTempFile(captureDirectory, "capture-", ".pcap");
-        try (InputStream input = extractGzip(path)) {
-            Files.copy(input, extracted, StandardCopyOption.REPLACE_EXISTING);
-        }
         try {
-            final PcapHandle handle = Pcaps.openOffline(extracted.toString(), PcapHandle.TimestampPrecision.NANO);
-            return new PcapCapture(handle, extracted);
-        } catch (final PcapNativeException | RuntimeException exception) {
-            Files.deleteIfExists(extracted);
+            try (InputStream input = extractGzip(path)) {
+                Files.copy(input, extracted, StandardCopyOption.REPLACE_EXISTING);
+            }
+            return new PcapCapture(extracted, extracted);
+        } catch (final IOException | PcapNativeException | RuntimeException exception) {
+            try {
+                Files.deleteIfExists(extracted);
+            } catch (final IOException cleanupException) {
+                exception.addSuppressed(cleanupException);
+            }
             throw exception;
         }
     }
@@ -62,9 +75,9 @@ public final class PcapCaptureSupport {
         private final PcapHandle handle;
         private final Path extractedPath;
 
-        private PcapCapture(final PcapHandle handle, final Path extractedPath) {
-            this.handle = handle;
+        private PcapCapture(final Path path, final Path extractedPath) throws PcapNativeException {
             this.extractedPath = extractedPath;
+            this.handle = Pcaps.openOffline(path.toString(), PcapHandle.TimestampPrecision.NANO);
         }
 
         public PcapHandle getHandle() {

@@ -12,6 +12,7 @@ import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.stream.Stream;
 import java.util.zip.GZIPOutputStream;
 import java.util.zip.ZipException;
 import org.junit.jupiter.api.Test;
@@ -73,6 +74,22 @@ class SamplesTest {
         Path gzipPcap = directory.resolve("bad.pcap.gz");
         Files.write(gzipPcap, new byte[] {1, 2, 3});
         assertThrows(ZipException.class, () -> PcapCaptureSupport.extractGzip(gzipPcap));
+    }
+
+    @Test
+    void removesTemporaryCaptureWhenGzipExtractionFails(@TempDir Path directory) throws Exception {
+        Path gzipPcap = directory.resolve("bad.pcap.gz");
+        Files.write(gzipPcap, new byte[] {1, 2, 3});
+        String originalHome = System.getProperty("user.home");
+        try {
+            System.setProperty("user.home", directory.toString());
+            assertThrows(ZipException.class, () -> PcapCaptureSupport.open(gzipPcap.toString()));
+            try (Stream<Path> files = Files.list(directory.resolve(".iextrading4j-hist"))) {
+                assertEquals(0, files.count());
+            }
+        } finally {
+            System.setProperty("user.home", originalHome);
+        }
     }
 
     @Test
