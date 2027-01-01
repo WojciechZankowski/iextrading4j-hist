@@ -7,8 +7,8 @@ import org.pcap4j.core.PcapNativeException;
 import org.pcap4j.core.Pcaps;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import pl.zankowski.iextrading4j.hist.api.message.IEXSegment;
-import pl.zankowski.iextrading4j.hist.tops.IEXTOPSMessageBlock;
+import pl.zankowski.iextrading4j.hist.api.message.Segment;
+import pl.zankowski.iextrading4j.hist.equities.tops.TOPSMessageBlock;
 
 public class TOPSSample {
 
@@ -27,7 +27,7 @@ public class TOPSSample {
         try {
             PacketListener packetListener = packet -> {
                 final byte[] data = packet.getPayload().getPayload().getPayload().getRawData();
-                final IEXSegment block = IEXTOPSMessageBlock.createIEXSegment(data);
+                final Segment block = TOPSMessageBlock.createIEXSegment(data);
                 LOGGER.info("{}", block);
             };
             handle.loop(-1, packetListener);

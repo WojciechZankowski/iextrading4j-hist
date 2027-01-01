@@ -1,0 +1,34 @@
+package pl.zankowski.iextrading4j.hist.equities.deep.plus.trading;
+
+import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
+import pl.zankowski.iextrading4j.hist.equities.deep.plus.DeepPlusMessageType;
+
+import java.util.Arrays;
+
+public class OrderDeleteMessage extends Message {
+
+    public static final int LENGTH = 26;
+
+    private final long timestamp;
+    private final String symbol;
+    private final long orderId;
+
+    private OrderDeleteMessage(final long timestamp, final String symbol, final long orderId) {
+        super(DeepPlusMessageType.ORDER_DELETE);
+        this.timestamp = timestamp;
+        this.symbol = symbol;
+        this.orderId = orderId;
+    }
+
+    public static OrderDeleteMessage createIEXMessage(final byte[] bytes) {
+        final long timestamp = ByteConverter.convertBytesToLong(Arrays.copyOfRange(bytes, 2, 10));
+        final String symbol = ByteConverter.convertBytesToString(Arrays.copyOfRange(bytes, 10, 18));
+        final long orderId = ByteConverter.convertBytesToLong(Arrays.copyOfRange(bytes, 18, 26));
+        return new OrderDeleteMessage(timestamp, symbol, orderId);
+    }
+
+    public long getTimestamp() { return timestamp; }
+    public String getSymbol() { return symbol; }
+    public long getOrderId() { return orderId; }
+}

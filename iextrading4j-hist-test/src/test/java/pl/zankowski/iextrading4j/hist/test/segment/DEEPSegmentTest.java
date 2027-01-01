@@ -1,13 +1,13 @@
 package pl.zankowski.iextrading4j.hist.test.segment;
 
 import org.junit.jupiter.api.Test;
-import pl.zankowski.iextrading4j.hist.api.IEXMessageType;
-import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
-import pl.zankowski.iextrading4j.hist.api.message.IEXMessage;
-import pl.zankowski.iextrading4j.hist.api.message.IEXMessageHeader;
-import pl.zankowski.iextrading4j.hist.api.message.IEXMessageProtocol;
-import pl.zankowski.iextrading4j.hist.api.message.trading.IEXTradeMessage;
-import pl.zankowski.iextrading4j.hist.deep.IEXDEEPMessageBlock;
+import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
+import pl.zankowski.iextrading4j.hist.api.field.Price;
+import pl.zankowski.iextrading4j.hist.api.message.Message;
+import pl.zankowski.iextrading4j.hist.api.message.MessageHeader;
+import pl.zankowski.iextrading4j.hist.api.message.MessageProtocol;
+import pl.zankowski.iextrading4j.hist.api.message.trading.TradeMessage;
+import pl.zankowski.iextrading4j.hist.equities.deep.DEEPMessageBlock;
 import pl.zankowski.iextrading4j.hist.test.ExtendedUnitTestBase;
 
 import java.io.IOException;
@@ -21,11 +21,11 @@ class DEEPSegmentTest extends ExtendedUnitTestBase {
     void testDeepSegment() throws IOException {
         final byte[] packet = loadPacket("DEEPSegment.dump");
 
-        final IEXDEEPMessageBlock segment = IEXDEEPMessageBlock.createIEXSegment(packet);
+        final DEEPMessageBlock segment = DEEPMessageBlock.createIEXSegment(packet);
 
-        final IEXMessageHeader messageHeader = segment.getMessageHeader();
+        final MessageHeader messageHeader = segment.getMessageHeader();
         assertThat(messageHeader.getVersion()).isEqualTo((byte) 1);
-        assertThat(messageHeader.getMessageProtocolID()).isEqualTo(IEXMessageProtocol.DEEP);
+        assertThat(messageHeader.getMessageProtocolID()).isEqualTo(MessageProtocol.DEEP);
         assertThat(messageHeader.getChannelID()).isEqualTo(1);
         assertThat(messageHeader.getSessionID()).isEqualTo(1145176064);
         assertThat(messageHeader.getPayloadLength()).isEqualTo((short) 40);
@@ -34,13 +34,13 @@ class DEEPSegmentTest extends ExtendedUnitTestBase {
         assertThat(messageHeader.getFirstMessageSequenceNumber()).isEqualTo(25846);
         assertThat(messageHeader.getSendTime()).isEqualTo(1509799811104335442L);
 
-        final List<IEXMessage> messages = segment.getMessages();
-        final IEXTradeMessage message = (IEXTradeMessage) messages.get(0);
-        assertThat(message.getMessageType()).isEqualTo(IEXMessageType.TRADE_REPORT);
+        final List<Message> messages = segment.getMessages();
+        final TradeMessage message = (TradeMessage) messages.get(0);
+        assertThat(message.getMessageType()).isEqualTo(CommonMessageType.TRADE_REPORT);
         assertThat(message.getTimestamp()).isEqualTo(1509799811101738406L);
         assertThat(message.getSymbol()).isEqualTo("ZXIET");
         assertThat(message.getSize()).isEqualTo(471);
-        assertThat(message.getPrice()).isEqualTo(new IEXPrice(999500L));
+        assertThat(message.getPrice()).isEqualTo(new Price(999500L));
         assertThat(message.getTradeID()).isEqualTo(3914566);
     }
 

@@ -7,8 +7,8 @@ import org.pcap4j.core.PcapNativeException;
 import org.pcap4j.core.Pcaps;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import pl.zankowski.iextrading4j.hist.api.message.IEXSegment;
-import pl.zankowski.iextrading4j.hist.deep.IEXDEEPMessageBlock;
+import pl.zankowski.iextrading4j.hist.api.message.Segment;
+import pl.zankowski.iextrading4j.hist.equities.deep.DEEPMessageBlock;
 
 public class DEEPSample {
 
@@ -27,7 +27,7 @@ public class DEEPSample {
         try {
             PacketListener packetListener = packet -> {
                 final byte[] data = packet.getPayload().getPayload().getPayload().getRawData();
-                final IEXSegment block = IEXDEEPMessageBlock.createIEXSegment(data);
+                final Segment block = DEEPMessageBlock.createIEXSegment(data);
                 LOGGER.info("{}", block);
             };
             handle.loop(-1, packetListener);

@@ -8,12 +8,12 @@ import org.openjdk.jmh.annotations.OutputTimeUnit;
 import org.openjdk.jmh.annotations.Scope;
 import org.openjdk.jmh.annotations.Setup;
 import org.openjdk.jmh.annotations.State;
-import pl.zankowski.iextrading4j.hist.api.message.IEXSegment;
+import pl.zankowski.iextrading4j.hist.api.message.Segment;
 
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
-import static pl.zankowski.iextrading4j.hist.tops.IEXTOPSMessageBlock.createIEXSegment;
+import static pl.zankowski.iextrading4j.hist.equities.tops.TOPSMessageBlock.createIEXSegment;
 
 public class BigSegmentBenchmark extends PerformanceTestBase {
 
@@ -32,7 +32,7 @@ public class BigSegmentBenchmark extends PerformanceTestBase {
     @Benchmark
     @BenchmarkMode(Mode.AverageTime)
     @OutputTimeUnit(TimeUnit.MICROSECONDS)
-    public IEXSegment bigSegmentBenchmark(final BenchmarkState benchmarkState) {
+    public Segment bigSegmentBenchmark(final BenchmarkState benchmarkState) {
         return createIEXSegment(benchmarkState.packet);
     }
 

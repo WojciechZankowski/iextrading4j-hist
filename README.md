@@ -25,7 +25,7 @@ Java SE 8 or greater is required to use IEXTrading4j HIST library.
 <dependency>
 	<groupId>pl.zankowski</groupId>
 	<artifactId>iextrading4j-hist-all</artifactId>
-	<version>1.4.0</version>
+	<version>2.0.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -34,6 +34,7 @@ The existing parsers target these specifications:
 * TOPS 1.6 version 1.66 - October 19, 2021
 * TOPS 1.5 version 1.56 - May 9, 2017
 * DEEP version 1.08 - October 19, 2021
+* DEEP+ version 1.06 - October 8, 2026
 
 ## Description
 
@@ -42,15 +43,16 @@ Java objects. It does not retrieve market data or manage live connections.
 For current specifications, sample captures, and access requirements, see
 [IEX market data resources](https://www.iex.io/resources/trading/market-data).
 
-DEEP+, snapshots, and options feeds are not yet supported; see the
+Snapshot and options feeds are not yet supported; DEEP+ live decoding is supported;
+see the
 [modernization plan](MODERNIZATION_PLAN.md).
 
 ## Modules and building
 
 | Module | Purpose |
 | --- | --- |
-| `iextrading4j-hist-api` | Shared message types and binary utilities |
-| `iextrading4j-hist-tops`, `iextrading4j-hist-deep` | TOPS and DEEP decoders |
+| `iextrading4j-hist-api` | Shared transport, framing, values, and binary utilities |
+| `iextrading4j-hist-equities` | TOPS, DEEP, and DEEP+ equity decoders |
 | `iextrading4j-hist-all` | Dependency aggregator for the library modules |
 | `iextrading4j-hist-samples` | PCAP reader examples |
 | `iextrading4j-hist-test` | Integration fixtures and aggregate coverage |
@@ -102,8 +104,8 @@ appropriate parser:
 
 ```java
 import pl.zankowski.iextrading4j.hist.api.message.IEXSegment;
-import pl.zankowski.iextrading4j.hist.tops.IEXTOPSMessageBlock;
-import pl.zankowski.iextrading4j.hist.deep.IEXDEEPMessageBlock;
+import pl.zankowski.iextrading4j.hist.equities.tops.IEXTOPSMessageBlock;
+import pl.zankowski.iextrading4j.hist.equities.deep.IEXDEEPMessageBlock;
 
 IEXSegment tops = IEXTOPSMessageBlock.createIEXSegment(topsPayload);
 IEXSegment deep = IEXDEEPMessageBlock.createIEXSegment(deepPayload);

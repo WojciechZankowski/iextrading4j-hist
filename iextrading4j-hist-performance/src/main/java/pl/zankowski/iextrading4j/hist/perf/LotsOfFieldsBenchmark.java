@@ -8,12 +8,12 @@ import org.openjdk.jmh.annotations.OutputTimeUnit;
 import org.openjdk.jmh.annotations.Scope;
 import org.openjdk.jmh.annotations.Setup;
 import org.openjdk.jmh.annotations.State;
-import pl.zankowski.iextrading4j.hist.api.message.IEXMessage;
+import pl.zankowski.iextrading4j.hist.api.message.Message;
 
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
-import static pl.zankowski.iextrading4j.hist.api.message.auction.IEXAuctionInformationMessage.createIEXMessage;
+import static pl.zankowski.iextrading4j.hist.api.message.auction.AuctionInformationMessage.createIEXMessage;
 
 public class LotsOfFieldsBenchmark extends PerformanceTestBase {
 
@@ -32,7 +32,7 @@ public class LotsOfFieldsBenchmark extends PerformanceTestBase {
     @Benchmark
     @BenchmarkMode(Mode.AverageTime)
     @OutputTimeUnit(TimeUnit.MICROSECONDS)
-    public IEXMessage lotsOfFieldsBenchmark(final LotsOfFieldsBenchmark.BenchmarkState benchmarkState) {
+    public Message lotsOfFieldsBenchmark(final LotsOfFieldsBenchmark.BenchmarkState benchmarkState) {
         return createIEXMessage(benchmarkState.packet);
     }
 }

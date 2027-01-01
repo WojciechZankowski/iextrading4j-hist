@@ -55,7 +55,7 @@ server ID `central`, and a configured GPG signing key. See the
 [Central publishing guide](https://central.sonatype.org/publish/publish-portal-maven/)
 and [signing requirements](https://central.sonatype.org/publish/requirements/).
 
-Before a release, update the reactor version: the current `1.4.0` artifacts
+Before a release, update the reactor version: the current `2.0.0-SNAPSHOT` artifacts
 have already been published. To inspect an unsigned bundle locally without
 uploading it, run:
 
