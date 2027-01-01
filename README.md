@@ -1,4 +1,4 @@
-# IEXTrading4j HIST: Open source IEX Trading TOPS and DEEP library
+# IEXTrading4j HIST: Open source IEX Trading TOPS, DEEP, and DEEP+ library
 
 [![Build Status](https://github.com/WojciechZankowski/iextrading4j-hist/actions/workflows/main.yml/badge.svg?branch=master)](https://github.com/WojciechZankowski/iextrading4j-hist/actions/workflows/main.yml?query=branch%3Amaster)
 [![Maven Central](https://img.shields.io/maven-central/v/pl.zankowski/iextrading4j-hist-all?logo=apachemaven&color=blue)](https://central.sonatype.com/artifact/pl.zankowski/iextrading4j-hist-all)
@@ -25,7 +25,7 @@ Java SE 8 or greater is required to use IEXTrading4j HIST library.
 <dependency>
 	<groupId>pl.zankowski</groupId>
 	<artifactId>iextrading4j-hist-all</artifactId>
-	<version>1.4.0</version>
+	<version>2.0.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -34,6 +34,7 @@ The existing parsers target these specifications:
 * TOPS 1.6 version 1.66 - October 19, 2021
 * TOPS 1.5 version 1.56 - May 9, 2017
 * DEEP version 1.08 - October 19, 2021
+* DEEP+ version 1.06 - October 8, 2026
 
 ## Description
 
@@ -42,15 +43,17 @@ Java objects. It does not retrieve market data or manage live connections.
 For current specifications, sample captures, and access requirements, see
 [IEX market data resources](https://www.iex.io/resources/trading/market-data).
 
-DEEP+, snapshots, and options feeds are not yet supported; see the
-[modernization plan](MODERNIZATION_PLAN.md).
+Equity snapshot formats and options SBE foundations are supported. Live TCP
+connections and snapshot synchronization remain application responsibilities;
+see the [modernization plan](MODERNIZATION_PLAN.md).
 
 ## Modules and building
 
 | Module | Purpose |
 | --- | --- |
-| `iextrading4j-hist-api` | Shared message types and binary utilities |
-| `iextrading4j-hist-tops`, `iextrading4j-hist-deep` | TOPS and DEEP decoders |
+| `iextrading4j-hist-api` | Shared transport, framing, values, and binary utilities |
+| `iextrading4j-hist-equities` | TOPS, DEEP, and DEEP+ equity decoders |
+| `iextrading4j-hist-options` | Options transport/SBE foundation and TOPS/DEEP template support |
 | `iextrading4j-hist-all` | Dependency aggregator for the library modules |
 | `iextrading4j-hist-samples` | PCAP reader examples |
 | `iextrading4j-hist-test` | Integration fixtures and aggregate coverage |
@@ -62,9 +65,18 @@ Build and run the tests with Maven 3.6.3+ and JDK 8, 11, 17, 21, or 25:
 mvn clean verify
 ```
 
+Format Java sources with Palantir Java Format through Spotless:
+
+```shell
+mvn spotless:apply
+mvn spotless:check
+```
+
+Spotless 3.12.0 requires Maven to run on JDK 17 or newer.
+
 The aggregate JaCoCo report is written to
 `iextrading4j-hist-test/target/site/jacoco-aggregate/index.html`. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for release and CI details.
+[CONTRIBUTING.md](.github/CONTRIBUTING.md) for release and CI details.
 
 ## IEX Trading
 
@@ -101,19 +113,55 @@ Once you have extracted an IEX UDP payload as a `byte[]`, decode it with the
 appropriate parser:
 
 ```java
-import pl.zankowski.iextrading4j.hist.api.message.IEXSegment;
-import pl.zankowski.iextrading4j.hist.tops.IEXTOPSMessageBlock;
-import pl.zankowski.iextrading4j.hist.deep.IEXDEEPMessageBlock;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.equities.tops.TopsMessageBlock;
+import pl.zankowski.iextrading4j.hist.equities.deep.DeepMessageBlock;
+import pl.zankowski.iextrading4j.hist.equities.deep.plus.DeepPlusMessageBlock;
 
-IEXSegment tops = IEXTOPSMessageBlock.createIEXSegment(topsPayload);
-IEXSegment deep = IEXDEEPMessageBlock.createIEXSegment(deepPayload);
+TopsMessageBlock tops = TopsMessageBlock.createIEXSegment(topsPayload);
+DeepMessageBlock deep = DeepMessageBlock.createIEXSegment(deepPayload);
+DeepPlusMessageBlock deepPlus = DeepPlusMessageBlock.createIEXSegment(deepPlusPayload);
+
+for (TopsMessage message : tops.getMessages()) { /* handle TOPS messages */ }
+for (DeepMessage message : deep.getMessages()) { /* handle DEEP messages */ }
+for (DeepPlusMessage message : deepPlus.getMessages()) { /* handle DEEP+ messages */ }
 ```
 
-`TOPSSample` and `DEEPSample` in the samples module accept a PCAP file path
+The feed interfaces identify supported message classes, including shared types:
+
+| Messages | TOPS | DEEP | DEEP+ |
+| --- | --- | --- | --- |
+| System event, security directory, trading status, operational halt, short sale price test, retail liquidity, trade | Yes | Yes | Yes |
+| Official price, auction information | Yes | Yes | No |
+| Security event | No | Yes | Yes |
+| Quote update | Yes | No | No |
+| Price level update | No | Yes | No |
+| Add, modify, delete and execute order; clear book | No | No | Yes |
+
+`Message` is now an interface; custom subclasses of the former abstract class
+can extend `AbstractMessage` instead. `Segment` is generic, and its
+`getMessages()` returns the feed-specific message type. Code assigning the
+result to `List<Message>` should use `List<? extends Message>` or the
+appropriate feed type. This is a source and binary incompatible API change.
+Previously serialized message objects are not compatible with the new hierarchy.
+
+`TopsSample`, `DeepSample`, and `DeepPlusSample` in the samples module accept a PCAP file path
 as their single argument when run from an IDE. They require libpcap or Npcap with WinPcap
 compatibility enabled on Windows. The examples assume Ethernet/IP/UDP
 packets containing the corresponding IEX feed; filter unrelated traffic
 before using them.
+
+The DEEP+ sample also processes legacy single-channel `DPLS` and channelized
+`DPLC` captures using the same message decoder. Each sample accepts uncompressed
+PCAP files and gzip-compressed `.pcap.gz` or `.cap.gz` files.
+
+For example:
+
+```shell
+java -cp <sample-classpath> pl.zankowski.iextrading4j.hist.samples.DeepPlusSample <pcap>
+```
 
 ## Roadmap
 

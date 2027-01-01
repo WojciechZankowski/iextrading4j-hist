@@ -1,31 +1,30 @@
 package pl.zankowski.iextrading4j.hist.test.segment;
 
-import org.junit.jupiter.api.Test;
-import pl.zankowski.iextrading4j.hist.api.IEXMessageType;
-import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
-import pl.zankowski.iextrading4j.hist.api.message.IEXMessage;
-import pl.zankowski.iextrading4j.hist.api.message.IEXMessageHeader;
-import pl.zankowski.iextrading4j.hist.api.message.IEXMessageProtocol;
-import pl.zankowski.iextrading4j.hist.test.ExtendedUnitTestBase;
-import pl.zankowski.iextrading4j.hist.tops.IEXTOPSMessageBlock;
-import pl.zankowski.iextrading4j.hist.tops.trading.IEXQuoteUpdateMessage;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.IOException;
 import java.util.List;
+import org.junit.jupiter.api.Test;
+import pl.zankowski.iextrading4j.hist.api.field.Price;
+import pl.zankowski.iextrading4j.hist.api.message.MessageHeader;
+import pl.zankowski.iextrading4j.hist.api.message.MessageProtocol;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.equities.tops.TopsMessageBlock;
+import pl.zankowski.iextrading4j.hist.equities.tops.TopsMessageType;
+import pl.zankowski.iextrading4j.hist.equities.tops.trading.QuoteUpdateMessage;
+import pl.zankowski.iextrading4j.hist.test.ExtendedUnitTestBase;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
-class TOPS15SegmentTest extends ExtendedUnitTestBase {
+class Tops15SegmentTest extends ExtendedUnitTestBase {
 
     @Test
-    void testTOPS15Segment() throws IOException {
+    void testTops15Segment() throws IOException {
         final byte[] packet = loadPacket("TOPS15Segment.dump");
 
-        final IEXTOPSMessageBlock segment = (IEXTOPSMessageBlock) IEXTOPSMessageBlock.createIEXSegment(packet);
+        final TopsMessageBlock segment = (TopsMessageBlock) TopsMessageBlock.createIEXSegment(packet);
 
-        final IEXMessageHeader messageHeader = segment.getMessageHeader();
+        final MessageHeader messageHeader = segment.getMessageHeader();
         assertThat(messageHeader.getVersion()).isEqualTo((byte) 1);
-        assertThat(messageHeader.getMessageProtocolID()).isEqualTo(IEXMessageProtocol.TOPS_1_5);
+        assertThat(messageHeader.getMessageProtocolID()).isEqualTo(MessageProtocol.TOPS_1_5);
         assertThat(messageHeader.getChannelID()).isEqualTo(1);
         assertThat(messageHeader.getSessionID()).isEqualTo(1144717312);
         assertThat(messageHeader.getPayloadLength()).isEqualTo((short) 44);
@@ -34,15 +33,14 @@ class TOPS15SegmentTest extends ExtendedUnitTestBase {
         assertThat(messageHeader.getFirstMessageSequenceNumber()).isEqualTo(8446);
         assertThat(messageHeader.getSendTime()).isEqualTo(1509192000487009269L);
 
-        final List<IEXMessage> messages = segment.getMessages();
-        final IEXQuoteUpdateMessage message = (IEXQuoteUpdateMessage) messages.get(0);
-        assertThat(message.getMessageType()).isEqualTo(IEXMessageType.QUOTE_UPDATE);
+        final List<TopsMessage> messages = segment.getMessages();
+        final QuoteUpdateMessage message = (QuoteUpdateMessage) messages.get(0);
+        assertThat(message.getMessageType()).isEqualTo(TopsMessageType.QUOTE_UPDATE);
         assertThat(message.getTimestamp()).isEqualTo(1509192000475229769L);
         assertThat(message.getSymbol()).isEqualTo("ZIEXT");
-        assertThat(message.getBidSize()).isEqualTo(0);
-        assertThat(message.getBidPrice()).isEqualTo(new IEXPrice(0));
-        assertThat(message.getAskPrice()).isEqualTo(new IEXPrice(10000L));
+        assertThat(message.getBidSize()).isZero();
+        assertThat(message.getBidPrice()).isEqualTo(new Price(0));
+        assertThat(message.getAskPrice()).isEqualTo(new Price(10000L));
         assertThat(message.getAskSize()).isEqualTo(100);
     }
-
 }

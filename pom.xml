@@ -7,10 +7,10 @@
     <groupId>pl.zankowski</groupId>
     <artifactId>iextrading4j-hist</artifactId>
     <packaging>pom</packaging>
-    <version>1.4.0</version>
+    <version>2.0.0-SNAPSHOT</version>
 
     <name>IEXTrading4j HIST</name>
-    <description>IEX Trading library to parse TOPS and DEEP multicast packets</description>
+    <description>IEX market data library for transport, TOPS, DEEP, and equity protocols</description>
     <url>https://github.com/WojciechZankowski/iextrading4j-hist.git</url>
 
     <licenses>
@@ -36,9 +36,9 @@
 
     <modules>
         <module>iextrading4j-hist-api</module>
-        <module>iextrading4j-hist-tops</module>
+        <module>iextrading4j-hist-equities</module>
+        <module>iextrading4j-hist-options</module>
         <module>iextrading4j-hist-samples</module>
-        <module>iextrading4j-hist-deep</module>
         <module>iextrading4j-hist-all</module>
         <module>iextrading4j-hist-test</module>
         <module>iextrading4j-hist-performance</module>
@@ -51,6 +51,8 @@
         <maven.compiler.target>1.8</maven.compiler.target>
         <maven.compiler.release>8</maven.compiler.release>
 
+        <spotless.maven.plugin>3.12.0</spotless.maven.plugin>
+        <palantir.java.format>2.103.0</palantir.java.format>
         <maven.compiler.plugin>3.14.0</maven.compiler.plugin>
         <maven.gpg.plugin>3.2.8</maven.gpg.plugin>
         <maven.source.plugin>3.3.1</maven.source.plugin>
@@ -83,13 +85,13 @@
 
             <dependency>
                 <groupId>pl.zankowski</groupId>
-                <artifactId>iextrading4j-hist-tops</artifactId>
+                <artifactId>iextrading4j-hist-equities</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
             <dependency>
                 <groupId>pl.zankowski</groupId>
-                <artifactId>iextrading4j-hist-deep</artifactId>
+                <artifactId>iextrading4j-hist-options</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
@@ -273,6 +275,20 @@
                 </plugin>
             </plugins>
         </pluginManagement>
+        <plugins>
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>${spotless.maven.plugin}</version>
+                <configuration>
+                    <java>
+                        <palantirJavaFormat>
+                            <version>${palantir.java.format}</version>
+                        </palantirJavaFormat>
+                    </java>
+                </configuration>
+            </plugin>
+        </plugins>
     </build>
 
     <profiles>

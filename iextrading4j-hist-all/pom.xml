@@ -5,7 +5,7 @@
     <parent>
         <artifactId>iextrading4j-hist</artifactId>
         <groupId>pl.zankowski</groupId>
-        <version>1.4.0</version>
+        <version>2.0.0-SNAPSHOT</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -19,12 +19,12 @@
 
         <dependency>
             <groupId>pl.zankowski</groupId>
-            <artifactId>iextrading4j-hist-deep</artifactId>
+            <artifactId>iextrading4j-hist-equities</artifactId>
         </dependency>
 
         <dependency>
             <groupId>pl.zankowski</groupId>
-            <artifactId>iextrading4j-hist-tops</artifactId>
+            <artifactId>iextrading4j-hist-options</artifactId>
         </dependency>
     </dependencies>
 

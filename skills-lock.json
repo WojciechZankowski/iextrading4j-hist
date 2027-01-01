@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "solid": {
+      "commit": "94978c9cb06da1cb643ee4fe8a83bc8bac97c0a8",
+      "computedHash": "4a67af4421f6e0b5461d1255ddd9eba68275f5b6c91fb92b826c015031a7d5cc",
+      "skillPath": "skills/solid/SKILL.md",
+      "source": "ramziddin/solid-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
