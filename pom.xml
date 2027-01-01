@@ -62,7 +62,7 @@
         <jmh.version>1.37</jmh.version>
         <junit.version>5.11.4</junit.version>
         <equalsverifier.version>3.15.5</equalsverifier.version>
-        <assertj.version>3.27.3</assertj.version>
+        <assertj.version>3.27.7</assertj.version>
     </properties>
 
     <dependencyManagement>
