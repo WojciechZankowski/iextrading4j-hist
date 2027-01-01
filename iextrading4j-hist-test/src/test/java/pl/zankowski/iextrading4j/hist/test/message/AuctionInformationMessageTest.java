@@ -1,16 +1,15 @@
 package pl.zankowski.iextrading4j.hist.test.message;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static pl.zankowski.iextrading4j.hist.api.message.auction.AuctionInformationMessage.createIEXMessage;
+
+import java.io.IOException;
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
 import pl.zankowski.iextrading4j.hist.api.message.auction.AuctionInformationMessage;
 import pl.zankowski.iextrading4j.hist.api.message.auction.field.Side;
 import pl.zankowski.iextrading4j.hist.test.ExtendedUnitTestBase;
-
-import java.io.IOException;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static pl.zankowski.iextrading4j.hist.api.message.auction.AuctionInformationMessage.createIEXMessage;
 
 class AuctionInformationMessageTest extends ExtendedUnitTestBase {
 
@@ -35,5 +34,4 @@ class AuctionInformationMessageTest extends ExtendedUnitTestBase {
         assertThat(message.getLowerAuctionCollar()).isEqualTo(new Price(0));
         assertThat(message.getUpperAuctionCollar()).isEqualTo(new Price(0));
     }
-
 }

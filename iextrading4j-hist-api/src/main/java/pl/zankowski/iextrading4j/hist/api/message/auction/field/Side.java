@@ -1,15 +1,13 @@
 package pl.zankowski.iextrading4j.hist.api.message.auction.field;
 
-import pl.zankowski.iextrading4j.hist.api.ByteEnum;
+import static pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil.lookup;
 
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
-
-import static pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil.lookup;
+import pl.zankowski.iextrading4j.hist.api.ByteEnum;
 
 public enum Side implements ByteEnum {
-
     BUY_IMBALANCE((byte) 0x42),
     SELL_IMBALANCE((byte) 0x53),
     NO_IMBALANCE((byte) 0x4e);
@@ -17,8 +15,7 @@ public enum Side implements ByteEnum {
     private static final Map<Byte, Side> LOOKUP = new HashMap<>();
 
     static {
-        for (final Side value : EnumSet.allOf(Side.class))
-            LOOKUP.put(value.getCode(), value);
+        for (final Side value : EnumSet.allOf(Side.class)) LOOKUP.put(value.getCode(), value);
     }
 
     private final byte code;

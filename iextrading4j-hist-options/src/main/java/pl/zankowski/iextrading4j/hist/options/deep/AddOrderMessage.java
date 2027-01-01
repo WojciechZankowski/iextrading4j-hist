@@ -10,10 +10,15 @@ public final class AddOrderMessage extends OptionsSbeMessage {
     private final long price;
     private final int contracts;
 
-    private AddOrderMessage(final SbeHeader header, final long time,
-                            final int instrumentId, final byte[] payload,
-                            final long orderId, final byte side,
-                            final long price, final int contracts) {
+    private AddOrderMessage(
+            final SbeHeader header,
+            final long time,
+            final int instrumentId,
+            final byte[] payload,
+            final long orderId,
+            final byte side,
+            final long price,
+            final int contracts) {
         super(header, time, instrumentId, payload);
         this.orderId = orderId;
         this.side = side;
@@ -40,8 +45,19 @@ public final class AddOrderMessage extends OptionsSbeMessage {
                 OptionsSbeParser.readUnsignedInt(bytes, 37));
     }
 
-    public long getOrderId() { return orderId; }
-    public byte getSide() { return side; }
-    public long getPrice() { return price; }
-    public int getContracts() { return contracts; }
+    public long getOrderId() {
+        return orderId;
+    }
+
+    public byte getSide() {
+        return side;
+    }
+
+    public long getPrice() {
+        return price;
+    }
+
+    public int getContracts() {
+        return contracts;
+    }
 }

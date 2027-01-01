@@ -1,15 +1,13 @@
 package pl.zankowski.iextrading4j.hist.api.message.auction.field;
 
-import pl.zankowski.iextrading4j.hist.api.ByteEnum;
+import static pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil.lookup;
 
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
-
-import static pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil.lookup;
+import pl.zankowski.iextrading4j.hist.api.ByteEnum;
 
 public enum AuctionType implements ByteEnum {
-
     OPENING_AUCTION((byte) 0x4f),
     CLOSING_AUCTION((byte) 0x43),
     IPO_AUCTION((byte) 0x49),
@@ -19,8 +17,7 @@ public enum AuctionType implements ByteEnum {
     private static final Map<Byte, AuctionType> LOOKUP = new HashMap<>();
 
     static {
-        for (final AuctionType value : EnumSet.allOf(AuctionType.class))
-            LOOKUP.put(value.getCode(), value);
+        for (final AuctionType value : EnumSet.allOf(AuctionType.class)) LOOKUP.put(value.getCode(), value);
     }
 
     private final byte code;

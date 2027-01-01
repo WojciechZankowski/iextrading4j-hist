@@ -1,10 +1,10 @@
 package pl.zankowski.iextrading4j.hist.api.message;
 
-import org.junit.jupiter.api.Test;
-import pl.zankowski.iextrading4j.hist.api.util.ByteTestUtil;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static pl.zankowski.iextrading4j.hist.api.message.builder.MessageHeaderDataBuilder.defaultMessageHeader;
+
+import org.junit.jupiter.api.Test;
+import pl.zankowski.iextrading4j.hist.api.util.ByteTestUtil;
 
 class MessageHeaderTest {
 
@@ -22,8 +22,18 @@ class MessageHeaderTest {
         final long sendTime = 1494855059287436131L;
 
         final byte[] messageProtocolBytes = ByteTestUtil.convertUnsignedShort(messageProtocolId.getCode());
-        final byte[] data = ByteTestUtil.prepareBytes(MessageHeader.LENGTH, version, reserved, messageProtocolBytes,
-                channelID, sessionID, payloadLength, messageCount, streamOffset, firstMessageSequenceNumber, sendTime);
+        final byte[] data = ByteTestUtil.prepareBytes(
+                MessageHeader.LENGTH,
+                version,
+                reserved,
+                messageProtocolBytes,
+                channelID,
+                sessionID,
+                payloadLength,
+                messageCount,
+                streamOffset,
+                firstMessageSequenceNumber,
+                sendTime);
         final MessageHeader iexMessageHeader = MessageHeader.createIEXMessageHeader(data);
 
         assertThat(iexMessageHeader.getVersion()).isEqualTo(version);
@@ -45,5 +55,4 @@ class MessageHeaderTest {
         assertThat(firstMessageHeader).isEqualTo(secondMessageHeader);
         assertThat(firstMessageHeader).hasSameHashCodeAs(secondMessageHeader);
     }
-
 }

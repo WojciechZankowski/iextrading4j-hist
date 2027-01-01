@@ -1,8 +1,7 @@
 package pl.zankowski.iextrading4j.hist.options.transport;
 
-import pl.zankowski.iextrading4j.hist.options.sbe.SbeHeader;
-
 import java.util.Arrays;
+import pl.zankowski.iextrading4j.hist.options.sbe.SbeHeader;
 
 public abstract class OptionsTransportPacket {
     private final SbeHeader header;

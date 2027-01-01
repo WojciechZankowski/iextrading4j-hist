@@ -1,5 +1,8 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static pl.zankowski.iextrading4j.hist.api.message.administrative.builder.ShortSalePriceTestStatusMessageDataBuilder.defaultShortSaleMessage;
+
 import nl.jqno.equalsverifier.EqualsVerifier;
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.api.util.ToStringVerifier;
@@ -7,9 +10,6 @@ import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.field.Detail;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.field.ShortSalePriceTestStatus;
 import pl.zankowski.iextrading4j.hist.api.util.ByteTestUtil;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static pl.zankowski.iextrading4j.hist.api.message.administrative.builder.ShortSalePriceTestStatusMessageDataBuilder.defaultShortSaleMessage;
 
 class ShortSalePriceTestStatusMessageTest {
 
@@ -20,8 +20,13 @@ class ShortSalePriceTestStatusMessageTest {
         final String symbol = "SNAP";
         final Detail detail = Detail.PRICE_TEST_RESTRICTION_DEACTIVATED;
 
-        final byte[] bytes = ByteTestUtil.prepareBytes(ShortSalePriceTestStatusMessage.LENGTH,
-                CommonMessageType.SHORT_SALE_PRICE_TEST_STATUS, shortSalePriceTestStatus, timestamp, symbol, detail);
+        final byte[] bytes = ByteTestUtil.prepareBytes(
+                ShortSalePriceTestStatusMessage.LENGTH,
+                CommonMessageType.SHORT_SALE_PRICE_TEST_STATUS,
+                shortSalePriceTestStatus,
+                timestamp,
+                symbol,
+                detail);
         final ShortSalePriceTestStatusMessage message = ShortSalePriceTestStatusMessage.createIEXMessage(bytes);
 
         assertThat(message.getMessageType()).isEqualTo(CommonMessageType.SHORT_SALE_PRICE_TEST_STATUS);
@@ -40,8 +45,6 @@ class ShortSalePriceTestStatusMessageTest {
 
     @Test
     void toStringVerification() {
-        ToStringVerifier.forObject(defaultShortSaleMessage())
-                .verify();
+        ToStringVerifier.forObject(defaultShortSaleMessage()).verify();
     }
-
 }

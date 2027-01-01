@@ -1,10 +1,9 @@
 package pl.zankowski.iextrading4j.hist.equities.snap;
 
+import java.util.Arrays;
 import pl.zankowski.iextrading4j.hist.api.exception.MessageException;
 import pl.zankowski.iextrading4j.hist.api.message.MessageHeader;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
-
-import java.util.Arrays;
 
 public final class SnapshotDataMessage {
 
@@ -14,9 +13,8 @@ public final class SnapshotDataMessage {
     private final int iexMessageBlockLength;
     private final byte[] iexMessageData;
 
-    private SnapshotDataMessage(final MessageHeader iexTransportHeader,
-                                final int iexMessageBlockLength,
-                                final byte[] iexMessageData) {
+    private SnapshotDataMessage(
+            final MessageHeader iexTransportHeader, final int iexMessageBlockLength, final byte[] iexMessageData) {
         this.iexTransportHeader = iexTransportHeader;
         this.iexMessageBlockLength = iexMessageBlockLength;
         this.iexMessageData = iexMessageData;
@@ -34,8 +32,7 @@ public final class SnapshotDataMessage {
         }
         final MessageHeader header = MessageHeader.createIEXMessageHeader(
                 Arrays.copyOfRange(bytes, HEADER_OFFSET, HEADER_OFFSET + MessageHeader.LENGTH));
-        final int blockLength = ByteConverter.convertBytesToUnsignedShort(
-                Arrays.copyOfRange(bytes, 43, 45));
+        final int blockLength = ByteConverter.convertBytesToUnsignedShort(Arrays.copyOfRange(bytes, 43, 45));
         final int available = bytes.length - 45;
         if (available < blockLength) {
             throw new MessageException("Truncated SnapshotData IEX-TP message block.");

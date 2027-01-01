@@ -1,18 +1,18 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative;
 
-import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
-import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
-import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
-import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
-import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
-import pl.zankowski.iextrading4j.hist.api.message.administrative.field.RetailLiquidityIndicator;
-import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
-
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.api.message.administrative.field.RetailLiquidityIndicator;
+import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
-public class RetailLiquidityIndicatorMessage extends AbstractMessage implements TopsMessage, DeepMessage, DeepPlusMessage {
+public class RetailLiquidityIndicatorMessage extends AbstractMessage
+        implements TopsMessage, DeepMessage, DeepPlusMessage {
 
     public static final int LENGTH = 18;
 
@@ -21,9 +21,7 @@ public class RetailLiquidityIndicatorMessage extends AbstractMessage implements 
     private final String symbol;
 
     public RetailLiquidityIndicatorMessage(
-            final RetailLiquidityIndicator retailLiquidityIndicator,
-            final long timestamp,
-            final String symbol) {
+            final RetailLiquidityIndicator retailLiquidityIndicator, final long timestamp, final String symbol) {
         super(CommonMessageType.RETAIL_LIQUIDITY_INDICATOR);
         this.retailLiquidityIndicator = retailLiquidityIndicator;
         this.timestamp = timestamp;

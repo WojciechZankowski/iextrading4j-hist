@@ -1,12 +1,11 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.plus.trading;
 
+import java.util.Arrays;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
 import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
 import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 import pl.zankowski.iextrading4j.hist.equities.deep.plus.DeepPlusMessageType;
-
-import java.util.Arrays;
 
 public class OrderModifyMessage extends AbstractMessage implements DeepPlusMessage {
 
@@ -19,9 +18,13 @@ public class OrderModifyMessage extends AbstractMessage implements DeepPlusMessa
     private final int size;
     private final Price price;
 
-    private OrderModifyMessage(final byte modifyFlags, final long timestamp,
-                                  final String symbol, final long orderId,
-                                  final int size, final Price price) {
+    private OrderModifyMessage(
+            final byte modifyFlags,
+            final long timestamp,
+            final String symbol,
+            final long orderId,
+            final int size,
+            final Price price) {
         super(DeepPlusMessageType.ORDER_MODIFY);
         this.modifyFlags = modifyFlags;
         this.timestamp = timestamp;
@@ -45,22 +48,39 @@ public class OrderModifyMessage extends AbstractMessage implements DeepPlusMessa
         return (modifyFlags & 0x01) != 0;
     }
 
-    public byte getModifyFlags() { return modifyFlags; }
-    public long getTimestamp() { return timestamp; }
-    public String getSymbol() { return symbol; }
-    public long getOrderId() { return orderId; }
-    public int getSize() { return size; }
-    public Price getPrice() { return price; }
+    public byte getModifyFlags() {
+        return modifyFlags;
+    }
+
+    public long getTimestamp() {
+        return timestamp;
+    }
+
+    public String getSymbol() {
+        return symbol;
+    }
+
+    public long getOrderId() {
+        return orderId;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public Price getPrice() {
+        return price;
+    }
 
     @Override
     public String toString() {
-        return "OrderModifyMessage{" +
-                "modifyFlags=" + modifyFlags +
-                ", timestamp=" + timestamp +
-                ", symbol='" + symbol + '\'' +
-                ", orderId=" + orderId +
-                ", size=" + Integer.toUnsignedString(size) +
-                ", price=" + price +
-                "} " + super.toString();
+        return "OrderModifyMessage{" + "modifyFlags="
+                + modifyFlags + ", timestamp="
+                + timestamp + ", symbol='"
+                + symbol + '\'' + ", orderId="
+                + orderId + ", size="
+                + Integer.toUnsignedString(size) + ", price="
+                + price + "} "
+                + super.toString();
     }
 }

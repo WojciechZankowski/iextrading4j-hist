@@ -1,9 +1,9 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative.field;
 
-import org.junit.jupiter.api.Test;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
 
 class TradingStatusTest {
 
@@ -20,5 +20,4 @@ class TradingStatusTest {
     void shouldThrowAnExceptionForUnknownCode() {
         assertThrows(IllegalArgumentException.class, () -> TradingStatus.getTradingStatus((byte) 0x11));
     }
-
 }

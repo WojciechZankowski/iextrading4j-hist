@@ -1,12 +1,12 @@
 package pl.zankowski.iextrading4j.hist.api.util;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ByteConverterTest {
 
@@ -75,8 +75,8 @@ class ByteConverterTest {
 
     @Test
     void shouldThrowAnExceptionIsValueIsExceedingArraySize() {
-        assertThrows(ArrayIndexOutOfBoundsException.class, () -> ByteConverter.convertToRightPaddedString(
-                "useruseruseruseruser:passwordpassword1234", 40));
+        assertThrows(
+                ArrayIndexOutOfBoundsException.class,
+                () -> ByteConverter.convertToRightPaddedString("useruseruseruseruser:passwordpassword1234", 40));
     }
-
 }

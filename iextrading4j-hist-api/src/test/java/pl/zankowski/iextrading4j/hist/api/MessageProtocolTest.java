@@ -1,17 +1,16 @@
 package pl.zankowski.iextrading4j.hist.api;
 
-import org.junit.jupiter.api.Test;
-import pl.zankowski.iextrading4j.hist.api.message.MessageProtocol;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
+import pl.zankowski.iextrading4j.hist.api.message.MessageProtocol;
 
 class MessageProtocolTest {
 
     @Test
     void shouldResolveDeepPlusProtocol() {
-        assertThat(MessageProtocol.getMessageProtocol(0x8005))
-                .isEqualTo(MessageProtocol.DEEP_PLUS);
+        assertThat(MessageProtocol.getMessageProtocol(0x8005)).isEqualTo(MessageProtocol.DEEP_PLUS);
     }
 
     @Test
@@ -27,5 +26,4 @@ class MessageProtocolTest {
     void shouldThrowAnExceptionForUnknownCode() {
         assertThrows(IllegalArgumentException.class, () -> MessageProtocol.getMessageProtocol((byte) 0x11));
     }
-
 }

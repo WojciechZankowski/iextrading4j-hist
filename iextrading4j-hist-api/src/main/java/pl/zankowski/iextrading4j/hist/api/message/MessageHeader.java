@@ -1,10 +1,9 @@
 package pl.zankowski.iextrading4j.hist.api.message;
 
-import pl.zankowski.iextrading4j.hist.api.exception.MessageException;
-import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
-
 import java.util.Arrays;
 import java.util.Objects;
+import pl.zankowski.iextrading4j.hist.api.exception.MessageException;
+import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
 public class MessageHeader {
 
@@ -57,8 +56,16 @@ public class MessageHeader {
         final long firstMessageSequenceNumber = ByteConverter.convertBytesToLong(Arrays.copyOfRange(bytes, 24, 32));
         final long sendTime = ByteConverter.convertBytesToLong(Arrays.copyOfRange(bytes, 32, 40));
 
-        return new MessageHeader(version, msgProtocolID, channelID, sessionID, payloadLength, messageCount,
-                streamOffset, firstMessageSequenceNumber, sendTime);
+        return new MessageHeader(
+                version,
+                msgProtocolID,
+                channelID,
+                sessionID,
+                payloadLength,
+                messageCount,
+                streamOffset,
+                firstMessageSequenceNumber,
+                sendTime);
     }
 
     public byte getVersion() {
@@ -102,35 +109,42 @@ public class MessageHeader {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         MessageHeader that = (MessageHeader) o;
-        return version == that.version &&
-                messageProtocolID == that.messageProtocolID &&
-                channelID == that.channelID &&
-                sessionID == that.sessionID &&
-                payloadLength == that.payloadLength &&
-                messageCount == that.messageCount &&
-                streamOffset == that.streamOffset &&
-                firstMessageSequenceNumber == that.firstMessageSequenceNumber &&
-                sendTime == that.sendTime;
+        return version == that.version
+                && messageProtocolID == that.messageProtocolID
+                && channelID == that.channelID
+                && sessionID == that.sessionID
+                && payloadLength == that.payloadLength
+                && messageCount == that.messageCount
+                && streamOffset == that.streamOffset
+                && firstMessageSequenceNumber == that.firstMessageSequenceNumber
+                && sendTime == that.sendTime;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(version, messageProtocolID, channelID, sessionID, payloadLength,
-                messageCount, streamOffset, firstMessageSequenceNumber, sendTime);
+        return Objects.hash(
+                version,
+                messageProtocolID,
+                channelID,
+                sessionID,
+                payloadLength,
+                messageCount,
+                streamOffset,
+                firstMessageSequenceNumber,
+                sendTime);
     }
 
     @Override
     public String toString() {
-        return "MessageHeader{" +
-                "version=" + version +
-                ", messageProtocolID=" + messageProtocolID +
-                ", channelID=" + Integer.toUnsignedString(channelID) +
-                ", sessionID=" + Integer.toUnsignedString(sessionID) +
-                ", payloadLength=" + payloadLength +
-                ", messageCount=" + messageCount +
-                ", streamOffset=" + streamOffset +
-                ", firstMessageSequenceNumber=" + firstMessageSequenceNumber +
-                ", sendTime=" + sendTime +
-                '}';
+        return "MessageHeader{" + "version="
+                + version + ", messageProtocolID="
+                + messageProtocolID + ", channelID="
+                + Integer.toUnsignedString(channelID) + ", sessionID="
+                + Integer.toUnsignedString(sessionID) + ", payloadLength="
+                + payloadLength + ", messageCount="
+                + messageCount + ", streamOffset="
+                + streamOffset + ", firstMessageSequenceNumber="
+                + firstMessageSequenceNumber + ", sendTime="
+                + sendTime + '}';
     }
 }

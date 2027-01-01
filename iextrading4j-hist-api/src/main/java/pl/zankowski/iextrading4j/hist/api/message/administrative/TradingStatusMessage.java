@@ -1,16 +1,15 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative;
 
-import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
-import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
-import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
-import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
-import pl.zankowski.iextrading4j.hist.api.message.administrative.field.TradingStatus;
-import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
+import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.TRADING_STATUS;
 
 import java.util.Arrays;
 import java.util.Objects;
-
-import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.TRADING_STATUS;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.api.message.administrative.field.TradingStatus;
+import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
 public class TradingStatusMessage extends AbstractMessage implements TopsMessage, DeepMessage, DeepPlusMessage {
 
@@ -22,10 +21,7 @@ public class TradingStatusMessage extends AbstractMessage implements TopsMessage
     private final String reason;
 
     private TradingStatusMessage(
-            final TradingStatus tradingStatus,
-            final long timestamp,
-            final String symbol,
-            final String reason) {
+            final TradingStatus tradingStatus, final long timestamp, final String symbol, final String reason) {
         super(TRADING_STATUS);
         this.tradingStatus = tradingStatus;
         this.timestamp = timestamp;
@@ -64,10 +60,10 @@ public class TradingStatusMessage extends AbstractMessage implements TopsMessage
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         final TradingStatusMessage that = (TradingStatusMessage) o;
-        return timestamp == that.timestamp &&
-                tradingStatus == that.tradingStatus &&
-                Objects.equals(symbol, that.symbol) &&
-                Objects.equals(reason, that.reason);
+        return timestamp == that.timestamp
+                && tradingStatus == that.tradingStatus
+                && Objects.equals(symbol, that.symbol)
+                && Objects.equals(reason, that.reason);
     }
 
     @Override
@@ -77,11 +73,11 @@ public class TradingStatusMessage extends AbstractMessage implements TopsMessage
 
     @Override
     public String toString() {
-        return "TradingStatusMessage{" +
-                "tradingStatus=" + tradingStatus +
-                ", timestamp=" + timestamp +
-                ", symbol='" + symbol + '\'' +
-                ", reason='" + reason + '\'' +
-                "} " + super.toString();
+        return "TradingStatusMessage{" + "tradingStatus="
+                + tradingStatus + ", timestamp="
+                + timestamp + ", symbol='"
+                + symbol + '\'' + ", reason='"
+                + reason + '\'' + "} "
+                + super.toString();
     }
 }

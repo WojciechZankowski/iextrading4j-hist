@@ -1,16 +1,14 @@
 package pl.zankowski.iextrading4j.hist.equities.snap;
 
-import pl.zankowski.iextrading4j.hist.api.exception.MessageException;
-import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import pl.zankowski.iextrading4j.hist.api.exception.MessageException;
+import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
 public final class EquitySnapshotParser {
 
-    private EquitySnapshotParser() {
-    }
+    private EquitySnapshotParser() {}
 
     public static List<Object> parse(final byte[] payload) {
         if (payload == null) {
@@ -22,15 +20,14 @@ public final class EquitySnapshotParser {
             if (payload.length - offset < 3) {
                 throw new MessageException("Truncated snapshot message length.");
             }
-            final int length = ByteConverter.convertBytesToUnsignedShort(
-                    Arrays.copyOfRange(payload, offset, offset + 2));
+            final int length =
+                    ByteConverter.convertBytesToUnsignedShort(Arrays.copyOfRange(payload, offset, offset + 2));
             final int totalLength = length + 2;
             if (length == 0 || offset + totalLength > payload.length) {
                 throw new MessageException("Invalid or truncated snapshot message.");
             }
             final byte[] bytes = Arrays.copyOfRange(payload, offset, offset + totalLength);
-            final EquitySnapshotMessageType type =
-                    EquitySnapshotMessageType.fromCode(bytes[2]);
+            final EquitySnapshotMessageType type = EquitySnapshotMessageType.fromCode(bytes[2]);
             switch (type) {
                 case SNAPSHOT_REQUEST:
                     messages.add(SnapshotRequestMessage.create(bytes));

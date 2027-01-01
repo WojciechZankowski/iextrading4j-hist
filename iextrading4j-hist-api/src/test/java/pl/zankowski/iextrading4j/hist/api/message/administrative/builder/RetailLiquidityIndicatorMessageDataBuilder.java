@@ -38,8 +38,12 @@ public class RetailLiquidityIndicatorMessageDataBuilder implements TestDataBuild
 
     @Override
     public byte[] getBytes() {
-        return ByteTestUtil.prepareBytes(RetailLiquidityIndicatorMessage.LENGTH,
-                CommonMessageType.RETAIL_LIQUIDITY_INDICATOR, retailLiquidityIndicator, timestamp, symbol);
+        return ByteTestUtil.prepareBytes(
+                RetailLiquidityIndicatorMessage.LENGTH,
+                CommonMessageType.RETAIL_LIQUIDITY_INDICATOR,
+                retailLiquidityIndicator,
+                timestamp,
+                symbol);
     }
 
     public RetailLiquidityIndicatorMessage build() {

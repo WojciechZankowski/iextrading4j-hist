@@ -1,13 +1,12 @@
 package pl.zankowski.iextrading4j.hist.api.message;
 
-import org.junit.jupiter.api.Test;
-
-import java.util.List;
-
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static pl.zankowski.iextrading4j.hist.api.message.builder.MessageHeaderDataBuilder.defaultMessageHeader;
 import static pl.zankowski.iextrading4j.hist.api.message.trading.builder.TradeMessageDataBuilder.defaultTradeMessage;
+
+import java.util.List;
+import org.junit.jupiter.api.Test;
 
 class SegmentTest {
 
@@ -39,7 +38,5 @@ class SegmentTest {
         public TestIEXSegment(MessageHeader messageHeader, List<Message> messages) {
             super(messageHeader, messages);
         }
-
     }
-
 }

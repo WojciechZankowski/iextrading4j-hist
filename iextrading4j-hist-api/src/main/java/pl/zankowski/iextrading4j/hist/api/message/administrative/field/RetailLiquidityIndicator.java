@@ -1,15 +1,13 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative.field;
 
-import pl.zankowski.iextrading4j.hist.api.ByteEnum;
+import static pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil.lookup;
 
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
-
-import static pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil.lookup;
+import pl.zankowski.iextrading4j.hist.api.ByteEnum;
 
 public enum RetailLiquidityIndicator implements ByteEnum {
-
     NOT_APPLICABLE((byte) 0x20),
     BUY_INTEREST((byte) 0x41),
     SELL_INTEREST((byte) 0x42),
@@ -36,5 +34,4 @@ public enum RetailLiquidityIndicator implements ByteEnum {
     public byte getCode() {
         return code;
     }
-
 }

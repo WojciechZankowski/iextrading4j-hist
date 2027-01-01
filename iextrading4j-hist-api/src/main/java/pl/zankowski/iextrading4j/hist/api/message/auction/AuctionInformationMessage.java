@@ -1,17 +1,16 @@
 package pl.zankowski.iextrading4j.hist.api.message.auction;
 
-import pl.zankowski.iextrading4j.hist.api.field.Price;
-import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
-import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
-import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
-import pl.zankowski.iextrading4j.hist.api.message.auction.field.AuctionType;
-import pl.zankowski.iextrading4j.hist.api.message.auction.field.Side;
-import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
+import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.AUCTION_INFORMATION;
 
 import java.util.Arrays;
 import java.util.Objects;
-
-import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.AUCTION_INFORMATION;
+import pl.zankowski.iextrading4j.hist.api.field.Price;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.api.message.auction.field.AuctionType;
+import pl.zankowski.iextrading4j.hist.api.message.auction.field.Side;
+import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
 public class AuctionInformationMessage extends AbstractMessage implements TopsMessage, DeepMessage {
 
@@ -80,9 +79,21 @@ public class AuctionInformationMessage extends AbstractMessage implements TopsMe
         final Price lowerAuctionCollar = ByteConverter.convertBytesToIEXPrice(Arrays.copyOfRange(bytes, 64, 72));
         final Price upperAuctionCollar = ByteConverter.convertBytesToIEXPrice(Arrays.copyOfRange(bytes, 72, 80));
 
-        return new AuctionInformationMessage(auctionType, timestamp, symbol, pairedShares, referencePrice, indicativeClearingPrice,
-                imbalanceShares, imbalanceSide, extensionNumber, scheduledAuctionTime, auctionBookClearingPrice, collarReferencePrice,
-                lowerAuctionCollar, upperAuctionCollar);
+        return new AuctionInformationMessage(
+                auctionType,
+                timestamp,
+                symbol,
+                pairedShares,
+                referencePrice,
+                indicativeClearingPrice,
+                imbalanceShares,
+                imbalanceSide,
+                extensionNumber,
+                scheduledAuctionTime,
+                auctionBookClearingPrice,
+                collarReferencePrice,
+                lowerAuctionCollar,
+                upperAuctionCollar);
     }
 
     public AuctionType getAuctionType() {
@@ -147,46 +158,59 @@ public class AuctionInformationMessage extends AbstractMessage implements TopsMe
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         final AuctionInformationMessage that = (AuctionInformationMessage) o;
-        return timestamp == that.timestamp &&
-                pairedShares == that.pairedShares &&
-                imbalanceShares == that.imbalanceShares &&
-                extensionNumber == that.extensionNumber &&
-                eventTime == that.eventTime &&
-                auctionType == that.auctionType &&
-                Objects.equals(symbol, that.symbol) &&
-                Objects.equals(referencePrice, that.referencePrice) &&
-                Objects.equals(indicativeClearingPrice, that.indicativeClearingPrice) &&
-                side == that.side &&
-                Objects.equals(auctionBookClearingPrice, that.auctionBookClearingPrice) &&
-                Objects.equals(collarReferencePrice, that.collarReferencePrice) &&
-                Objects.equals(lowerAuctionCollar, that.lowerAuctionCollar) &&
-                Objects.equals(upperAuctionCollar, that.upperAuctionCollar);
+        return timestamp == that.timestamp
+                && pairedShares == that.pairedShares
+                && imbalanceShares == that.imbalanceShares
+                && extensionNumber == that.extensionNumber
+                && eventTime == that.eventTime
+                && auctionType == that.auctionType
+                && Objects.equals(symbol, that.symbol)
+                && Objects.equals(referencePrice, that.referencePrice)
+                && Objects.equals(indicativeClearingPrice, that.indicativeClearingPrice)
+                && side == that.side
+                && Objects.equals(auctionBookClearingPrice, that.auctionBookClearingPrice)
+                && Objects.equals(collarReferencePrice, that.collarReferencePrice)
+                && Objects.equals(lowerAuctionCollar, that.lowerAuctionCollar)
+                && Objects.equals(upperAuctionCollar, that.upperAuctionCollar);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), auctionType, timestamp, symbol, pairedShares, referencePrice,
-                indicativeClearingPrice, imbalanceShares, side, extensionNumber, eventTime, auctionBookClearingPrice,
-                collarReferencePrice, lowerAuctionCollar, upperAuctionCollar);
+        return Objects.hash(
+                super.hashCode(),
+                auctionType,
+                timestamp,
+                symbol,
+                pairedShares,
+                referencePrice,
+                indicativeClearingPrice,
+                imbalanceShares,
+                side,
+                extensionNumber,
+                eventTime,
+                auctionBookClearingPrice,
+                collarReferencePrice,
+                lowerAuctionCollar,
+                upperAuctionCollar);
     }
 
     @Override
     public String toString() {
-        return "AuctionInformationMessage{" +
-                "auctionType=" + auctionType +
-                ", timestamp=" + timestamp +
-                ", symbol='" + symbol + '\'' +
-                ", pairedShares=" + pairedShares +
-                ", referencePrice=" + referencePrice +
-                ", indicativeClearingPrice=" + indicativeClearingPrice +
-                ", imbalanceShares=" + imbalanceShares +
-                ", side=" + side +
-                ", extensionNumber=" + extensionNumber +
-                ", eventTime=" + eventTime +
-                ", auctionBookClearingPrice=" + auctionBookClearingPrice +
-                ", collarReferencePrice=" + collarReferencePrice +
-                ", lowerAuctionCollar=" + lowerAuctionCollar +
-                ", upperAuctionCollar=" + upperAuctionCollar +
-                "} " + super.toString();
+        return "AuctionInformationMessage{" + "auctionType="
+                + auctionType + ", timestamp="
+                + timestamp + ", symbol='"
+                + symbol + '\'' + ", pairedShares="
+                + pairedShares + ", referencePrice="
+                + referencePrice + ", indicativeClearingPrice="
+                + indicativeClearingPrice + ", imbalanceShares="
+                + imbalanceShares + ", side="
+                + side + ", extensionNumber="
+                + extensionNumber + ", eventTime="
+                + eventTime + ", auctionBookClearingPrice="
+                + auctionBookClearingPrice + ", collarReferencePrice="
+                + collarReferencePrice + ", lowerAuctionCollar="
+                + lowerAuctionCollar + ", upperAuctionCollar="
+                + upperAuctionCollar + "} "
+                + super.toString();
     }
 }

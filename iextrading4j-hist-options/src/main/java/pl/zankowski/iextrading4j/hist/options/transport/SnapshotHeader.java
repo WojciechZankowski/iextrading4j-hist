@@ -9,9 +9,12 @@ public final class SnapshotHeader extends OptionsTransportPacket {
     private final int totalPacketCount;
     private final long asOfSequenceNumber;
 
-    private SnapshotHeader(final SbeHeader header, final int snapshotId,
-                           final int currentPacketNumber, final int totalPacketCount,
-                           final long asOfSequenceNumber) {
+    private SnapshotHeader(
+            final SbeHeader header,
+            final int snapshotId,
+            final int currentPacketNumber,
+            final int totalPacketCount,
+            final long asOfSequenceNumber) {
         super(header);
         this.snapshotId = snapshotId;
         this.currentPacketNumber = currentPacketNumber;
@@ -27,7 +30,8 @@ public final class SnapshotHeader extends OptionsTransportPacket {
         if (header.getTemplateId() != 601) {
             throw new IllegalArgumentException("Invalid SnapshotHeader template.");
         }
-        return new SnapshotHeader(header,
+        return new SnapshotHeader(
+                header,
                 OptionsSbeParser.readUnsignedInt(bytes, 8),
                 OptionsSbeParser.readUnsignedInt(bytes, 12),
                 OptionsSbeParser.readUnsignedInt(bytes, 16),

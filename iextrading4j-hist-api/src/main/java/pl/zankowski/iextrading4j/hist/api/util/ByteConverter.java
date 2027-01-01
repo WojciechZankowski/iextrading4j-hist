@@ -1,40 +1,32 @@
 package pl.zankowski.iextrading4j.hist.api.util;
 
-import pl.zankowski.iextrading4j.hist.api.field.Price;
-
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import pl.zankowski.iextrading4j.hist.api.field.Price;
 
 public class ByteConverter {
 
-    private ByteConverter() {
-    }
+    private ByteConverter() {}
 
     public static long convertBytesToLong(final byte[] bytes) {
-        return (long) (0xff & bytes[7]) << 56 |
-                (long) (0xff & bytes[6]) << 48 |
-                (long) (0xff & bytes[5]) << 40 |
-                (long) (0xff & bytes[4]) << 32 |
-                (long) (0xff & bytes[3]) << 24 |
-                (long) (0xff & bytes[2]) << 16 |
-                (long) (0xff & bytes[1]) << 8 |
-                (0xff & bytes[0]);
+        return (long) (0xff & bytes[7]) << 56
+                | (long) (0xff & bytes[6]) << 48
+                | (long) (0xff & bytes[5]) << 40
+                | (long) (0xff & bytes[4]) << 32
+                | (long) (0xff & bytes[3]) << 24
+                | (long) (0xff & bytes[2]) << 16
+                | (long) (0xff & bytes[1]) << 8
+                | (0xff & bytes[0]);
     }
 
     public static int convertBytesToInt(final byte[] bytes) {
-        return ((0xff & bytes[3]) << 24 |
-                (0xff & bytes[2]) << 16 |
-                (0xff & bytes[1]) << 8 |
-                (0xff & bytes[0])
-        );
+        return ((0xff & bytes[3]) << 24 | (0xff & bytes[2]) << 16 | (0xff & bytes[1]) << 8 | (0xff & bytes[0]));
     }
 
     public static byte[] toByteArray(int value) {
-        return new byte[]{
-                (byte) value,
-                (byte) (value >> 8 & 0xFF),
-                (byte) (value >> 16 & 0xFF),
-                (byte) (value >> 24 & 0xFF)};
+        return new byte[] {
+            (byte) value, (byte) (value >> 8 & 0xFF), (byte) (value >> 16 & 0xFF), (byte) (value >> 24 & 0xFF)
+        };
     }
 
     public static int convertBytesToUnsignedShort(final byte[] bytes) {
@@ -42,9 +34,7 @@ public class ByteConverter {
     }
 
     public static short convertBytesToShort(final byte[] bytes) {
-        return (short) (
-                (0xff & bytes[1]) << 8 |
-                        (0xff & bytes[0]));
+        return (short) ((0xff & bytes[1]) << 8 | (0xff & bytes[0]));
     }
 
     public static String convertBytesToString(final byte[] bytes) {

@@ -1,15 +1,14 @@
 package pl.zankowski.iextrading4j.hist.api.message.trading;
 
+import java.util.Arrays;
+import java.util.Objects;
 import pl.zankowski.iextrading4j.hist.api.MessageTypeCode;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
 import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
-import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
 import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
 import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
-
-import java.util.Arrays;
-import java.util.Objects;
 
 public class TradeMessage extends AbstractMessage implements TopsMessage, DeepMessage, DeepPlusMessage {
 
@@ -71,7 +70,9 @@ public class TradeMessage extends AbstractMessage implements TopsMessage, DeepMe
         return (saleConditionFlag & 0x08) != 0;
     }
 
-    public byte getSaleConditionFlag() { return saleConditionFlag; }
+    public byte getSaleConditionFlag() {
+        return saleConditionFlag;
+    }
 
     public long getTimestamp() {
         return timestamp;
@@ -99,12 +100,12 @@ public class TradeMessage extends AbstractMessage implements TopsMessage, DeepMe
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         final TradeMessage that = (TradeMessage) o;
-        return timestamp == that.timestamp &&
-                size == that.size &&
-                tradeID == that.tradeID &&
-                saleConditionFlag == that.saleConditionFlag &&
-                Objects.equals(symbol, that.symbol) &&
-                Objects.equals(price, that.price);
+        return timestamp == that.timestamp
+                && size == that.size
+                && tradeID == that.tradeID
+                && saleConditionFlag == that.saleConditionFlag
+                && Objects.equals(symbol, that.symbol)
+                && Objects.equals(price, that.price);
     }
 
     @Override
@@ -114,13 +115,13 @@ public class TradeMessage extends AbstractMessage implements TopsMessage, DeepMe
 
     @Override
     public String toString() {
-        return "TradeMessage{" +
-                "saleConditionFlag=" + saleConditionFlag +
-                ", timestamp=" + timestamp +
-                ", symbol='" + symbol + '\'' +
-                ", size=" + Integer.toUnsignedString(size) +
-                ", price=" + price +
-                ", tradeID=" + tradeID +
-                "} " + super.toString();
+        return "TradeMessage{" + "saleConditionFlag="
+                + saleConditionFlag + ", timestamp="
+                + timestamp + ", symbol='"
+                + symbol + '\'' + ", size="
+                + Integer.toUnsignedString(size) + ", price="
+                + price + ", tradeID="
+                + tradeID + "} "
+                + super.toString();
     }
 }

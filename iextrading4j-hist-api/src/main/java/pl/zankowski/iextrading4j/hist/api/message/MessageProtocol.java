@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum MessageProtocol {
-
     TOPS_1_5(0x8002),
     TOPS_1_6(0x8003),
     DEEP(0x8004),
@@ -14,8 +13,7 @@ public enum MessageProtocol {
     private static final Map<Integer, MessageProtocol> LOOKUP = new HashMap<>();
 
     static {
-        for (final MessageProtocol value : EnumSet.allOf(MessageProtocol.class))
-            LOOKUP.put(value.getCode(), value);
+        for (final MessageProtocol value : EnumSet.allOf(MessageProtocol.class)) LOOKUP.put(value.getCode(), value);
     }
 
     private final int code;

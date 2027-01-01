@@ -1,10 +1,9 @@
 package pl.zankowski.iextrading4j.hist.api.util;
 
-import pl.zankowski.iextrading4j.hist.api.ByteEnum;
-import pl.zankowski.iextrading4j.hist.api.field.Price;
-
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import pl.zankowski.iextrading4j.hist.api.ByteEnum;
+import pl.zankowski.iextrading4j.hist.api.field.Price;
 
 public class ByteTestUtil {
 
@@ -71,6 +70,4 @@ public class ByteTestUtil {
         }
         return byteBuffer.array();
     }
-
-
 }

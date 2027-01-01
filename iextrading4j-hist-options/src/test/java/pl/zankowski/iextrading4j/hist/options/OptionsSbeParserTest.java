@@ -1,13 +1,12 @@
 package pl.zankowski.iextrading4j.hist.options;
 
-import org.junit.jupiter.api.Test;
-import pl.zankowski.iextrading4j.hist.options.sbe.SbeHeader;
-import pl.zankowski.iextrading4j.hist.options.tops.QuoteUpdateNoCustomerInterestMessage;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-
-import static org.assertj.core.api.Assertions.assertThat;
+import org.junit.jupiter.api.Test;
+import pl.zankowski.iextrading4j.hist.options.sbe.SbeHeader;
+import pl.zankowski.iextrading4j.hist.options.tops.QuoteUpdateNoCustomerInterestMessage;
 
 class OptionsSbeParserTest {
 
@@ -28,13 +27,11 @@ class OptionsSbeParserTest {
         buffer.putLong(1510000000L);
         buffer.put((byte) 0);
 
-        final QuoteUpdateNoCustomerInterestMessage message =
-                QuoteUpdateNoCustomerInterestMessage.create(bytes);
+        final QuoteUpdateNoCustomerInterestMessage message = QuoteUpdateNoCustomerInterestMessage.create(bytes);
 
         assertThat(message.getInstrumentId()).isEqualTo(77);
         assertThat(message.getBidSize()).isEqualTo(10);
         assertThat(message.getStatus()).isEqualTo((byte) 0);
-        assertThat(message.getHeader()).isEqualTo(
-                new SbeHeader((short) 45, (short) 200, (short) 10000, (short) 0));
+        assertThat(message.getHeader()).isEqualTo(new SbeHeader((short) 45, (short) 200, (short) 10000, (short) 0));
     }
 }

@@ -1,5 +1,6 @@
 package pl.zankowski.iextrading4j.hist.equities.deep;
 
+import java.util.List;
 import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
 import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
 import pl.zankowski.iextrading4j.hist.api.message.MessageHeader;
@@ -17,13 +18,9 @@ import pl.zankowski.iextrading4j.hist.api.message.trading.TradeMessage;
 import pl.zankowski.iextrading4j.hist.equities.deep.administrative.SecurityEventMessage;
 import pl.zankowski.iextrading4j.hist.equities.deep.trading.PriceLevelUpdateMessage;
 
-import java.util.List;
-
 public class DeepMessageBlock extends Segment<DeepMessage> {
 
-    private DeepMessageBlock(
-            final MessageHeader messageHeader,
-            final List<DeepMessage> messages) {
+    private DeepMessageBlock(final MessageHeader messageHeader, final List<DeepMessage> messages) {
         super(messageHeader, messages);
     }
 
@@ -32,7 +29,6 @@ public class DeepMessageBlock extends Segment<DeepMessage> {
         final List<DeepMessage> iexMessages = SegmentParser.parseMessages(packet, DeepMessageBlock::resolveMessage);
         return new DeepMessageBlock(iexMessageHeader, iexMessages);
     }
-
 
     private static DeepMessage resolveMessage(final byte[] bytes) {
         switch (bytes[0]) {
@@ -63,10 +59,8 @@ public class DeepMessageBlock extends Segment<DeepMessage> {
             case (byte) 0x49:
                 return RetailLiquidityIndicatorMessage.createIEXMessage(bytes);
             default:
-                throw new IllegalArgumentException(
-                        "Failed to create IEX Message. Message type not supported: "
-                                + String.format("0x%02X", bytes[0]));
+                throw new IllegalArgumentException("Failed to create IEX Message. Message type not supported: "
+                        + String.format("0x%02X", bytes[0]));
         }
     }
-
 }

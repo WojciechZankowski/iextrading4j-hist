@@ -56,12 +56,18 @@ public class SecurityDirectoryMessageDataBuilder implements TestDataBuilder {
 
     @Override
     public byte[] getBytes() {
-        return ByteTestUtil.prepareBytes(SecurityDirectoryMessage.LENGTH, CommonMessageType.SECURITY_DIRECTORY,
-                flag, timestamp, symbol, roundLotSize, adjustedPOCPrice, luldTier);
+        return ByteTestUtil.prepareBytes(
+                SecurityDirectoryMessage.LENGTH,
+                CommonMessageType.SECURITY_DIRECTORY,
+                flag,
+                timestamp,
+                symbol,
+                roundLotSize,
+                adjustedPOCPrice,
+                luldTier);
     }
 
     public SecurityDirectoryMessage build() {
         return SecurityDirectoryMessage.createIEXMessage(getBytes());
     }
-
 }

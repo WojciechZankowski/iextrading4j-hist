@@ -15,12 +15,18 @@ public final class QuoteUpdateCustomerInterestMessage extends OptionsSbeMessage 
     private final long askPrice;
     private final byte status;
 
-    private QuoteUpdateCustomerInterestMessage(final SbeHeader header, final long time,
-                                               final int instrumentId, final byte[] payload,
-                                               final int bidSize, final int bidCustomerSize,
-                                               final long bidPrice, final int askSize,
-                                               final int askCustomerSize, final long askPrice,
-                                               final byte status) {
+    private QuoteUpdateCustomerInterestMessage(
+            final SbeHeader header,
+            final long time,
+            final int instrumentId,
+            final byte[] payload,
+            final int bidSize,
+            final int bidCustomerSize,
+            final long bidPrice,
+            final int askSize,
+            final int askCustomerSize,
+            final long askPrice,
+            final byte status) {
         super(header, time, instrumentId, payload);
         this.bidSize = bidSize;
         this.bidCustomerSize = bidCustomerSize;
@@ -53,11 +59,31 @@ public final class QuoteUpdateCustomerInterestMessage extends OptionsSbeMessage 
                 bytes[52]);
     }
 
-    public int getBidSize() { return bidSize; }
-    public int getBidCustomerSize() { return bidCustomerSize; }
-    public long getBidPrice() { return bidPrice; }
-    public int getAskSize() { return askSize; }
-    public int getAskCustomerSize() { return askCustomerSize; }
-    public long getAskPrice() { return askPrice; }
-    public byte getStatus() { return status; }
+    public int getBidSize() {
+        return bidSize;
+    }
+
+    public int getBidCustomerSize() {
+        return bidCustomerSize;
+    }
+
+    public long getBidPrice() {
+        return bidPrice;
+    }
+
+    public int getAskSize() {
+        return askSize;
+    }
+
+    public int getAskCustomerSize() {
+        return askCustomerSize;
+    }
+
+    public long getAskPrice() {
+        return askPrice;
+    }
+
+    public byte getStatus() {
+        return status;
+    }
 }

@@ -1,10 +1,9 @@
 package pl.zankowski.iextrading4j.hist.equities.snap;
 
-import pl.zankowski.iextrading4j.hist.api.exception.MessageException;
-import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
-
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import pl.zankowski.iextrading4j.hist.api.exception.MessageException;
+import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
 public final class SnapshotRequestMessage {
 
@@ -15,8 +14,11 @@ public final class SnapshotRequestMessage {
     private final int sessionId;
     private final long minimumSequenceNumber;
 
-    private SnapshotRequestMessage(final String authenticationToken, final int channelId,
-                                   final int sessionId, final long minimumSequenceNumber) {
+    private SnapshotRequestMessage(
+            final String authenticationToken,
+            final int channelId,
+            final int sessionId,
+            final long minimumSequenceNumber) {
         this.authenticationToken = authenticationToken;
         this.channelId = channelId;
         this.sessionId = sessionId;

@@ -31,8 +31,8 @@ public class SystemEventMessageDataBuilder implements TestDataBuilder {
 
     @Override
     public byte[] getBytes() {
-        return ByteTestUtil.prepareBytes(SystemEventMessage.LENGTH, CommonMessageType.SYSTEM_EVENT, systemEvent,
-                timestamp);
+        return ByteTestUtil.prepareBytes(
+                SystemEventMessage.LENGTH, CommonMessageType.SYSTEM_EVENT, systemEvent, timestamp);
     }
 
     public SystemEventMessage build() {

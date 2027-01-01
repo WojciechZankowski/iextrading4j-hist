@@ -1,12 +1,12 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.plus.trading;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
 import pl.zankowski.iextrading4j.hist.api.util.ByteTestUtil;
 import pl.zankowski.iextrading4j.hist.equities.deep.plus.DeepPlusMessageType;
 import pl.zankowski.iextrading4j.hist.equities.deep.plus.trading.field.DeepPlusSide;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 class AddOrderMessageTest {
 
@@ -27,8 +27,7 @@ class AddOrderMessageTest {
                 size,
                 price);
 
-        final AddOrderMessage message =
-                AddOrderMessage.createIEXMessage(bytes);
+        final AddOrderMessage message = AddOrderMessage.createIEXMessage(bytes);
 
         assertThat(message.getMessageType()).isEqualTo(DeepPlusMessageType.ADD_ORDER);
         assertThat(message.isBuy()).isTrue();

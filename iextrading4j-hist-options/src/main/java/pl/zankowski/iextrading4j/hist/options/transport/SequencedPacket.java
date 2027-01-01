@@ -1,10 +1,9 @@
 package pl.zankowski.iextrading4j.hist.options.transport;
 
-import pl.zankowski.iextrading4j.hist.options.sbe.OptionsSbeParser;
-import pl.zankowski.iextrading4j.hist.options.sbe.SbeHeader;
-
 import java.util.ArrayList;
 import java.util.List;
+import pl.zankowski.iextrading4j.hist.options.sbe.OptionsSbeParser;
+import pl.zankowski.iextrading4j.hist.options.sbe.SbeHeader;
 
 public final class SequencedPacket extends OptionsTransportPacket {
     private final int channelId;
@@ -12,9 +11,12 @@ public final class SequencedPacket extends OptionsTransportPacket {
     private final long sequenceTime;
     private final List<byte[]> messages;
 
-    private SequencedPacket(final SbeHeader header, final int channelId,
-                            final long sequenceNumber, final long sequenceTime,
-                            final List<byte[]> messages) {
+    private SequencedPacket(
+            final SbeHeader header,
+            final int channelId,
+            final long sequenceNumber,
+            final long sequenceTime,
+            final List<byte[]> messages) {
         super(header);
         this.channelId = channelId;
         this.sequenceNumber = sequenceNumber;
@@ -49,8 +51,7 @@ public final class SequencedPacket extends OptionsTransportPacket {
             messages.add(message);
             offset += length;
         }
-        return new SequencedPacket(header, channelId, sequenceNumber,
-                sequenceTime, messages);
+        return new SequencedPacket(header, channelId, sequenceNumber, sequenceTime, messages);
     }
 
     public int getChannelId() {

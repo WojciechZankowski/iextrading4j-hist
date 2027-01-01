@@ -1,14 +1,13 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.plus.trading;
 
+import java.util.Arrays;
+import java.util.Objects;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
 import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
 import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 import pl.zankowski.iextrading4j.hist.equities.deep.plus.DeepPlusMessageType;
 import pl.zankowski.iextrading4j.hist.equities.deep.plus.trading.field.DeepPlusSide;
-
-import java.util.Arrays;
-import java.util.Objects;
 
 public class AddOrderMessage extends AbstractMessage implements DeepPlusMessage {
 
@@ -21,9 +20,13 @@ public class AddOrderMessage extends AbstractMessage implements DeepPlusMessage 
     private final int size;
     private final Price price;
 
-    private AddOrderMessage(final DeepPlusSide side, final long timestamp,
-                               final String symbol, final long orderId,
-                               final int size, final Price price) {
+    private AddOrderMessage(
+            final DeepPlusSide side,
+            final long timestamp,
+            final String symbol,
+            final long orderId,
+            final int size,
+            final Price price) {
         super(DeepPlusMessageType.ADD_ORDER);
         this.side = side;
         this.timestamp = timestamp;
@@ -77,8 +80,12 @@ public class AddOrderMessage extends AbstractMessage implements DeepPlusMessage 
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         final AddOrderMessage that = (AddOrderMessage) o;
-        return timestamp == that.timestamp && orderId == that.orderId && size == that.size
-                && side == that.side && Objects.equals(symbol, that.symbol) && Objects.equals(price, that.price);
+        return timestamp == that.timestamp
+                && orderId == that.orderId
+                && size == that.size
+                && side == that.side
+                && Objects.equals(symbol, that.symbol)
+                && Objects.equals(price, that.price);
     }
 
     @Override
@@ -88,9 +95,9 @@ public class AddOrderMessage extends AbstractMessage implements DeepPlusMessage 
 
     @Override
     public String toString() {
-        return "AddOrderMessage{" +
-                "side=" + side + ", timestamp=" + timestamp + ", symbol='" + symbol + '\'' +
-                ", orderId=" + orderId + ", size=" + Integer.toUnsignedString(size) +
-                ", price=" + price + "} " + super.toString();
+        return "AddOrderMessage{" + "side="
+                + side + ", timestamp=" + timestamp + ", symbol='" + symbol + '\'' + ", orderId="
+                + orderId + ", size=" + Integer.toUnsignedString(size) + ", price="
+                + price + "} " + super.toString();
     }
 }

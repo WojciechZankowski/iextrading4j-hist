@@ -43,8 +43,13 @@ public class TradingStatusMessageDataBuilder implements TestDataBuilder {
 
     @Override
     public byte[] getBytes() {
-        return ByteTestUtil.prepareBytes(TradingStatusMessage.LENGTH, CommonMessageType.TRADING_STATUS,
-                tradingStatus, timestamp, symbol, ByteTestUtil.convert(reason, 4));
+        return ByteTestUtil.prepareBytes(
+                TradingStatusMessage.LENGTH,
+                CommonMessageType.TRADING_STATUS,
+                tradingStatus,
+                timestamp,
+                symbol,
+                ByteTestUtil.convert(reason, 4));
     }
 
     public TradingStatusMessage build() {

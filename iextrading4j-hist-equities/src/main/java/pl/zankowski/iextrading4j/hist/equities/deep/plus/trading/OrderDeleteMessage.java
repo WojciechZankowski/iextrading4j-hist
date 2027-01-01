@@ -1,11 +1,10 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.plus.trading;
 
+import java.util.Arrays;
 import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
 import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 import pl.zankowski.iextrading4j.hist.equities.deep.plus.DeepPlusMessageType;
-
-import java.util.Arrays;
 
 public class OrderDeleteMessage extends AbstractMessage implements DeepPlusMessage {
 
@@ -29,16 +28,24 @@ public class OrderDeleteMessage extends AbstractMessage implements DeepPlusMessa
         return new OrderDeleteMessage(timestamp, symbol, orderId);
     }
 
-    public long getTimestamp() { return timestamp; }
-    public String getSymbol() { return symbol; }
-    public long getOrderId() { return orderId; }
+    public long getTimestamp() {
+        return timestamp;
+    }
+
+    public String getSymbol() {
+        return symbol;
+    }
+
+    public long getOrderId() {
+        return orderId;
+    }
 
     @Override
     public String toString() {
-        return "OrderDeleteMessage{" +
-                "timestamp=" + timestamp +
-                ", symbol='" + symbol + '\'' +
-                ", orderId=" + orderId +
-                "} " + super.toString();
+        return "OrderDeleteMessage{" + "timestamp="
+                + timestamp + ", symbol='"
+                + symbol + '\'' + ", orderId="
+                + orderId + "} "
+                + super.toString();
     }
 }

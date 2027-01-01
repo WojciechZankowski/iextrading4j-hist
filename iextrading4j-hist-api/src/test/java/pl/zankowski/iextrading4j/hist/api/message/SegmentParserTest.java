@@ -1,17 +1,16 @@
 package pl.zankowski.iextrading4j.hist.api.message;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.nio.ByteBuffer;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
 import pl.zankowski.iextrading4j.hist.api.MessageTypeCode;
 import pl.zankowski.iextrading4j.hist.api.exception.MessageException;
 import pl.zankowski.iextrading4j.hist.api.message.builder.MessageHeaderDataBuilder;
 import pl.zankowski.iextrading4j.hist.api.util.ByteTestUtil;
-
-import java.nio.ByteBuffer;
-import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class SegmentParserTest {
 
@@ -40,10 +39,10 @@ class SegmentParserTest {
 
     @Test
     void shouldParseOneMessage() {
-        final byte[] packet = packet((short) 1, new byte[]{CommonMessageType.SYSTEM_EVENT.getCode()}, true);
+        final byte[] packet = packet((short) 1, new byte[] {CommonMessageType.SYSTEM_EVENT.getCode()}, true);
 
-        final List<Message> messages = SegmentParser.parseMessages(
-                packet, bytes -> new TestMessage(CommonMessageType.SYSTEM_EVENT));
+        final List<Message> messages =
+                SegmentParser.parseMessages(packet, bytes -> new TestMessage(CommonMessageType.SYSTEM_EVENT));
 
         assertThat(messages).hasSize(1);
         assertThat(messages.get(0).getMessageType()).isEqualTo(CommonMessageType.SYSTEM_EVENT);
@@ -51,7 +50,7 @@ class SegmentParserTest {
 
     @Test
     void shouldRejectNullResolver() {
-        final byte[] packet = packet((short) 1, new byte[]{CommonMessageType.SYSTEM_EVENT.getCode()}, true);
+        final byte[] packet = packet((short) 1, new byte[] {CommonMessageType.SYSTEM_EVENT.getCode()}, true);
 
         assertThatThrownBy(() -> SegmentParser.parseMessages(packet, null))
                 .isInstanceOf(MessageException.class)
@@ -64,7 +63,8 @@ class SegmentParserTest {
                 .withMessageCount((short) 1)
                 .getBytes();
 
-        assertThatThrownBy(() -> SegmentParser.parseMessages(packet, bytes -> new TestMessage(CommonMessageType.SYSTEM_EVENT)))
+        assertThatThrownBy(() ->
+                        SegmentParser.parseMessages(packet, bytes -> new TestMessage(CommonMessageType.SYSTEM_EVENT)))
                 .isInstanceOf(MessageException.class)
                 .hasMessageContaining("Truncated message length");
     }
@@ -73,26 +73,27 @@ class SegmentParserTest {
     void shouldRejectZeroLengthMessage() {
         final byte[] packet = packet((short) 1, new byte[0], true);
 
-        assertThatThrownBy(() -> SegmentParser.parseMessages(packet, bytes -> new TestMessage(CommonMessageType.SYSTEM_EVENT)))
+        assertThatThrownBy(() ->
+                        SegmentParser.parseMessages(packet, bytes -> new TestMessage(CommonMessageType.SYSTEM_EVENT)))
                 .isInstanceOf(MessageException.class)
                 .hasMessageContaining("zero length");
     }
 
     @Test
     void shouldRejectTruncatedMessageBody() {
-        final byte[] packet = packet((short) 1, new byte[]{CommonMessageType.SYSTEM_EVENT.getCode()}, false);
+        final byte[] packet = packet((short) 1, new byte[] {CommonMessageType.SYSTEM_EVENT.getCode()}, false);
 
-        assertThatThrownBy(() -> SegmentParser.parseMessages(packet, bytes -> new TestMessage(CommonMessageType.SYSTEM_EVENT)))
+        assertThatThrownBy(() ->
+                        SegmentParser.parseMessages(packet, bytes -> new TestMessage(CommonMessageType.SYSTEM_EVENT)))
                 .isInstanceOf(MessageException.class)
                 .hasMessageContaining("Truncated message");
     }
 
     @Test
     void shouldWrapUnsupportedResolverFailure() {
-        final byte[] packet = packet((short) 1, new byte[]{(byte) 0x7f}, true);
+        final byte[] packet = packet((short) 1, new byte[] {(byte) 0x7f}, true);
 
-        assertThatThrownBy(() -> SegmentParser.parseMessages(
-                packet, bytes -> {
+        assertThatThrownBy(() -> SegmentParser.parseMessages(packet, bytes -> {
                     throw new IllegalArgumentException("Unknown message type");
                 }))
                 .isInstanceOf(MessageException.class)

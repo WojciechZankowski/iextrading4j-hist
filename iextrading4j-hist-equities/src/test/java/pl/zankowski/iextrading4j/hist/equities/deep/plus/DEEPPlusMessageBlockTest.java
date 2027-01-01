@@ -1,5 +1,8 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.plus;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.util.Arrays;
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
 import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
@@ -7,10 +10,6 @@ import pl.zankowski.iextrading4j.hist.api.message.MessageProtocol;
 import pl.zankowski.iextrading4j.hist.api.util.ByteTestUtil;
 import pl.zankowski.iextrading4j.hist.equities.deep.plus.trading.AddOrderMessage;
 import pl.zankowski.iextrading4j.hist.equities.deep.plus.trading.field.DeepPlusSide;
-
-import java.util.Arrays;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 class DeepPlusMessageBlockTest {
 
@@ -39,15 +38,12 @@ class DeepPlusMessageBlockTest {
                 115387L,
                 1494855059287436131L);
         final byte[] packet = Arrays.copyOf(header, header.length + 2 + addOrder.length);
-        System.arraycopy(ByteTestUtil.convertUnsignedShort(addOrder.length), 0,
-                packet, header.length, 2);
+        System.arraycopy(ByteTestUtil.convertUnsignedShort(addOrder.length), 0, packet, header.length, 2);
         System.arraycopy(addOrder, 0, packet, header.length + 2, addOrder.length);
 
-        final DeepPlusMessageBlock segment =
-                DeepPlusMessageBlock.createIEXSegment(packet);
+        final DeepPlusMessageBlock segment = DeepPlusMessageBlock.createIEXSegment(packet);
 
-        assertThat(segment.getMessageHeader().getMessageProtocolID())
-                .isEqualTo(MessageProtocol.DEEP_PLUS);
+        assertThat(segment.getMessageHeader().getMessageProtocolID()).isEqualTo(MessageProtocol.DEEP_PLUS);
         assertThat(segment.getMessages()).hasSize(1);
         final DeepPlusMessage message = segment.getMessages().get(0);
         assertThat(message).isInstanceOf(AddOrderMessage.class);

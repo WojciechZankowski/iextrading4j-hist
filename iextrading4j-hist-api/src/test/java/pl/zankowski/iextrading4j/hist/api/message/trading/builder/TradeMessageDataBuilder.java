@@ -1,6 +1,6 @@
 package pl.zankowski.iextrading4j.hist.api.message.trading.builder;
-import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
 
+import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
 import pl.zankowski.iextrading4j.hist.api.MessageTypeCode;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
 import pl.zankowski.iextrading4j.hist.api.message.builder.TestDataBuilder;
@@ -67,8 +67,8 @@ public class TradeMessageDataBuilder implements TestDataBuilder {
 
     @Override
     public byte[] getBytes() {
-        return ByteTestUtil.prepareBytes(TradeMessage.TOPS16_LENGTH, messageType, saleConditionFlag, timestamp, symbol,
-                size, price, tradeID);
+        return ByteTestUtil.prepareBytes(
+                TradeMessage.TOPS16_LENGTH, messageType, saleConditionFlag, timestamp, symbol, size, price, tradeID);
     }
 
     public TradeMessage build() {

@@ -8,8 +8,8 @@ public final class SequenceNumberReset extends OptionsTransportPacket {
     private final long sequenceNumber;
     private final long sequenceTime;
 
-    private SequenceNumberReset(final SbeHeader header, final int channelId,
-                                final long sequenceNumber, final long sequenceTime) {
+    private SequenceNumberReset(
+            final SbeHeader header, final int channelId, final long sequenceNumber, final long sequenceTime) {
         super(header);
         this.channelId = channelId;
         this.sequenceNumber = sequenceNumber;
@@ -24,7 +24,8 @@ public final class SequenceNumberReset extends OptionsTransportPacket {
         if (header.getTemplateId() != 303) {
             throw new IllegalArgumentException("Invalid SequenceNumberReset template.");
         }
-        return new SequenceNumberReset(header,
+        return new SequenceNumberReset(
+                header,
                 OptionsSbeParser.readUnsignedInt(bytes, 8),
                 OptionsSbeParser.readUnsignedLong(bytes, 12),
                 OptionsSbeParser.readUnsignedLong(bytes, 20));

@@ -1,9 +1,9 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.trading.field;
 
-import org.junit.jupiter.api.Test;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
 
 class EventFlagTest {
 
@@ -20,5 +20,4 @@ class EventFlagTest {
     void shouldThrowAnExceptionForUnknownCode() {
         assertThrows(IllegalArgumentException.class, () -> EventFlag.getEventFlag((byte) 0x11));
     }
-
 }

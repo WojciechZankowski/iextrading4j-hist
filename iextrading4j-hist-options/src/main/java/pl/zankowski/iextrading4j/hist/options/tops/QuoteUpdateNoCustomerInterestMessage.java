@@ -14,11 +14,16 @@ public final class QuoteUpdateNoCustomerInterestMessage extends OptionsSbeMessag
     private final long askPrice;
     private final byte status;
 
-    private QuoteUpdateNoCustomerInterestMessage(final SbeHeader header, final long time,
-                                                 final int instrumentId, final byte[] payload,
-                                                 final int bidSize, final long bidPrice,
-                                                 final int askSize, final long askPrice,
-                                                 final byte status) {
+    private QuoteUpdateNoCustomerInterestMessage(
+            final SbeHeader header,
+            final long time,
+            final int instrumentId,
+            final byte[] payload,
+            final int bidSize,
+            final long bidPrice,
+            final int askSize,
+            final long askPrice,
+            final byte status) {
         super(header, time, instrumentId, payload);
         this.bidSize = bidSize;
         this.bidPrice = bidPrice;

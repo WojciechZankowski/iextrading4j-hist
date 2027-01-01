@@ -57,8 +57,8 @@ public class PriceLevelUpdateMessageDataBuilder implements TestDataBuilder {
 
     @Override
     public byte[] getBytes() {
-        return ByteTestUtil.prepareBytes(PriceLevelUpdateMessage.LENGTH, messageType, eventFlag, timestamp,
-                symbol, size, price);
+        return ByteTestUtil.prepareBytes(
+                PriceLevelUpdateMessage.LENGTH, messageType, eventFlag, timestamp, symbol, size, price);
     }
 
     public PriceLevelUpdateMessage build() {

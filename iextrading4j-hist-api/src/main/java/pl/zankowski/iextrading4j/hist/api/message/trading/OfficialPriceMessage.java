@@ -1,16 +1,15 @@
 package pl.zankowski.iextrading4j.hist.api.message.trading;
 
-import pl.zankowski.iextrading4j.hist.api.field.Price;
-import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
-import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
-import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
-import pl.zankowski.iextrading4j.hist.api.message.trading.field.PriceType;
-import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
+import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.OFFICIAL_PRICE_MESSAGE;
 
 import java.util.Arrays;
 import java.util.Objects;
-
-import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.OFFICIAL_PRICE_MESSAGE;
+import pl.zankowski.iextrading4j.hist.api.field.Price;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.api.message.trading.field.PriceType;
+import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
 public class OfficialPriceMessage extends AbstractMessage implements TopsMessage, DeepMessage {
 
@@ -22,10 +21,7 @@ public class OfficialPriceMessage extends AbstractMessage implements TopsMessage
     private final Price officialPrice;
 
     private OfficialPriceMessage(
-            final PriceType priceType,
-            final long timestamp,
-            final String symbol,
-            final Price officialPrice) {
+            final PriceType priceType, final long timestamp, final String symbol, final Price officialPrice) {
         super(OFFICIAL_PRICE_MESSAGE);
         this.priceType = priceType;
         this.timestamp = timestamp;
@@ -64,10 +60,10 @@ public class OfficialPriceMessage extends AbstractMessage implements TopsMessage
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         final OfficialPriceMessage that = (OfficialPriceMessage) o;
-        return timestamp == that.timestamp &&
-                priceType == that.priceType &&
-                Objects.equals(symbol, that.symbol) &&
-                Objects.equals(officialPrice, that.officialPrice);
+        return timestamp == that.timestamp
+                && priceType == that.priceType
+                && Objects.equals(symbol, that.symbol)
+                && Objects.equals(officialPrice, that.officialPrice);
     }
 
     @Override
@@ -77,11 +73,11 @@ public class OfficialPriceMessage extends AbstractMessage implements TopsMessage
 
     @Override
     public String toString() {
-        return "OfficialPriceMessage{" +
-                "priceType=" + priceType +
-                ", timestamp=" + timestamp +
-                ", symbol='" + symbol + '\'' +
-                ", officialPrice=" + officialPrice +
-                "} " + super.toString();
+        return "OfficialPriceMessage{" + "priceType="
+                + priceType + ", timestamp="
+                + timestamp + ", symbol='"
+                + symbol + '\'' + ", officialPrice="
+                + officialPrice + "} "
+                + super.toString();
     }
 }

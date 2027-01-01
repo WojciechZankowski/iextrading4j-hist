@@ -1,9 +1,9 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative.field;
 
-import org.junit.jupiter.api.Test;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
 
 class OperationalHaltStatusTest {
 
@@ -18,8 +18,6 @@ class OperationalHaltStatusTest {
 
     @Test
     void shouldThrowAnExceptionForUnknownCode() {
-        assertThrows(IllegalArgumentException.class,
-                () -> OperationalHaltStatus.getOperationalHaltStatus((byte) 0x11));
+        assertThrows(IllegalArgumentException.class, () -> OperationalHaltStatus.getOperationalHaltStatus((byte) 0x11));
     }
-
 }

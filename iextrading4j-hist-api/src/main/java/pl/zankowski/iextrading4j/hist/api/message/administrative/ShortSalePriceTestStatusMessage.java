@@ -1,19 +1,19 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative;
 
+import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.SHORT_SALE_PRICE_TEST_STATUS;
+
+import java.util.Arrays;
+import java.util.Objects;
 import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
-import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
 import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
 import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.field.Detail;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.field.ShortSalePriceTestStatus;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
-import java.util.Arrays;
-import java.util.Objects;
-
-import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.SHORT_SALE_PRICE_TEST_STATUS;
-
-public class ShortSalePriceTestStatusMessage extends AbstractMessage implements TopsMessage, DeepMessage, DeepPlusMessage {
+public class ShortSalePriceTestStatusMessage extends AbstractMessage
+        implements TopsMessage, DeepMessage, DeepPlusMessage {
 
     public static final int LENGTH = 19;
 
@@ -35,7 +35,8 @@ public class ShortSalePriceTestStatusMessage extends AbstractMessage implements 
     }
 
     public static ShortSalePriceTestStatusMessage createIEXMessage(final byte[] bytes) {
-        final ShortSalePriceTestStatus shortSalePriceTestStatus = ShortSalePriceTestStatus.getShortSalePriceTestStatus(bytes[1]);
+        final ShortSalePriceTestStatus shortSalePriceTestStatus =
+                ShortSalePriceTestStatus.getShortSalePriceTestStatus(bytes[1]);
         final long timestamp = ByteConverter.convertBytesToLong(Arrays.copyOfRange(bytes, 2, 10));
         final String symbol = ByteConverter.convertBytesToString(Arrays.copyOfRange(bytes, 10, 18));
         final Detail detail = Detail.getDetail(bytes[18]);
@@ -65,10 +66,10 @@ public class ShortSalePriceTestStatusMessage extends AbstractMessage implements 
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         final ShortSalePriceTestStatusMessage that = (ShortSalePriceTestStatusMessage) o;
-        return timestamp == that.timestamp &&
-                shortSalePriceTestStatus == that.shortSalePriceTestStatus &&
-                Objects.equals(symbol, that.symbol) &&
-                detail == that.detail;
+        return timestamp == that.timestamp
+                && shortSalePriceTestStatus == that.shortSalePriceTestStatus
+                && Objects.equals(symbol, that.symbol)
+                && detail == that.detail;
     }
 
     @Override
@@ -78,11 +79,11 @@ public class ShortSalePriceTestStatusMessage extends AbstractMessage implements 
 
     @Override
     public String toString() {
-        return "ShortSalePriceTestStatusMessage{" +
-                "shortSalePriceTestStatus=" + shortSalePriceTestStatus +
-                ", timestamp=" + timestamp +
-                ", symbol='" + symbol + '\'' +
-                ", detail=" + detail +
-                "} " + super.toString();
+        return "ShortSalePriceTestStatusMessage{" + "shortSalePriceTestStatus="
+                + shortSalePriceTestStatus + ", timestamp="
+                + timestamp + ", symbol='"
+                + symbol + '\'' + ", detail="
+                + detail + "} "
+                + super.toString();
     }
 }

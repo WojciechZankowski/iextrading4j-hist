@@ -71,12 +71,19 @@ public class QuoteUpdateMessageDataBuilder {
     }
 
     public byte[] getBytes() {
-        return ByteTestUtil.prepareBytes(QuoteUpdateMessage.LENGTH, messageType.getCode(), messageFlag,
-                timestamp, symbol, bidSize, bidPrice.getNumber(), askPrice.getNumber(), askSize);
+        return ByteTestUtil.prepareBytes(
+                QuoteUpdateMessage.LENGTH,
+                messageType.getCode(),
+                messageFlag,
+                timestamp,
+                symbol,
+                bidSize,
+                bidPrice.getNumber(),
+                askPrice.getNumber(),
+                askSize);
     }
 
     public QuoteUpdateMessage build() {
         return QuoteUpdateMessage.createIEXMessage(getBytes());
     }
-
 }

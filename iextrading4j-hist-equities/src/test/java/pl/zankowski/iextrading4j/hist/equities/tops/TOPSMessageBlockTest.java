@@ -1,5 +1,9 @@
 package pl.zankowski.iextrading4j.hist.equities.tops;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.nio.ByteBuffer;
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.hist.api.exception.MessageException;
 import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
@@ -10,17 +14,12 @@ import pl.zankowski.iextrading4j.hist.api.util.ByteTestUtil;
 import pl.zankowski.iextrading4j.hist.equities.tops.message.builder.QuoteUpdateMessageDataBuilder;
 import pl.zankowski.iextrading4j.hist.equities.tops.trading.QuoteUpdateMessage;
 
-import java.nio.ByteBuffer;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
 class TopsMessageBlockTest {
 
     @Test
     void shouldSuccessfullyCreateMessageBlockInstance() {
-        final MessageHeaderDataBuilder messageHeaderBuilder = MessageHeaderDataBuilder.messageHeader()
-                .withMessageCount((short) 2);
+        final MessageHeaderDataBuilder messageHeaderBuilder =
+                MessageHeaderDataBuilder.messageHeader().withMessageCount((short) 2);
         final TradeMessageDataBuilder tradeMessageBuilder = TradeMessageDataBuilder.tradeMessage();
         final QuoteUpdateMessageDataBuilder quoteUpdateMessageBuilder = QuoteUpdateMessageDataBuilder.quoteMessage();
 
@@ -34,8 +33,10 @@ class TopsMessageBlockTest {
         assertThat(segment.getMessages().get(1)).isEqualTo(quoteUpdateMessageBuilder.build());
     }
 
-    private byte[] prepareMessages(MessageHeaderDataBuilder iexMessageHeaderDataBuilder, TradeMessageDataBuilder iexTradeMessageDataBuilder,
-                                   QuoteUpdateMessageDataBuilder iexQuoteUpdateMessageDataBuilder) {
+    private byte[] prepareMessages(
+            MessageHeaderDataBuilder iexMessageHeaderDataBuilder,
+            TradeMessageDataBuilder iexTradeMessageDataBuilder,
+            QuoteUpdateMessageDataBuilder iexQuoteUpdateMessageDataBuilder) {
         final ByteBuffer byteBuffer = ByteBuffer.allocate(124);
         byteBuffer.put(iexMessageHeaderDataBuilder.getBytes());
         byteBuffer.put(ByteTestUtil.convert((short) TradeMessage.TOPS16_LENGTH));
@@ -61,8 +62,8 @@ class TopsMessageBlockTest {
 
     @Test
     void shouldRejectTruncatedMessageLength() {
-        final MessageHeaderDataBuilder header = MessageHeaderDataBuilder.messageHeader()
-                .withMessageCount((short) 1);
+        final MessageHeaderDataBuilder header =
+                MessageHeaderDataBuilder.messageHeader().withMessageCount((short) 1);
 
         assertThatThrownBy(() -> TopsMessageBlock.createIEXSegment(header.getBytes()))
                 .isInstanceOf(MessageException.class)
@@ -71,8 +72,8 @@ class TopsMessageBlockTest {
 
     @Test
     void shouldRejectTruncatedMessageBody() {
-        final MessageHeaderDataBuilder header = MessageHeaderDataBuilder.messageHeader()
-                .withMessageCount((short) 1);
+        final MessageHeaderDataBuilder header =
+                MessageHeaderDataBuilder.messageHeader().withMessageCount((short) 1);
         final byte[] packet = new byte[43];
         System.arraycopy(header.getBytes(), 0, packet, 0, 40);
         packet[40] = 0x04;
@@ -82,5 +83,4 @@ class TopsMessageBlockTest {
                 .isInstanceOf(MessageException.class)
                 .hasMessageContaining("Truncated message");
     }
-
 }

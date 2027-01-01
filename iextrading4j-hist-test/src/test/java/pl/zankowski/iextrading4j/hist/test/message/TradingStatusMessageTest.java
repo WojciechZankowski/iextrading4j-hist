@@ -1,15 +1,14 @@
 package pl.zankowski.iextrading4j.hist.test.message;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static pl.zankowski.iextrading4j.hist.api.message.administrative.TradingStatusMessage.createIEXMessage;
+
+import java.io.IOException;
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.TradingStatusMessage;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.field.TradingStatus;
 import pl.zankowski.iextrading4j.hist.test.ExtendedUnitTestBase;
-
-import java.io.IOException;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static pl.zankowski.iextrading4j.hist.api.message.administrative.TradingStatusMessage.createIEXMessage;
 
 class TradingStatusMessageTest extends ExtendedUnitTestBase {
 
@@ -25,5 +24,4 @@ class TradingStatusMessageTest extends ExtendedUnitTestBase {
         assertThat(message.getSymbol()).isEqualTo("ZWZZT");
         assertThat(message.getReason()).isEqualTo("NA");
     }
-
 }

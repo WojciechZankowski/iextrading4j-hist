@@ -1,14 +1,12 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.plus;
 
-import pl.zankowski.iextrading4j.hist.api.MessageTypeCode;
-import pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil;
-
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
+import pl.zankowski.iextrading4j.hist.api.MessageTypeCode;
+import pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil;
 
 public enum DeepPlusMessageType implements MessageTypeCode {
-
     ADD_ORDER((byte) 0x61),
     ORDER_MODIFY((byte) 0x4d),
     ORDER_DELETE((byte) 0x52),

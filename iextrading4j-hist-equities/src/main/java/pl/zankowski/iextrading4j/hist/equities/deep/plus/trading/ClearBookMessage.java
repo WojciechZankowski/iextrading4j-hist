@@ -1,11 +1,10 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.plus.trading;
 
+import java.util.Arrays;
 import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
 import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 import pl.zankowski.iextrading4j.hist.equities.deep.plus.DeepPlusMessageType;
-
-import java.util.Arrays;
 
 public class ClearBookMessage extends AbstractMessage implements DeepPlusMessage {
 
@@ -26,14 +25,16 @@ public class ClearBookMessage extends AbstractMessage implements DeepPlusMessage
         return new ClearBookMessage(timestamp, symbol);
     }
 
-    public long getTimestamp() { return timestamp; }
-    public String getSymbol() { return symbol; }
+    public long getTimestamp() {
+        return timestamp;
+    }
+
+    public String getSymbol() {
+        return symbol;
+    }
 
     @Override
     public String toString() {
-        return "ClearBookMessage{" +
-                "timestamp=" + timestamp +
-                ", symbol='" + symbol + '\'' +
-                "} " + super.toString();
+        return "ClearBookMessage{" + "timestamp=" + timestamp + ", symbol='" + symbol + '\'' + "} " + super.toString();
     }
 }

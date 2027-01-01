@@ -9,9 +9,7 @@ public abstract class Segment<M extends Message> {
     private final MessageHeader messageHeader;
     private final List<M> messages;
 
-    protected Segment(
-            final MessageHeader messageHeader,
-            final List<M> messages) {
+    protected Segment(final MessageHeader messageHeader, final List<M> messages) {
         this.messageHeader = messageHeader;
         this.messages = new ArrayList<>(messages);
     }
@@ -29,8 +27,7 @@ public abstract class Segment<M extends Message> {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Segment<?> that = (Segment<?>) o;
-        return Objects.equals(messageHeader, that.messageHeader) &&
-                Objects.equals(messages, that.messages);
+        return Objects.equals(messageHeader, that.messageHeader) && Objects.equals(messages, that.messages);
     }
 
     @Override
@@ -40,9 +37,6 @@ public abstract class Segment<M extends Message> {
 
     @Override
     public String toString() {
-        return "Segment{" +
-                "messageHeader=" + messageHeader +
-                ", messages=" + messages +
-                '}';
+        return "Segment{" + "messageHeader=" + messageHeader + ", messages=" + messages + '}';
     }
 }

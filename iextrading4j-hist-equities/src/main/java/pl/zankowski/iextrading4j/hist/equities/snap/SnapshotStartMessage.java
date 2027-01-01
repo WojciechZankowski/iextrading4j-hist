@@ -1,9 +1,8 @@
 package pl.zankowski.iextrading4j.hist.equities.snap;
 
+import java.util.Arrays;
 import pl.zankowski.iextrading4j.hist.api.exception.MessageException;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
-
-import java.util.Arrays;
 
 public final class SnapshotStartMessage {
     public static final int LENGTH = 11;
@@ -21,8 +20,7 @@ public final class SnapshotStartMessage {
         if (bytes[2] != EquitySnapshotMessageType.SNAPSHOT_START.getCode()) {
             throw new MessageException("Invalid SnapshotStart message type.");
         }
-        return new SnapshotStartMessage(
-                ByteConverter.convertBytesToLong(Arrays.copyOfRange(bytes, 3, 11)));
+        return new SnapshotStartMessage(ByteConverter.convertBytesToLong(Arrays.copyOfRange(bytes, 3, 11)));
     }
 
     public long getSnapshotLength() {

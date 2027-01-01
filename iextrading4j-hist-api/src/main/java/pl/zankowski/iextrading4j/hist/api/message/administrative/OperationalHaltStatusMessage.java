@@ -1,16 +1,15 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative;
 
-import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
-import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
-import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
-import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
-import pl.zankowski.iextrading4j.hist.api.message.administrative.field.OperationalHaltStatus;
-import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
+import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.OPERATIONAL_HALT_STATUS;
 
 import java.util.Arrays;
 import java.util.Objects;
-
-import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.OPERATIONAL_HALT_STATUS;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.api.message.administrative.field.OperationalHaltStatus;
+import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
 public class OperationalHaltStatusMessage extends AbstractMessage implements TopsMessage, DeepMessage, DeepPlusMessage {
 
@@ -21,9 +20,7 @@ public class OperationalHaltStatusMessage extends AbstractMessage implements Top
     private final String symbol;
 
     private OperationalHaltStatusMessage(
-            final OperationalHaltStatus operationalHaltStatus,
-            final long timestamp,
-            final String symbol) {
+            final OperationalHaltStatus operationalHaltStatus, final long timestamp, final String symbol) {
         super(OPERATIONAL_HALT_STATUS);
         this.operationalHaltStatus = operationalHaltStatus;
         this.timestamp = timestamp;
@@ -56,9 +53,9 @@ public class OperationalHaltStatusMessage extends AbstractMessage implements Top
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         final OperationalHaltStatusMessage that = (OperationalHaltStatusMessage) o;
-        return timestamp == that.timestamp &&
-                operationalHaltStatus == that.operationalHaltStatus &&
-                Objects.equals(symbol, that.symbol);
+        return timestamp == that.timestamp
+                && operationalHaltStatus == that.operationalHaltStatus
+                && Objects.equals(symbol, that.symbol);
     }
 
     @Override
@@ -68,10 +65,10 @@ public class OperationalHaltStatusMessage extends AbstractMessage implements Top
 
     @Override
     public String toString() {
-        return "OperationalHaltStatusMessage{" +
-                "operationalHaltStatus=" + operationalHaltStatus +
-                ", timestamp=" + timestamp +
-                ", symbol='" + symbol + '\'' +
-                "} " + super.toString();
+        return "OperationalHaltStatusMessage{" + "operationalHaltStatus="
+                + operationalHaltStatus + ", timestamp="
+                + timestamp + ", symbol='"
+                + symbol + '\'' + "} "
+                + super.toString();
     }
 }

@@ -1,5 +1,10 @@
 package pl.zankowski.iextrading4j.hist.equities.tops.message;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static pl.zankowski.iextrading4j.hist.equities.tops.message.builder.QuoteUpdateMessageDataBuilder.defaultQuoteMessage;
+import static pl.zankowski.iextrading4j.hist.equities.tops.message.builder.QuoteUpdateMessageDataBuilder.quoteMessage;
+
 import nl.jqno.equalsverifier.EqualsVerifier;
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.api.util.ToStringVerifier;
@@ -9,11 +14,6 @@ import pl.zankowski.iextrading4j.hist.api.field.Price;
 import pl.zankowski.iextrading4j.hist.api.util.ByteTestUtil;
 import pl.zankowski.iextrading4j.hist.equities.tops.TopsMessageType;
 import pl.zankowski.iextrading4j.hist.equities.tops.trading.QuoteUpdateMessage;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static pl.zankowski.iextrading4j.hist.equities.tops.message.builder.QuoteUpdateMessageDataBuilder.defaultQuoteMessage;
-import static pl.zankowski.iextrading4j.hist.equities.tops.message.builder.QuoteUpdateMessageDataBuilder.quoteMessage;
 
 class QuoteUpdateMessageTest {
 
@@ -28,8 +28,16 @@ class QuoteUpdateMessageTest {
         final Price askPrice = new Price(1234567L);
         final int askSize = 200;
 
-        final byte[] data = ByteTestUtil.prepareBytes(QuoteUpdateMessage.LENGTH, messageType.getCode(),
-                messageFlag, timestamp, symbol, bidSize, bidPrice.getNumber(), askPrice.getNumber(), askSize);
+        final byte[] data = ByteTestUtil.prepareBytes(
+                QuoteUpdateMessage.LENGTH,
+                messageType.getCode(),
+                messageFlag,
+                timestamp,
+                symbol,
+                bidSize,
+                bidPrice.getNumber(),
+                askPrice.getNumber(),
+                askSize);
         final QuoteUpdateMessage iexQuoteUpdateMessage = QuoteUpdateMessage.createIEXMessage(data);
 
         assertThat(iexQuoteUpdateMessage.getMessageType()).isEqualTo(messageType);
@@ -45,9 +53,8 @@ class QuoteUpdateMessageTest {
 
     @Test
     void testIsPrePostMarketSession() {
-        final QuoteUpdateMessage iexQuoteUpdateMessage = quoteMessage()
-                .withFlag((byte) 0x40)
-                .build();
+        final QuoteUpdateMessage iexQuoteUpdateMessage =
+                quoteMessage().withFlag((byte) 0x40).build();
 
         assertThat(iexQuoteUpdateMessage.isHalted()).isFalse();
         assertThat(iexQuoteUpdateMessage.isPrePostMarketSession()).isTrue();
@@ -62,15 +69,11 @@ class QuoteUpdateMessageTest {
 
     @Test
     void equalsContract() {
-        EqualsVerifier.forClass(QuoteUpdateMessage.class)
-                .usingGetClass()
-                .verify();
+        EqualsVerifier.forClass(QuoteUpdateMessage.class).usingGetClass().verify();
     }
 
     @Test
     void toStringVerification() {
-        ToStringVerifier.forObject(defaultQuoteMessage())
-                .verify();
+        ToStringVerifier.forObject(defaultQuoteMessage()).verify();
     }
-
 }

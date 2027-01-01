@@ -1,14 +1,13 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.trading;
 
+import java.util.Arrays;
+import java.util.Objects;
 import pl.zankowski.iextrading4j.hist.api.MessageTypeCode;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
 import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
 import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 import pl.zankowski.iextrading4j.hist.equities.deep.trading.field.EventFlag;
-
-import java.util.Arrays;
-import java.util.Objects;
 
 public class PriceLevelUpdateMessage extends AbstractMessage implements DeepMessage {
 
@@ -71,11 +70,11 @@ public class PriceLevelUpdateMessage extends AbstractMessage implements DeepMess
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         final PriceLevelUpdateMessage that = (PriceLevelUpdateMessage) o;
-        return timestamp == that.timestamp &&
-                size == that.size &&
-                eventFlag == that.eventFlag &&
-                Objects.equals(symbol, that.symbol) &&
-                Objects.equals(price, that.price);
+        return timestamp == that.timestamp
+                && size == that.size
+                && eventFlag == that.eventFlag
+                && Objects.equals(symbol, that.symbol)
+                && Objects.equals(price, that.price);
     }
 
     @Override
@@ -85,12 +84,12 @@ public class PriceLevelUpdateMessage extends AbstractMessage implements DeepMess
 
     @Override
     public String toString() {
-        return "PriceLevelUpdateMessage{" +
-                "eventFlag=" + eventFlag +
-                ", timestamp=" + timestamp +
-                ", symbol='" + symbol + '\'' +
-                ", size=" + size +
-                ", price=" + price +
-                "} " + super.toString();
+        return "PriceLevelUpdateMessage{" + "eventFlag="
+                + eventFlag + ", timestamp="
+                + timestamp + ", symbol='"
+                + symbol + '\'' + ", size="
+                + size + ", price="
+                + price + "} "
+                + super.toString();
     }
 }

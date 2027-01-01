@@ -5,8 +5,7 @@ import java.util.Arrays;
 
 public class StringConverter {
 
-    private StringConverter() {
-    }
+    private StringConverter() {}
 
     /**
      * Right padded string with given size
@@ -25,5 +24,4 @@ public class StringConverter {
         System.arraycopy(valueArray, 0, outputArray, 0, valueArray.length);
         return outputArray;
     }
-
 }

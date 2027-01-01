@@ -1,5 +1,8 @@
 package pl.zankowski.iextrading4j.hist.api.message.auction;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static pl.zankowski.iextrading4j.hist.api.message.auction.builder.AuctionInformationMessageDataBuilder.defaultAuctionMessage;
+
 import nl.jqno.equalsverifier.EqualsVerifier;
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.api.util.ToStringVerifier;
@@ -8,9 +11,6 @@ import pl.zankowski.iextrading4j.hist.api.field.Price;
 import pl.zankowski.iextrading4j.hist.api.message.auction.field.AuctionType;
 import pl.zankowski.iextrading4j.hist.api.message.auction.field.Side;
 import pl.zankowski.iextrading4j.hist.api.util.ByteTestUtil;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static pl.zankowski.iextrading4j.hist.api.message.auction.builder.AuctionInformationMessageDataBuilder.defaultAuctionMessage;
 
 class AuctionInformationMessageTest {
 
@@ -31,10 +31,23 @@ class AuctionInformationMessageTest {
         final Price lowerAuctionCollar = new Price(1234L);
         final Price upperAuctionCollar = new Price(1234L);
 
-        final byte[] bytes = ByteTestUtil.prepareBytes(AuctionInformationMessage.LENGTH,
-                CommonMessageType.AUCTION_INFORMATION, auctionType, timestamp, symbol, pairedShares, referencePrice,
-                indicativeClearingPrice, imbalanceShares, side, extensionNumber, eventTime, auctionBookClearingPrice,
-                collarReferencePrice, lowerAuctionCollar, upperAuctionCollar);
+        final byte[] bytes = ByteTestUtil.prepareBytes(
+                AuctionInformationMessage.LENGTH,
+                CommonMessageType.AUCTION_INFORMATION,
+                auctionType,
+                timestamp,
+                symbol,
+                pairedShares,
+                referencePrice,
+                indicativeClearingPrice,
+                imbalanceShares,
+                side,
+                extensionNumber,
+                eventTime,
+                auctionBookClearingPrice,
+                collarReferencePrice,
+                lowerAuctionCollar,
+                upperAuctionCollar);
         final AuctionInformationMessage message = AuctionInformationMessage.createIEXMessage(bytes);
 
         assertThat(message.getMessageType()).isEqualTo(CommonMessageType.AUCTION_INFORMATION);
@@ -56,15 +69,11 @@ class AuctionInformationMessageTest {
 
     @Test
     void equalsContract() {
-        EqualsVerifier.forClass(AuctionInformationMessage.class)
-                .usingGetClass()
-                .verify();
+        EqualsVerifier.forClass(AuctionInformationMessage.class).usingGetClass().verify();
     }
 
     @Test
     void toStringVerification() {
-        ToStringVerifier.forObject(defaultAuctionMessage())
-                .verify();
+        ToStringVerifier.forObject(defaultAuctionMessage()).verify();
     }
-
 }

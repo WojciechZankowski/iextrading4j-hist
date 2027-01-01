@@ -105,9 +105,22 @@ public class AuctionInformationMessageDataBuilder implements TestDataBuilder {
 
     @Override
     public byte[] getBytes() {
-        return ByteTestUtil.prepareBytes(AuctionInformationMessage.LENGTH, CommonMessageType.AUCTION_INFORMATION,
-                auctionType, timestamp, symbol, pairedShares, referencePrice, indicativeClearingPrice, imbalanceShares,
-                side, extensionNumber, eventTime, auctionBookClearingPrice, collarReferencePrice, lowerAuctionCollar,
+        return ByteTestUtil.prepareBytes(
+                AuctionInformationMessage.LENGTH,
+                CommonMessageType.AUCTION_INFORMATION,
+                auctionType,
+                timestamp,
+                symbol,
+                pairedShares,
+                referencePrice,
+                indicativeClearingPrice,
+                imbalanceShares,
+                side,
+                extensionNumber,
+                eventTime,
+                auctionBookClearingPrice,
+                collarReferencePrice,
+                lowerAuctionCollar,
                 upperAuctionCollar);
     }
 

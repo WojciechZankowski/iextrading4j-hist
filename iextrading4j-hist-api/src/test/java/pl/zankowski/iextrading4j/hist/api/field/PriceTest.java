@@ -1,9 +1,9 @@
 package pl.zankowski.iextrading4j.hist.api.field;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import nl.jqno.equalsverifier.EqualsVerifier;
 import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 class PriceTest {
 
@@ -67,9 +67,6 @@ class PriceTest {
 
     @Test
     void equalsContract() {
-        EqualsVerifier.forClass(Price.class)
-                .usingGetClass()
-                .verify();
+        EqualsVerifier.forClass(Price.class).usingGetClass().verify();
     }
-
 }

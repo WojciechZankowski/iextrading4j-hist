@@ -1,10 +1,10 @@
 package pl.zankowski.iextrading4j.hist.api.field;
 
+import static java.lang.Long.compare;
+
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Objects;
-
-import static java.lang.Long.compare;
 
 public class Price implements Comparable<Price>, Serializable {
 
@@ -21,8 +21,7 @@ public class Price implements Comparable<Price>, Serializable {
     }
 
     public BigDecimal toBigDecimal() {
-        return BigDecimal.valueOf(number)
-                .scaleByPowerOfTen(-SCALE);
+        return BigDecimal.valueOf(number).scaleByPowerOfTen(-SCALE);
     }
 
     @Override
@@ -45,7 +44,6 @@ public class Price implements Comparable<Price>, Serializable {
 
     @Override
     public String toString() {
-        return toBigDecimal()
-                .toString();
+        return toBigDecimal().toString();
     }
 }

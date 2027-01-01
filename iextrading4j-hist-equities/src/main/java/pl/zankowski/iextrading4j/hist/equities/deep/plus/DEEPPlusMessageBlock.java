@@ -1,5 +1,6 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.plus;
 
+import java.util.List;
 import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
 import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
 import pl.zankowski.iextrading4j.hist.api.message.MessageHeader;
@@ -19,12 +20,9 @@ import pl.zankowski.iextrading4j.hist.equities.deep.plus.trading.OrderDeleteMess
 import pl.zankowski.iextrading4j.hist.equities.deep.plus.trading.OrderExecutedMessage;
 import pl.zankowski.iextrading4j.hist.equities.deep.plus.trading.OrderModifyMessage;
 
-import java.util.List;
-
 public class DeepPlusMessageBlock extends Segment<DeepPlusMessage> {
 
-    private DeepPlusMessageBlock(final MessageHeader messageHeader,
-                                    final List<DeepPlusMessage> messages) {
+    private DeepPlusMessageBlock(final MessageHeader messageHeader, final List<DeepPlusMessage> messages) {
         super(messageHeader, messages);
     }
 
@@ -66,9 +64,8 @@ public class DeepPlusMessageBlock extends Segment<DeepPlusMessage> {
             case (byte) 0x42:
                 return TradeMessage.createIEXMessage(CommonMessageType.TRADE_BREAK, bytes);
             default:
-                throw new IllegalArgumentException(
-                        "Failed to create IEX Message. Message type not supported: "
-                                + String.format("0x%02X", bytes[0]));
+                throw new IllegalArgumentException("Failed to create IEX Message. Message type not supported: "
+                        + String.format("0x%02X", bytes[0]));
         }
     }
 }

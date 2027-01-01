@@ -1,16 +1,15 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative;
 
-import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
-import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
-import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
-import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
-import pl.zankowski.iextrading4j.hist.api.message.administrative.field.SystemEvent;
-import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
+import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.SYSTEM_EVENT;
 
 import java.util.Arrays;
 import java.util.Objects;
-
-import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.SYSTEM_EVENT;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.api.message.administrative.field.SystemEvent;
+import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
 public class SystemEventMessage extends AbstractMessage implements TopsMessage, DeepMessage, DeepPlusMessage {
 
@@ -19,9 +18,7 @@ public class SystemEventMessage extends AbstractMessage implements TopsMessage, 
     private final SystemEvent systemEvent;
     private final long timestamp;
 
-    private SystemEventMessage(
-            final SystemEvent systemEvent,
-            final long timestamp) {
+    private SystemEventMessage(final SystemEvent systemEvent, final long timestamp) {
         super(SYSTEM_EVENT);
         this.systemEvent = systemEvent;
         this.timestamp = timestamp;
@@ -48,8 +45,7 @@ public class SystemEventMessage extends AbstractMessage implements TopsMessage, 
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         final SystemEventMessage that = (SystemEventMessage) o;
-        return timestamp == that.timestamp &&
-                systemEvent == that.systemEvent;
+        return timestamp == that.timestamp && systemEvent == that.systemEvent;
     }
 
     @Override
@@ -59,9 +55,9 @@ public class SystemEventMessage extends AbstractMessage implements TopsMessage, 
 
     @Override
     public String toString() {
-        return "SystemEventMessage{" +
-                "systemEvent=" + systemEvent +
-                ", timestamp=" + timestamp +
-                "} " + super.toString();
+        return "SystemEventMessage{" + "systemEvent="
+                + systemEvent + ", timestamp="
+                + timestamp + "} "
+                + super.toString();
     }
 }

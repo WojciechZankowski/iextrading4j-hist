@@ -1,16 +1,15 @@
 package pl.zankowski.iextrading4j.hist.test.message;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static pl.zankowski.iextrading4j.hist.api.message.administrative.SecurityDirectoryMessage.createIEXMessage;
+
+import java.io.IOException;
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.SecurityDirectoryMessage;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.field.LULDTier;
 import pl.zankowski.iextrading4j.hist.test.ExtendedUnitTestBase;
-
-import java.io.IOException;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static pl.zankowski.iextrading4j.hist.api.message.administrative.SecurityDirectoryMessage.createIEXMessage;
 
 class SecurityDirectoryMessageTest extends ExtendedUnitTestBase {
 
@@ -27,5 +26,4 @@ class SecurityDirectoryMessageTest extends ExtendedUnitTestBase {
         assertThat(message.getAdjustedPOCPrice()).isEqualTo(new Price(100000));
         assertThat(message.getLuldTier()).isEqualTo(LULDTier.TIER_1_NMS);
     }
-
 }

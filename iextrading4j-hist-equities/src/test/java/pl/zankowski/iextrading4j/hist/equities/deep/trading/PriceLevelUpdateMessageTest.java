@@ -1,5 +1,8 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.trading;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static pl.zankowski.iextrading4j.hist.equities.deep.trading.builder.PriceLevelUpdateMessageDataBuilder.defaultPriceLevelMessage;
+
 import nl.jqno.equalsverifier.EqualsVerifier;
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.api.util.ToStringVerifier;
@@ -8,9 +11,6 @@ import pl.zankowski.iextrading4j.hist.api.field.Price;
 import pl.zankowski.iextrading4j.hist.api.util.ByteTestUtil;
 import pl.zankowski.iextrading4j.hist.equities.deep.DeepMessageType;
 import pl.zankowski.iextrading4j.hist.equities.deep.trading.field.EventFlag;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static pl.zankowski.iextrading4j.hist.equities.deep.trading.builder.PriceLevelUpdateMessageDataBuilder.defaultPriceLevelMessage;
 
 class PriceLevelUpdateMessageTest {
 
@@ -23,8 +23,8 @@ class PriceLevelUpdateMessageTest {
         final int size = 12;
         final Price price = new Price(1234L);
 
-        final byte[] bytes = ByteTestUtil.prepareBytes(PriceLevelUpdateMessage.LENGTH, messageType, eventFlag,
-                timestamp, symbol, size, price);
+        final byte[] bytes = ByteTestUtil.prepareBytes(
+                PriceLevelUpdateMessage.LENGTH, messageType, eventFlag, timestamp, symbol, size, price);
         final PriceLevelUpdateMessage message = PriceLevelUpdateMessage.createIEXMessage(messageType, bytes);
 
         assertThat(message.getMessageType()).isEqualTo(messageType);
@@ -37,15 +37,11 @@ class PriceLevelUpdateMessageTest {
 
     @Test
     void equalsContract() {
-        EqualsVerifier.forClass(PriceLevelUpdateMessage.class)
-                .usingGetClass()
-                .verify();
+        EqualsVerifier.forClass(PriceLevelUpdateMessage.class).usingGetClass().verify();
     }
 
     @Test
     void toStringVerification() {
-        ToStringVerifier.forObject(defaultPriceLevelMessage())
-                .verify();
+        ToStringVerifier.forObject(defaultPriceLevelMessage()).verify();
     }
-
 }

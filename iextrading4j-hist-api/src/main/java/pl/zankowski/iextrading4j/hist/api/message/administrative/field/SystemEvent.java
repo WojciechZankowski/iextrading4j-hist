@@ -1,15 +1,13 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative.field;
 
-import pl.zankowski.iextrading4j.hist.api.ByteEnum;
+import static pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil.lookup;
 
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
-
-import static pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil.lookup;
+import pl.zankowski.iextrading4j.hist.api.ByteEnum;
 
 public enum SystemEvent implements ByteEnum {
-
     MESSAGES_START((byte) 0x4f),
     SYSTEM_HOURS_START((byte) 0x53),
     REGULAR_MARKET_HOURS_START((byte) 0x52),
@@ -20,8 +18,7 @@ public enum SystemEvent implements ByteEnum {
     private static final Map<Byte, SystemEvent> LOOKUP = new HashMap<>();
 
     static {
-        for (final SystemEvent value : EnumSet.allOf(SystemEvent.class))
-            LOOKUP.put(value.getCode(), value);
+        for (final SystemEvent value : EnumSet.allOf(SystemEvent.class)) LOOKUP.put(value.getCode(), value);
     }
 
     private final byte code;
@@ -38,5 +35,4 @@ public enum SystemEvent implements ByteEnum {
     public byte getCode() {
         return code;
     }
-
 }

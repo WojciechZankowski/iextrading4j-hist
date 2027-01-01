@@ -1,10 +1,11 @@
 package pl.zankowski.iextrading4j.hist.equities.tops;
 
+import java.util.List;
 import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
-import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
 import pl.zankowski.iextrading4j.hist.api.message.MessageHeader;
 import pl.zankowski.iextrading4j.hist.api.message.Segment;
 import pl.zankowski.iextrading4j.hist.api.message.SegmentParser;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.OperationalHaltStatusMessage;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.RetailLiquidityIndicatorMessage;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.SecurityDirectoryMessage;
@@ -15,8 +16,6 @@ import pl.zankowski.iextrading4j.hist.api.message.auction.AuctionInformationMess
 import pl.zankowski.iextrading4j.hist.api.message.trading.OfficialPriceMessage;
 import pl.zankowski.iextrading4j.hist.api.message.trading.TradeMessage;
 import pl.zankowski.iextrading4j.hist.equities.tops.trading.QuoteUpdateMessage;
-
-import java.util.List;
 
 public class TopsMessageBlock extends Segment<TopsMessage> {
 
@@ -29,7 +28,6 @@ public class TopsMessageBlock extends Segment<TopsMessage> {
         final List<TopsMessage> iexMessages = SegmentParser.parseMessages(packet, TopsMessageBlock::resolveMessage);
         return new TopsMessageBlock(iexMessageHeader, iexMessages);
     }
-
 
     private static TopsMessage resolveMessage(final byte[] bytes) {
         switch (bytes[0]) {
@@ -56,10 +54,8 @@ public class TopsMessageBlock extends Segment<TopsMessage> {
             case (byte) 0x49:
                 return RetailLiquidityIndicatorMessage.createIEXMessage(bytes);
             default:
-                throw new IllegalArgumentException(
-                        "Failed to create IEX Message. Message type not supported: "
-                                + String.format("0x%02X", bytes[0]));
+                throw new IllegalArgumentException("Failed to create IEX Message. Message type not supported: "
+                        + String.format("0x%02X", bytes[0]));
         }
     }
-
 }

@@ -1,13 +1,11 @@
 package pl.zankowski.iextrading4j.hist.api;
 
-import pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil;
-
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
+import pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil;
 
 public enum CommonMessageType implements MessageTypeCode {
-
     TRADE_REPORT((byte) 0x54),
     TRADE_BREAK((byte) 0x42),
     SYSTEM_EVENT((byte) 0x53),
@@ -23,8 +21,7 @@ public enum CommonMessageType implements MessageTypeCode {
     private static final Map<Byte, CommonMessageType> LOOKUP = new HashMap<>();
 
     static {
-        for (final CommonMessageType value : EnumSet.allOf(CommonMessageType.class))
-            LOOKUP.put(value.getCode(), value);
+        for (final CommonMessageType value : EnumSet.allOf(CommonMessageType.class)) LOOKUP.put(value.getCode(), value);
     }
 
     private final byte code;

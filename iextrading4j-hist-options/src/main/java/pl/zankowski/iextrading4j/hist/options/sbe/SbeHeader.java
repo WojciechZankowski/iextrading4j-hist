@@ -12,8 +12,7 @@ public final class SbeHeader {
     private final short schemaId;
     private final short version;
 
-    public SbeHeader(final short blockLength, final short templateId,
-                     final short schemaId, final short version) {
+    public SbeHeader(final short blockLength, final short templateId, final short schemaId, final short version) {
         this.blockLength = blockLength;
         this.templateId = templateId;
         this.schemaId = schemaId;
@@ -24,10 +23,8 @@ public final class SbeHeader {
         if (bytes == null || bytes.length < LENGTH) {
             throw new IllegalArgumentException("SBE header requires 8 bytes.");
         }
-        final ByteBuffer buffer = ByteBuffer.wrap(bytes, 0, LENGTH)
-                .order(ByteOrder.LITTLE_ENDIAN);
-        return new SbeHeader(buffer.getShort(), buffer.getShort(),
-                buffer.getShort(), buffer.getShort());
+        final ByteBuffer buffer = ByteBuffer.wrap(bytes, 0, LENGTH).order(ByteOrder.LITTLE_ENDIAN);
+        return new SbeHeader(buffer.getShort(), buffer.getShort(), buffer.getShort(), buffer.getShort());
     }
 
     public short getBlockLength() {
@@ -51,8 +48,10 @@ public final class SbeHeader {
         if (this == o) return true;
         if (!(o instanceof SbeHeader)) return false;
         final SbeHeader that = (SbeHeader) o;
-        return blockLength == that.blockLength && templateId == that.templateId
-                && schemaId == that.schemaId && version == that.version;
+        return blockLength == that.blockLength
+                && templateId == that.templateId
+                && schemaId == that.schemaId
+                && version == that.version;
     }
 
     @Override

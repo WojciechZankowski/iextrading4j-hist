@@ -1,15 +1,13 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative.field;
 
-import pl.zankowski.iextrading4j.hist.api.ByteEnum;
+import static pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil.lookup;
 
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
-
-import static pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil.lookup;
+import pl.zankowski.iextrading4j.hist.api.ByteEnum;
 
 public enum OperationalHaltStatus implements ByteEnum {
-
     OPERATIONAL_TRADING_HALT((byte) 0x4f),
     NOT_OPERATIONAL_HALTED((byte) 0x4e);
 

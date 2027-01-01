@@ -1,12 +1,10 @@
 package pl.zankowski.iextrading4j.hist.equities.snap;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 import pl.zankowski.iextrading4j.hist.api.util.ByteTestUtil;
-
-import java.util.Arrays;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 class EquitySnapshotMessageTest {
 
@@ -15,14 +13,12 @@ class EquitySnapshotMessageTest {
         final byte[] request = new byte[59];
         System.arraycopy(ByteTestUtil.convertUnsignedShort(57), 0, request, 0, 2);
         request[2] = (byte) 0x72;
-        System.arraycopy(ByteConverter.convertToRightPaddedString("TOKEN", 40), 0,
-                request, 3, 40);
+        System.arraycopy(ByteConverter.convertToRightPaddedString("TOKEN", 40), 0, request, 3, 40);
         System.arraycopy(ByteConverter.toByteArray(1), 0, request, 43, 4);
         System.arraycopy(ByteConverter.toByteArray(123), 0, request, 47, 4);
         System.arraycopy(longBytes(456), 0, request, 51, 8);
 
-        final SnapshotRequestMessage parsedRequest =
-                SnapshotRequestMessage.create(request);
+        final SnapshotRequestMessage parsedRequest = SnapshotRequestMessage.create(request);
 
         assertThat(parsedRequest.getChannelId()).isEqualTo(1);
         assertThat(parsedRequest.getSessionId()).isEqualTo(123);
@@ -68,9 +64,10 @@ class EquitySnapshotMessageTest {
     }
 
     private static byte[] longBytes(final long value) {
-        return new byte[]{
-                (byte) value, (byte) (value >>> 8), (byte) (value >>> 16),
-                (byte) (value >>> 24), (byte) (value >>> 32), (byte) (value >>> 40),
-                (byte) (value >>> 48), (byte) (value >>> 56)};
+        return new byte[] {
+            (byte) value, (byte) (value >>> 8), (byte) (value >>> 16),
+            (byte) (value >>> 24), (byte) (value >>> 32), (byte) (value >>> 40),
+            (byte) (value >>> 48), (byte) (value >>> 56)
+        };
     }
 }

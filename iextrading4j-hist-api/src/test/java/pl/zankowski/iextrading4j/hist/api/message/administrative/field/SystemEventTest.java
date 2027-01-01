@@ -1,9 +1,9 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative.field;
 
-import org.junit.jupiter.api.Test;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
 
 class SystemEventTest {
 
@@ -20,5 +20,4 @@ class SystemEventTest {
     void shouldThrowAnExceptionForUnknownCode() {
         assertThrows(IllegalArgumentException.class, () -> SystemEvent.getSystemEvent((byte) 0x11));
     }
-
 }

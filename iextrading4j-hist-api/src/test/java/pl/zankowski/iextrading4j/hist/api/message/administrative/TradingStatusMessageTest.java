@@ -1,14 +1,14 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static pl.zankowski.iextrading4j.hist.api.message.administrative.builder.TradingStatusMessageDataBuilder.defaultTradingStatusMessage;
+
 import nl.jqno.equalsverifier.EqualsVerifier;
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.api.util.ToStringVerifier;
 import pl.zankowski.iextrading4j.hist.api.CommonMessageType;
 import pl.zankowski.iextrading4j.hist.api.message.administrative.field.TradingStatus;
 import pl.zankowski.iextrading4j.hist.api.util.ByteTestUtil;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static pl.zankowski.iextrading4j.hist.api.message.administrative.builder.TradingStatusMessageDataBuilder.defaultTradingStatusMessage;
 
 class TradingStatusMessageTest {
 
@@ -19,8 +19,12 @@ class TradingStatusMessageTest {
         final String symbol = "SNAP";
         final String reason = "O";
 
-        final byte[] bytes = ByteTestUtil.prepareBytes(TradingStatusMessage.LENGTH,
-                CommonMessageType.TRADING_STATUS, tradingStatus, timestamp, symbol,
+        final byte[] bytes = ByteTestUtil.prepareBytes(
+                TradingStatusMessage.LENGTH,
+                CommonMessageType.TRADING_STATUS,
+                tradingStatus,
+                timestamp,
+                symbol,
                 ByteTestUtil.convert(reason, 4));
         final TradingStatusMessage message = TradingStatusMessage.createIEXMessage(bytes);
 
@@ -32,15 +36,11 @@ class TradingStatusMessageTest {
 
     @Test
     void equalsContract() {
-        EqualsVerifier.forClass(TradingStatusMessage.class)
-                .usingGetClass()
-                .verify();
+        EqualsVerifier.forClass(TradingStatusMessage.class).usingGetClass().verify();
     }
 
     @Test
     void toStringVerification() {
-        ToStringVerifier.forObject(defaultTradingStatusMessage())
-                .verify();
+        ToStringVerifier.forObject(defaultTradingStatusMessage()).verify();
     }
-
 }

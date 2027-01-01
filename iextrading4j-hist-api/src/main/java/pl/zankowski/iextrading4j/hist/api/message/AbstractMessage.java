@@ -1,8 +1,7 @@
 package pl.zankowski.iextrading4j.hist.api.message;
 
-import pl.zankowski.iextrading4j.hist.api.MessageTypeCode;
-
 import java.util.Objects;
+import pl.zankowski.iextrading4j.hist.api.MessageTypeCode;
 
 public abstract class AbstractMessage implements Message {
 
@@ -32,8 +31,6 @@ public abstract class AbstractMessage implements Message {
 
     @Override
     public String toString() {
-        return "Message{" +
-                "messageType=" + messageType +
-                '}';
+        return "Message{" + "messageType=" + messageType + '}';
     }
 }

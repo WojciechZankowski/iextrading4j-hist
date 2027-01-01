@@ -45,8 +45,13 @@ public class ShortSalePriceTestStatusMessageDataBuilder implements TestDataBuild
 
     @Override
     public byte[] getBytes() {
-        return ByteTestUtil.prepareBytes(ShortSalePriceTestStatusMessage.LENGTH,
-                CommonMessageType.SHORT_SALE_PRICE_TEST_STATUS, shortSalePriceTestStatus, timestamp, symbol, detail);
+        return ByteTestUtil.prepareBytes(
+                ShortSalePriceTestStatusMessage.LENGTH,
+                CommonMessageType.SHORT_SALE_PRICE_TEST_STATUS,
+                shortSalePriceTestStatus,
+                timestamp,
+                symbol,
+                detail);
     }
 
     public ShortSalePriceTestStatusMessage build() {

@@ -1,15 +1,14 @@
 package pl.zankowski.iextrading4j.hist.equities.tops.trading;
 
+import static pl.zankowski.iextrading4j.hist.equities.tops.TopsMessageType.QUOTE_UPDATE;
+
+import java.util.Arrays;
+import java.util.Objects;
 import pl.zankowski.iextrading4j.hist.api.exception.MessageException;
 import pl.zankowski.iextrading4j.hist.api.field.Price;
 import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
 import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
 import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
-
-import java.util.Arrays;
-import java.util.Objects;
-
-import static pl.zankowski.iextrading4j.hist.equities.tops.TopsMessageType.QUOTE_UPDATE;
 
 public class QuoteUpdateMessage extends AbstractMessage implements TopsMessage {
 
@@ -97,13 +96,13 @@ public class QuoteUpdateMessage extends AbstractMessage implements TopsMessage {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         final QuoteUpdateMessage that = (QuoteUpdateMessage) o;
-        return timestamp == that.timestamp &&
-                bidSize == that.bidSize &&
-                askSize == that.askSize &&
-                flag == that.flag &&
-                Objects.equals(symbol, that.symbol) &&
-                Objects.equals(bidPrice, that.bidPrice) &&
-                Objects.equals(askPrice, that.askPrice);
+        return timestamp == that.timestamp
+                && bidSize == that.bidSize
+                && askSize == that.askSize
+                && flag == that.flag
+                && Objects.equals(symbol, that.symbol)
+                && Objects.equals(bidPrice, that.bidPrice)
+                && Objects.equals(askPrice, that.askPrice);
     }
 
     @Override
@@ -113,14 +112,14 @@ public class QuoteUpdateMessage extends AbstractMessage implements TopsMessage {
 
     @Override
     public String toString() {
-        return "QuoteUpdateMessage{" +
-                "flag=" + flag +
-                ", timestamp=" + timestamp +
-                ", symbol='" + symbol + '\'' +
-                ", bidSize=" + bidSize +
-                ", bidPrice=" + bidPrice +
-                ", askPrice=" + askPrice +
-                ", askSize=" + askSize +
-                "} " + super.toString();
+        return "QuoteUpdateMessage{" + "flag="
+                + flag + ", timestamp="
+                + timestamp + ", symbol='"
+                + symbol + '\'' + ", bidSize="
+                + bidSize + ", bidPrice="
+                + bidPrice + ", askPrice="
+                + askPrice + ", askSize="
+                + askSize + "} "
+                + super.toString();
     }
 }

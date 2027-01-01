@@ -44,8 +44,13 @@ public class OfficialPriceMessageDataBuilder implements TestDataBuilder {
 
     @Override
     public byte[] getBytes() {
-        return ByteTestUtil.prepareBytes(OfficialPriceMessage.LENGTH, CommonMessageType.OFFICIAL_PRICE_MESSAGE,
-                priceType, timestamp, symbol, officialPrice);
+        return ByteTestUtil.prepareBytes(
+                OfficialPriceMessage.LENGTH,
+                CommonMessageType.OFFICIAL_PRICE_MESSAGE,
+                priceType,
+                timestamp,
+                symbol,
+                officialPrice);
     }
 
     public OfficialPriceMessage build() {

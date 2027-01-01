@@ -37,12 +37,15 @@ public class OperationalHaltStatusMessageDataBuilder implements TestDataBuilder 
 
     @Override
     public byte[] getBytes() {
-        return ByteTestUtil.prepareBytes(OperationalHaltStatusMessage.LENGTH, CommonMessageType.OPERATIONAL_HALT_STATUS,
-                status, timestamp, symbol);
+        return ByteTestUtil.prepareBytes(
+                OperationalHaltStatusMessage.LENGTH,
+                CommonMessageType.OPERATIONAL_HALT_STATUS,
+                status,
+                timestamp,
+                symbol);
     }
 
     public OperationalHaltStatusMessage build() {
         return OperationalHaltStatusMessage.createIEXMessage(getBytes());
     }
-
 }

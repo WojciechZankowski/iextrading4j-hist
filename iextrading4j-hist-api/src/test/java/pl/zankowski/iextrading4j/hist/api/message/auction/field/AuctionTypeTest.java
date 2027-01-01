@@ -1,9 +1,9 @@
 package pl.zankowski.iextrading4j.hist.api.message.auction.field;
 
-import org.junit.jupiter.api.Test;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
 
 class AuctionTypeTest {
 
@@ -20,5 +20,4 @@ class AuctionTypeTest {
     void shouldThrowAnExceptionForUnknownCode() {
         assertThrows(IllegalArgumentException.class, () -> AuctionType.getAuctionType((byte) 0x11));
     }
-
 }

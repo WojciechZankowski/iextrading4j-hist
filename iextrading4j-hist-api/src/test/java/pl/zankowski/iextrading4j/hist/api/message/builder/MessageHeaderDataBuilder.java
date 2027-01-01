@@ -76,13 +76,21 @@ public class MessageHeaderDataBuilder implements TestDataBuilder {
 
     @Override
     public byte[] getBytes() {
-        return ByteTestUtil.prepareBytes(MessageHeader.LENGTH, version, reserved, messageProtocolID,
-                channelID, sessionID, payloadLength, messageCount, streamOffset, firstMessageSequenceNumber,
+        return ByteTestUtil.prepareBytes(
+                MessageHeader.LENGTH,
+                version,
+                reserved,
+                messageProtocolID,
+                channelID,
+                sessionID,
+                payloadLength,
+                messageCount,
+                streamOffset,
+                firstMessageSequenceNumber,
                 sendTime);
     }
 
     public MessageHeader build() {
         return MessageHeader.createIEXMessageHeader(getBytes());
     }
-
 }

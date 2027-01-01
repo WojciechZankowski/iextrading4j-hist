@@ -1,23 +1,20 @@
 package pl.zankowski.iextrading4j.hist.equities.deep.administrative.field;
 
-import pl.zankowski.iextrading4j.hist.api.ByteEnum;
+import static pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil.lookup;
 
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
-
-import static pl.zankowski.iextrading4j.hist.api.util.ByteEnumLookupUtil.lookup;
+import pl.zankowski.iextrading4j.hist.api.ByteEnum;
 
 public enum SecurityEvent implements ByteEnum {
-
     OPENING_PROCESS_COMPLETE((byte) 0x4f),
     CLOSING_PROCESS_COMPLETE((byte) 0x43);
 
     private static final Map<Byte, SecurityEvent> LOOKUP = new HashMap<>();
 
     static {
-        for (final SecurityEvent value : EnumSet.allOf(SecurityEvent.class))
-            LOOKUP.put(value.getCode(), value);
+        for (final SecurityEvent value : EnumSet.allOf(SecurityEvent.class)) LOOKUP.put(value.getCode(), value);
     }
 
     private final byte code;
@@ -34,5 +31,4 @@ public enum SecurityEvent implements ByteEnum {
     public byte getCode() {
         return code;
     }
-
 }

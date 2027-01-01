@@ -1,17 +1,16 @@
 package pl.zankowski.iextrading4j.hist.api.message.administrative;
 
-import pl.zankowski.iextrading4j.hist.api.field.Price;
-import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
-import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
-import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
-import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
-import pl.zankowski.iextrading4j.hist.api.message.administrative.field.LULDTier;
-import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
+import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.SECURITY_DIRECTORY;
 
 import java.util.Arrays;
 import java.util.Objects;
-
-import static pl.zankowski.iextrading4j.hist.api.CommonMessageType.SECURITY_DIRECTORY;
+import pl.zankowski.iextrading4j.hist.api.field.Price;
+import pl.zankowski.iextrading4j.hist.api.message.AbstractMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepPlusMessage;
+import pl.zankowski.iextrading4j.hist.api.message.TopsMessage;
+import pl.zankowski.iextrading4j.hist.api.message.administrative.field.LULDTier;
+import pl.zankowski.iextrading4j.hist.api.util.ByteConverter;
 
 public class SecurityDirectoryMessage extends AbstractMessage implements TopsMessage, DeepMessage, DeepPlusMessage {
 
@@ -80,8 +79,8 @@ public class SecurityDirectoryMessage extends AbstractMessage implements TopsMes
         final Price adjustedPOCPrice = ByteConverter.convertBytesToIEXPrice(Arrays.copyOfRange(bytes, 22, 30));
         final LULDTier iexluldTier = LULDTier.getLULDTier(bytes[30]);
 
-        return new SecurityDirectoryMessage(iexSecurityDirectoryFlag, timestamp, symbol, roundLotSize,
-                adjustedPOCPrice, iexluldTier);
+        return new SecurityDirectoryMessage(
+                iexSecurityDirectoryFlag, timestamp, symbol, roundLotSize, adjustedPOCPrice, iexluldTier);
     }
 
     @Override
@@ -90,12 +89,12 @@ public class SecurityDirectoryMessage extends AbstractMessage implements TopsMes
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         final SecurityDirectoryMessage that = (SecurityDirectoryMessage) o;
-        return timestamp == that.timestamp &&
-                roundLotSize == that.roundLotSize &&
-                flag == that.flag &&
-                Objects.equals(symbol, that.symbol) &&
-                Objects.equals(adjustedPOCPrice, that.adjustedPOCPrice) &&
-                luldTier == that.luldTier;
+        return timestamp == that.timestamp
+                && roundLotSize == that.roundLotSize
+                && flag == that.flag
+                && Objects.equals(symbol, that.symbol)
+                && Objects.equals(adjustedPOCPrice, that.adjustedPOCPrice)
+                && luldTier == that.luldTier;
     }
 
     @Override
@@ -105,13 +104,13 @@ public class SecurityDirectoryMessage extends AbstractMessage implements TopsMes
 
     @Override
     public String toString() {
-        return "SecurityDirectoryMessage{" +
-                "flag=" + flag +
-                ", timestamp=" + timestamp +
-                ", symbol='" + symbol + '\'' +
-                ", roundLotSize=" + roundLotSize +
-                ", adjustedPOCPrice=" + adjustedPOCPrice +
-                ", luldTier=" + luldTier +
-                "} " + super.toString();
+        return "SecurityDirectoryMessage{" + "flag="
+                + flag + ", timestamp="
+                + timestamp + ", symbol='"
+                + symbol + '\'' + ", roundLotSize="
+                + roundLotSize + ", adjustedPOCPrice="
+                + adjustedPOCPrice + ", luldTier="
+                + luldTier + "} "
+                + super.toString();
     }
 }

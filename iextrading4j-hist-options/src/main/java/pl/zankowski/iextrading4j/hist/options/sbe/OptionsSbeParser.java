@@ -1,14 +1,13 @@
 package pl.zankowski.iextrading4j.hist.options.sbe;
 
-import pl.zankowski.iextrading4j.hist.options.tops.QuoteUpdateNoCustomerInterestMessage;
-import pl.zankowski.iextrading4j.hist.options.tops.QuoteUpdateCustomerInterestMessage;
 import pl.zankowski.iextrading4j.hist.options.deep.AddOrderMessage;
 import pl.zankowski.iextrading4j.hist.options.deep.ModifyOrderMessage;
+import pl.zankowski.iextrading4j.hist.options.tops.QuoteUpdateCustomerInterestMessage;
+import pl.zankowski.iextrading4j.hist.options.tops.QuoteUpdateNoCustomerInterestMessage;
 
 public final class OptionsSbeParser {
 
-    private OptionsSbeParser() {
-    }
+    private OptionsSbeParser() {}
 
     public static OptionsSbeMessage parse(final byte[] bytes) {
         final SbeHeader header = SbeHeader.create(bytes);
@@ -23,11 +22,7 @@ public final class OptionsSbeParser {
             case 102:
                 return ModifyOrderMessage.create(bytes);
             default:
-                return new OptionsSbeMessage(
-                        header,
-                        readUnsignedLong(bytes, 8),
-                        readUnsignedInt(bytes, 16),
-                        bytes);
+                return new OptionsSbeMessage(header, readUnsignedLong(bytes, 8), readUnsignedInt(bytes, 16), bytes);
         }
     }
 

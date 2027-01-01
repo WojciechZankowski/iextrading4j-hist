@@ -37,8 +37,8 @@ public class SecurityEventMessageDataBuilder implements TestDataBuilder {
 
     @Override
     public byte[] getBytes() {
-        return ByteTestUtil.prepareBytes(SecurityEventMessage.LENGTH, CommonMessageType.SECURITY_EVENT,
-                securityEvent, timestamp, symbol);
+        return ByteTestUtil.prepareBytes(
+                SecurityEventMessage.LENGTH, CommonMessageType.SECURITY_EVENT, securityEvent, timestamp, symbol);
     }
 
     public SecurityEventMessage build() {

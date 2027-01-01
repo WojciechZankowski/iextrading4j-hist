@@ -1,9 +1,8 @@
 package pl.zankowski.iextrading4j.hist.api.util;
 
+import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 class IntegerConverterTest {
 
@@ -23,5 +22,4 @@ class IntegerConverterTest {
 
         assertThat(bytes).containsExactly(expectedBytes);
     }
-
 }

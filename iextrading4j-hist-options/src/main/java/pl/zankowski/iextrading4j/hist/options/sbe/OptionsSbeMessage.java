@@ -8,8 +8,7 @@ public class OptionsSbeMessage {
     private final int instrumentId;
     private final byte[] payload;
 
-    protected OptionsSbeMessage(final SbeHeader header, final long time,
-                                final int instrumentId, final byte[] payload) {
+    protected OptionsSbeMessage(final SbeHeader header, final long time, final int instrumentId, final byte[] payload) {
         this.header = header;
         this.time = time;
         this.instrumentId = instrumentId;
