@@ -76,7 +76,7 @@ Spotless 3.12.0 requires Maven to run on JDK 17 or newer.
 
 The aggregate JaCoCo report is written to
 `iextrading4j-hist-test/target/site/jacoco-aggregate/index.html`. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for release and CI details.
+[CONTRIBUTING.md](.github/CONTRIBUTING.md) for release and CI details.
 
 ## IEX Trading
 
