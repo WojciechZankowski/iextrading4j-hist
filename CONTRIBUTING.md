@@ -42,7 +42,7 @@ Coverage is aggregated in
 `iextrading4j-hist-test/target/site/jacoco-aggregate/`. Codecov uploads use the
 `CODECOV_TOKEN` repository secret; fork and Dependabot pull requests may
 require Codecov's tokenless-upload configuration or a Dependabot secret.
-SonarCloud analysis runs on JDK 21 when `SONAR_TOKEN` is available. Dependabot
+SonarCloud analysis runs on JDK 25 when `SONAR_TOKEN` is available. Dependabot
 proposes Maven and GitHub Actions updates weekly; check Java 8 compatibility
 before accepting them.
 

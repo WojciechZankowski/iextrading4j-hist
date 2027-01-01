@@ -56,13 +56,13 @@
         <maven.source.plugin>3.3.1</maven.source.plugin>
         <maven.jar.plugin>3.4.2</maven.jar.plugin>
         <maven.javadoc.plugin>3.11.2</maven.javadoc.plugin>
-        <maven.clean.plugin>3.4.1</maven.clean.plugin>
-        <maven.surefire.plugin>3.5.2</maven.surefire.plugin>
+        <maven.clean.plugin>3.5.0</maven.clean.plugin>
+        <maven.surefire.plugin>3.7.0</maven.surefire.plugin>
         <jacoco.maven.plugin>0.8.14</jacoco.maven.plugin>
         <jmh.version>1.37</jmh.version>
         <junit.version>5.11.4</junit.version>
         <equalsverifier.version>3.15.5</equalsverifier.version>
-        <assertj.version>3.27.3</assertj.version>
+        <assertj.version>3.27.7</assertj.version>
     </properties>
 
     <dependencyManagement>
@@ -110,7 +110,7 @@
             <dependency>
                 <groupId>com.google.guava</groupId>
                 <artifactId>guava</artifactId>
-                <version>33.4.8-jre</version>
+                <version>33.8.0-jre</version>
             </dependency>
 
             <dependency>
